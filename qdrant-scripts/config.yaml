@@ -1,0 +1,34 @@
+# ── Qdrant ────────────────────────────────────────────────────────────────────
+qdrant:
+  url: "https://07191a9f-f3d0-444a-a2bd-d72445dd270c.sa-east-1-0.aws.cloud.qdrant.io:6333"
+  api_key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwic3ViamVjdCI6ImFwaS1rZXk6ZmQyOGU1MDAtMTQ1ZS00NThkLWE4YzYtN2JmZGMyZGNkMTA1In0.I5RAc1oKS2-MGdv3Yb9iComIgm7bgIx4q3CxiAjBAXQ"
+  collection: "after-school-books"
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+embeddings:
+  dense:
+    provider: "openai"
+    model: "text-embedding-3-small"
+    dimensions: 1536
+    batch_size: 100
+  sparse:
+    model: "Qdrant/bm25"
+    language: "portuguese"
+
+# ── Chunking ──────────────────────────────────────────────────────────────────
+chunking:
+  chunk_size: 2000
+  chunk_overlap: 200
+  min_chunk_length: 50
+  upload_batch_size: 64
+
+# ── Documents ─────────────────────────────────────────────────────────────────
+# Scan reference_docs/ recursively for PDFs, or list specific books with metadata.
+reference_docs_dir: "../reference_docs"
+recursive_scan: true
+
+books:
+  - file: "a-mente-bem-treinada-um-guia-para-educacao-classica-em-casa-em-portugues-do-brasil-9788569049043_compress.pdf"
+    title: "A Mente Bem Treinada: Um Guia para Educação Clássica em Casa"
+    author: "Susan Wise Bauer & Jessie Wise"
+    subject: "educação clássica / homeschooling"

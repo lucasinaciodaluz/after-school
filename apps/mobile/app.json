@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "After School",
+    "slug": "after-school",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "afterschool",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.rapidcanvas.afterschool"
+    },
+    "android": {
+      "package": "ai.rapidcanvas.afterschool",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
