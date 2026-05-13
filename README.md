@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# after-school
 
-## Getting Started
+Monorepo do app **After School** — assistente pra mãe/tutora acompanhar a educação
+em casa da criança, baseado em "A Mente Bem Treinada".
 
-First, run the development server:
+Stack: Next.js 16 (web) + FastAPI + Python 3.12 (api) + Expo (mobile, ainda esqueleto)
++ Drizzle/Postgres (db) + Qdrant Cloud (RAG sobre o livro) + OpenAI gpt-5.4-mini.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Estrutura
+
+```
+apps/
+  api/        FastAPI: suggest-activity, curriculum, extra-activity, activity-pdf
+  web/        Next.js: onboarding, /home, /chapters/*, /atividades, /historico
+  mobile/     Expo (esqueleto)
+packages/
+  core/       Tipos e utilitários compartilhados (chapters, library, milestones)
+  types/      Schemas Zod compartilhados entre web e api
+  db/         Drizzle + Postgres (scaffold)
+qdrant-scripts/
+              Pipeline RAG offline (test_agent, activities_agent, materials_agent,
+              gen_chapters, gen_map_images)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rodar local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+# Web (porta 3000)
+pnpm --filter @after-school/web dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# API (porta 8000)
+cd apps/api
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env.local   # preenche ANTHROPIC_API_KEY, OPENAI_API_KEY, QDRANT_*
+uvicorn app.main:app --reload --port 8000
+```
 
-## Learn More
+Mais detalhes (deploy Vercel, gotchas, envs em prod) em [AGENTS.md](AGENTS.md).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Versionamento
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Seguimos [SemVer](https://semver.org/lang/pt-BR/) — `MAJOR.MINOR.PATCH`.
+Enquanto o produto ainda não foi shipado pra produção, ficamos em `0.x.y`:
+cada **minor** novo é uma release com features fechadas e estáveis.
 
-## Deploy on Vercel
+Convenções:
+- **Patch** (`0.x.Y`): correção de bug ou ajuste pequeno.
+- **Minor** (`0.X.0`): nova feature ou conjunto coeso de features.
+- **Major** (`X.0.0`): reservado pro v1.0 quando o app entrar em produção.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Cada versão é uma tag git: `git tag v0.4.0 && git push --tags`. Para
+recuperar uma release: `git checkout v0.4.0`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### v0.5.0 — 2026-05-13 · _Timestamps e ritmo da semana_ (`b692664`)
+**Added**
+- `progress.ts` agora persiste timestamp (unix ms) por stage e atividade.
+- Página `/historico/[childId]` lista as atividades feitas em ordem
+  cronológica com label relativa ("hoje" / "ontem" / "há 3 dias").
+- `WeekGrid` na home conta atividades feitas por dia da semana atual.
+
+**Changed**
+- Formato antigo de progresso (Set de ids) migra automaticamente para
+  o novo (Record id → timestamp). Sem ação manual.
+
+### v0.4.0 — 2026-05-13 · _Foto de conclusão e histórico do aluno_ (`c276d2d`)
+**Added**
+- Captura de foto por atividade. No celular abre a câmera traseira
+  (`capture=environment`); no desktop, file picker.
+- Compressão client-side (1280px, JPEG 0.85) antes de salvar.
+- Galeria com lightbox, apagar individual, persistência em IndexedDB.
+- Página `/historico/[childId]`: stats agregados (atividades feitas,
+  etapas concluídas, fotos no registro), progresso por trilha, galeria
+  consolidada e lista de atividades feitas linkando de volta.
+- Pílula "Histórico" no painel do filho na home.
+
+**Privacy**
+- Fotos ficam **só no dispositivo**. Nada vai pro servidor.
+
+### v0.3.0 — 2026-05-13 · _Exportar PDF e paginação_ (`c2aa63d`)
+**Added**
+- Endpoint `POST /api/curriculum/activity-pdf` rendera a atividade como
+  PDF estilo "educação clássica" (pergaminho + ornamentos) com weasyprint.
+  Templates específicos para os 7 tipos de player.
+- Botão "Imprimir" na página da atividade dispara o download.
+- Paginação em `/atividades`: 24 itens por página, janela de 5 com ellipsis,
+  reset automático ao trocar filtro.
+
+### v0.2.0 — 2026-05-13 · _Curriculum personalizado e biblioteca_ (`96b56f8`)
+**Added**
+- Endpoint `POST /api/curriculum/generate`: gera curriculum completo da
+  criança (4 chapters em paralelo, ~15s) com RAG sobre o livro.
+- Endpoint `POST /api/curriculum/extra-activity`: gera 1 atividade extra
+  sob demanda dentro de um stage existente (~5s).
+- RAG no `suggest_activity` (`apps/api/app/rag.py`, dense-only).
+- Onboarding dispara a geração ao final, com overlay de loading.
+  Curriculum salvo em `localStorage` (uma chave por filho).
+- Página da atividade `/chapters/[id]/stages/[sid]/[aid]` com 7 players
+  interativos: quiz, matching, ordering, fill_blank, tracing, drawing,
+  letters.
+- Campos `parentIntro` (roteiro pra mãe/tutora) e `objective`
+  (habilidade trabalhada) em cada atividade.
+- Botões "Marcar como feita", "Gerar outra atividade desta etapa" e
+  "Voltar à trilha". Stage auto-completa quando todas suas atividades
+  estão marcadas.
+- Catálogo `/atividades` com 119 atividades pré-geradas + filtros.
+- 4 mapas das trilhas gerados via OpenAI Images (`gpt-image-1.5`).
+- Pipeline offline em `qdrant-scripts` (`gen_chapters.py`, etc.) com
+  gpt-5.4-mini. 24 stages.json (4 temas × 6 bandas) substituindo o
+  `mock-data` hardcoded.
+
+**Changed**
+- `MockRetriever` agora consome `stages.json` gerado por RAG (em vez de
+  estágios hardcoded).
+
+**Fixed**
+- `apps/api/main.py` carregava `.env.local` depois dos imports — Anthropic
+  cliente era instanciado sem `ANTHROPIC_API_KEY`.
+- `materials_agent.py` importava `parse_activities` do módulo errado.
+- LLM ocasionalmente colocava `pairs`/`question`/`sentence` no root em
+  vez de `items[0]` — normalização defensiva no `packages/core/library`
+  e no curriculum agent.
+
+### v0.1.0 — 2026-04-23 · _Initial commit_ (`d38caa5`)
+**Added**
+- Monorepo Turbo + pnpm: `apps/{web,api,mobile}` + `packages/{core,types,db}` +
+  `qdrant-scripts`.
+- Web: onboarding multi-step, `/home` com sugestão do dia, painel por filho
+  e preview de chapters mockados.
+- API: FastAPI com endpoint `/api/agents/suggest-activity` (Anthropic
+  Claude + tool-use forçado).
+- Chapters com retriever mockado (stages hardcoded por tema × banda etária).
+
+---
+
+### Unreleased (em andamento)
+Roadmap próximo. Vira `v0.6.0` quando shipar.
+
+- **Persistência no Supabase**: schema Drizzle, endpoints CRUD para
+  curriculum/progress, auth via Supabase Auth.
+- **Sugestão diária ligada ao curriculum**: a sugestão de hoje passa a
+  ser a próxima atividade pendente da trilha.
+- **Refazer trilhas / editar perfil**: regeneração on-demand quando a
+  criança evolui ou o perfil muda.
+- **App mobile (Expo)**: trilhas + players + foto no celular.
+
+---
+
+## Convenções
+
+- **Branches**: `main` é estável. Feature branches são bem-vindas mas o
+  fluxo atual é commit direto em `main`.
+- **Commit messages**: 1ª linha curta descrevendo a feature; corpo com
+  bullets por área (Backend / Frontend / Mobile / etc.). Co-autoria com
+  Claude no rodapé quando aplicável.
+- **Push**: `git push origin main`. O remote é `lucasinaciodaluz/after-school`.
+- **Deploy**: via Vercel CLI (web e api separados). Detalhes e bypass do
+  author-verification em [AGENTS.md](AGENTS.md).
