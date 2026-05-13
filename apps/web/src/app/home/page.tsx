@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RefreshCw, Sparkles } from "lucide-react";
@@ -19,7 +19,11 @@ import {
   type Chapter,
 } from "@after-school/core";
 import { loadOnboarding } from "@/lib/onboarding-storage";
-import { getCompletedStageIds } from "@/lib/chapters/progress";
+import {
+  getActivityCompletedAt,
+  getCompletedStageIds,
+} from "@/lib/chapters/progress";
+import { loadCurriculum } from "@/lib/curriculum-storage";
 import { api } from "@/lib/api";
 
 function greetingForNow(): string {
@@ -171,7 +175,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto mt-12 w-full max-w-2xl px-5 sm:px-6">
-        <WeekGrid />
+        <WeekGrid children={data.children} />
       </section>
 
       <section className="mx-auto mt-12 w-full max-w-2xl px-5 pb-16 sm:px-6">
@@ -324,8 +328,50 @@ function ActivityCard({
 /* Painel da semana                                                           */
 /* -------------------------------------------------------------------------- */
 
-function WeekGrid() {
+function startOfWeek(): Date {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const day = d.getDay(); // 0=Dom, 1=Seg, ..., 6=Sáb
+  const diff = day === 0 ? 6 : day - 1;
+  d.setDate(d.getDate() - diff);
+  return d;
+}
+
+function weekdayIndexFromTs(ts: number, weekStart: Date): number | null {
+  if (!ts) return null; // timestamp 0 = data desconhecida
+  const d = new Date(ts);
+  d.setHours(0, 0, 0, 0);
+  const diff = Math.floor((d.getTime() - weekStart.getTime()) / 86400000);
+  if (diff < 0 || diff > 6) return null;
+  return diff;
+}
+
+function WeekGrid({ children }: { children: Child[] }) {
   const today = todayWeekdayIndex();
+
+  // Conta atividades concluídas por dia da semana (Seg=0..Dom=6) cruzando
+  // todas as crianças, chapters, stages e atividades.
+  const countsByDay = useMemo(() => {
+    const counts = Array(7).fill(0) as number[];
+    const weekStart = startOfWeek();
+    for (const child of children) {
+      const curriculum = loadCurriculum(child.id);
+      if (!curriculum) continue;
+      for (const chapter of curriculum.chapters) {
+        for (const stage of chapter.stages) {
+          for (const activity of stage.activities) {
+            const ts = getActivityCompletedAt(chapter.id, stage.id, activity.id);
+            if (ts === null) continue;
+            const idx = weekdayIndexFromTs(ts, weekStart);
+            if (idx !== null) counts[idx]++;
+          }
+        }
+      }
+    }
+    return counts;
+  }, [children]);
+
+  const totalThisWeek = countsByDay.reduce((s: number, n: number) => s + n, 0);
 
   return (
     <div className="rounded-3xl border border-border bg-card p-6">
@@ -334,7 +380,13 @@ function WeekGrid() {
           <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
             Esta semana
           </p>
-          <p className="mt-1 font-serif text-xl">Rotina em construção</p>
+          <p className="mt-1 font-serif text-xl">
+            {totalThisWeek === 0
+              ? "Rotina em construção"
+              : totalThisWeek === 1
+              ? "1 atividade feita"
+              : `${totalThisWeek} atividades feitas`}
+          </p>
         </div>
         <span className="text-xs text-muted-foreground">Hoje</span>
       </div>
@@ -342,40 +394,55 @@ function WeekGrid() {
       <div className="grid grid-cols-7 gap-2">
         {WEEK_DAYS.map((label, i) => {
           const isToday = i === today;
+          const count = countsByDay[i];
+          const hasActivity = count > 0;
           return (
             <div
               key={label}
               className={cn(
-                "flex flex-col items-center gap-2 rounded-2xl border border-dashed px-1 py-3 text-center",
-                isToday
+                "flex flex-col items-center gap-2 rounded-2xl border px-1 py-3 text-center transition",
+                hasActivity
+                  ? "border-primary/40 bg-primary/[0.06]"
+                  : isToday
                   ? "border-solid border-primary/40 bg-primary/5"
-                  : "border-border/60 bg-muted/20",
+                  : "border-dashed border-border/60 bg-muted/20",
               )}
             >
               <span
                 className={cn(
                   "text-[10px] font-medium uppercase tracking-wider",
-                  isToday ? "text-primary" : "text-muted-foreground",
+                  hasActivity
+                    ? "text-primary"
+                    : isToday
+                    ? "text-primary"
+                    : "text-muted-foreground",
                 )}
               >
                 {label}
               </span>
-              <span
-                className={cn(
-                  "font-serif text-base",
-                  isToday ? "text-primary" : "text-muted-foreground/40",
-                )}
-              >
-                ·
-              </span>
+              {hasActivity ? (
+                <span className="flex size-7 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                  {count}
+                </span>
+              ) : (
+                <span
+                  className={cn(
+                    "font-serif text-base",
+                    isToday ? "text-primary" : "text-muted-foreground/40",
+                  )}
+                >
+                  ·
+                </span>
+              )}
             </div>
           );
         })}
       </div>
 
       <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-        Quando você começar a marcar atividades como feitas, o ritmo da semana
-        aparece aqui — sem cobrança, só pra você enxergar o que já foi rodando.
+        {totalThisWeek === 0
+          ? "Quando você começar a marcar atividades como feitas, o ritmo da semana aparece aqui — sem cobrança, só pra você enxergar o que já foi rodando."
+          : "Cada bolinha azul é uma atividade feita naquele dia. Sem cobrança — só pra você enxergar o ritmo."}
       </p>
     </div>
   );

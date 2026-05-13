@@ -12,6 +12,7 @@ import type { GeneratedChapter } from "@after-school/types";
 import { loadOnboarding } from "@/lib/onboarding-storage";
 import { loadCurriculum } from "@/lib/curriculum-storage";
 import {
+  getActivityCompletedAt,
   getCompletedActivityIds,
   getCompletedStageIds,
 } from "@/lib/chapters/progress";
@@ -29,6 +30,7 @@ type CompletedActivity = {
   activityId: string;
   activityTitle: string;
   type: string;
+  completedAt: number; // 0 = data desconhecida (migrado do formato antigo)
 };
 
 export default function HistoricoPage({
@@ -82,6 +84,7 @@ export default function HistoricoPage({
               activityId: a.id,
               activityTitle: a.title,
               type: a.type,
+              completedAt: getActivityCompletedAt(ch.id, s.id, a.id) ?? 0,
             });
           }
         }
@@ -89,6 +92,15 @@ export default function HistoricoPage({
       completionsByChapter[ch.id] = { stages, activities: activityCount };
     }
     setCompletedByChapter(completionsByChapter);
+    // Mais recente primeiro; quando o timestamp é 0 (dado migrado), vai pro
+    // fim da lista — não tem como ordenar entre eles, então fica em ordem
+    // natural do curriculum.
+    flat.sort((a, b) => {
+      if (a.completedAt === 0 && b.completedAt === 0) return 0;
+      if (a.completedAt === 0) return 1;
+      if (b.completedAt === 0) return -1;
+      return b.completedAt - a.completedAt;
+    });
     setAllCompleted(flat);
 
     listAllPhotosForChild(childId).then(setPhotos);
@@ -264,6 +276,9 @@ export default function HistoricoPage({
                     </p>
                   </div>
                 </div>
+                <span className="shrink-0 text-[11px] text-muted-foreground">
+                  {formatRelativeDate(it.completedAt)}
+                </span>
               </Link>
             ))}
           </div>
@@ -313,6 +328,19 @@ export default function HistoricoPage({
       )}
     </main>
   );
+}
+
+function formatRelativeDate(ts: number): string {
+  if (!ts) return "—";
+  const diff = Date.now() - ts;
+  const day = 86400000;
+  if (diff < day) return "hoje";
+  if (diff < day * 2) return "ontem";
+  if (diff < day * 7) return `há ${Math.floor(diff / day)} dias`;
+  return new Date(ts).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "short",
+  });
 }
 
 function Stat({ label, value }: { label: string; value: number }) {
