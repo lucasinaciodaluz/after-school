@@ -21,9 +21,16 @@ import {
 import { loadOnboarding } from "@/lib/onboarding-storage";
 import {
   getActivityCompletedAt,
+  getCompletedActivityIds,
   getCompletedStageIds,
 } from "@/lib/chapters/progress";
-import { loadCurriculum } from "@/lib/curriculum-storage";
+import {
+  clearCurriculumAndProgress,
+  findNextPendingActivity,
+  loadCurriculum,
+  saveCurriculum,
+  type NextPending,
+} from "@/lib/curriculum-storage";
 import { api } from "@/lib/api";
 
 function greetingForNow(): string {
@@ -68,8 +75,14 @@ export default function HomePage() {
   const router = useRouter();
   const [data, setData] = useState<OnboardingData | null>(null);
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
+  const [nextPending, setNextPending] = useState<NextPending | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [regenerating, setRegenerating] = useState<
+    | { kind: "idle" }
+    | { kind: "loading"; childName: string }
+    | { kind: "error"; message: string }
+  >({ kind: "idle" });
 
   useEffect(() => {
     const loaded = loadOnboarding();
@@ -78,6 +91,16 @@ export default function HomePage() {
       return;
     }
     setData(loaded);
+    // Tenta achar próxima atividade pendente em qualquer filho.
+    for (const child of loaded.children) {
+      const np = findNextPendingActivity(child.id, (cid, sid, aid) =>
+        getCompletedActivityIds(cid, sid).has(aid),
+      );
+      if (np) {
+        setNextPending(np);
+        break;
+      }
+    }
   }, [router]);
 
   const fetchSuggestion = useCallback(async () => {
@@ -109,8 +132,45 @@ export default function HomePage() {
   }, [data]);
 
   useEffect(() => {
-    if (data) void fetchSuggestion();
-  }, [data, fetchSuggestion]);
+    // Só chama a API se NÃO há próxima atividade pendente na trilha.
+    if (data && !nextPending) {
+      void fetchSuggestion();
+    } else if (data && nextPending) {
+      setLoading(false);
+    }
+  }, [data, nextPending, fetchSuggestion]);
+
+  async function regenerateForChild(child: Child) {
+    const ok =
+      typeof window !== "undefined" &&
+      window.confirm(
+        `Refazer todas as trilhas e progresso de ${child.name}? As fotos do registro são preservadas.`,
+      );
+    if (!ok) return;
+    setRegenerating({ kind: "loading", childName: child.name });
+    try {
+      clearCurriculumAndProgress(child.id);
+      const curriculum = await api.generateCurriculum({
+        child: {
+          id: child.id,
+          name: child.name,
+          birthDate: child.birthDate,
+          interests: child.interests,
+          level: child.level,
+        },
+      });
+      saveCurriculum(curriculum);
+      // Recalcula próxima pendente após regenerar.
+      const np = findNextPendingActivity(child.id, () => false);
+      setNextPending(np);
+      setRegenerating({ kind: "idle" });
+    } catch (e) {
+      setRegenerating({
+        kind: "error",
+        message: e instanceof Error ? e.message : "Falha ao refazer.",
+      });
+    }
+  }
 
   if (!data) return null;
 
@@ -161,7 +221,16 @@ export default function HomePage() {
       </header>
 
       <section className="mx-auto mt-8 w-full max-w-2xl px-5 sm:px-6">
-        {loading ? (
+        {nextPending ? (
+          <NextStepCard
+            pending={nextPending}
+            childName={data.children.find((c) => c.id === nextPending.childId)?.name ?? ""}
+            onWantFree={() => {
+              setNextPending(null);
+              void fetchSuggestion();
+            }}
+          />
+        ) : loading ? (
           <LoadingCard />
         ) : error ? (
           <ErrorCard message={error} onRetry={fetchSuggestion} />
@@ -188,10 +257,51 @@ export default function HomePage() {
         </div>
         <div className="flex flex-col gap-5">
           {data.children.map((c) => (
-            <ChildPanel key={c.id} child={c} />
+            <ChildPanel
+              key={c.id}
+              child={c}
+              onRegenerate={() => void regenerateForChild(c)}
+              regenerating={
+                regenerating.kind === "loading" &&
+                regenerating.childName === c.name
+              }
+            />
           ))}
         </div>
       </section>
+
+      {regenerating.kind !== "idle" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 px-6 backdrop-blur">
+          <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
+            {regenerating.kind === "loading" ? (
+              <>
+                <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-primary/10">
+                  <Sparkles className="size-6 animate-pulse text-primary" />
+                </div>
+                <p className="font-serif text-2xl leading-tight">
+                  Refazendo as trilhas
+                  <br />
+                  <span className="italic">de {regenerating.childName}.</span>
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Costuma levar até 1 minuto. As fotos do registro são preservadas.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="font-serif text-2xl">Algo não foi bem.</p>
+                <p className="mt-3 text-sm text-muted-foreground">{regenerating.message}</p>
+                <Button
+                  onClick={() => setRegenerating({ kind: "idle" })}
+                  className="mt-6"
+                >
+                  Voltar
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </main>
   );
 }
@@ -234,6 +344,91 @@ function ErrorCard({
         Tentar de novo
       </Button>
     </div>
+  );
+}
+
+const TYPE_LABELS: Record<string, string> = {
+  quiz: "Quiz",
+  matching: "Pareamento",
+  ordering: "Ordenação",
+  fill_blank: "Completar",
+  tracing: "Traçado",
+  drawing: "Desenho",
+  letters: "Letras",
+};
+
+function NextStepCard({
+  pending,
+  childName,
+  onWantFree,
+}: {
+  pending: NextPending;
+  childName: string;
+  onWantFree: () => void;
+}) {
+  const href = `/chapters/${pending.chapterId}/stages/${pending.stageId}/${pending.activity.id}`;
+  return (
+    <article className="rounded-3xl border border-border bg-card p-6 sm:p-8">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
+          {childName ? `Continuar com ${childName}` : "Continuar a trilha"}
+        </span>
+        <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground">
+          {pending.chapterTitle}
+        </span>
+        <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground">
+          {pending.activity.estimatedMinutes} min
+        </span>
+      </div>
+
+      <p className="mt-5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+        Próxima etapa: {pending.stageTitle}
+      </p>
+      <h3 className="mt-2 font-serif text-3xl leading-tight tracking-tight">
+        {pending.activity.title}
+      </h3>
+
+      {pending.activity.objective && (
+        <section className="mt-5">
+          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+            Objetivo
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
+            {pending.activity.objective}
+          </p>
+        </section>
+      )}
+
+      <section className="mt-5">
+        <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+          Sobre a atividade
+        </p>
+        <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
+          {pending.activity.instructions}
+        </p>
+      </section>
+
+      <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-muted/40 px-3 py-1 text-[10px] uppercase tracking-wider text-muted-foreground">
+        {TYPE_LABELS[pending.activity.type] ?? pending.activity.type}
+      </div>
+
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+        <Link
+          href={href}
+          className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+        >
+          Começar atividade
+        </Link>
+        <Button
+          variant="outline"
+          className="h-12 flex-1 rounded-full"
+          onClick={onWantFree}
+        >
+          <RefreshCw className="mr-2 size-4" />
+          Ver sugestão livre
+        </Button>
+      </div>
+    </article>
   );
 }
 
@@ -452,7 +647,15 @@ function WeekGrid({ children }: { children: Child[] }) {
 /* Painel por filho                                                            */
 /* -------------------------------------------------------------------------- */
 
-function ChildPanel({ child }: { child: Child }) {
+function ChildPanel({
+  child,
+  onRegenerate,
+  regenerating,
+}: {
+  child: Child;
+  onRegenerate: () => void;
+  regenerating: boolean;
+}) {
   const band = bandForAge(child.birthDate);
   const interests = child.interests
     .map(interestLabel)
@@ -474,12 +677,25 @@ function ChildPanel({ child }: { child: Child }) {
             <span className="text-foreground/70">{band.label.toLowerCase()}</span>
           </p>
         </div>
-        <Link
-          href={`/historico/${child.id}`}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-foreground/80 transition hover:border-primary/40 hover:text-primary"
-        >
-          Histórico
-        </Link>
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
+          <Link
+            href={`/historico/${child.id}`}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-foreground/80 transition hover:border-primary/40 hover:text-primary"
+          >
+            Histórico
+          </Link>
+          <button
+            type="button"
+            onClick={onRegenerate}
+            disabled={regenerating}
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[11px] text-muted-foreground transition hover:text-foreground disabled:opacity-50"
+          >
+            <RefreshCw
+              className={cn("size-3", regenerating && "animate-spin")}
+            />
+            {regenerating ? "Refazendo..." : "Refazer trilhas"}
+          </button>
+        </div>
       </header>
 
       <section className="mt-6 grid gap-5 sm:grid-cols-2">

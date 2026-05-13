@@ -1,4 +1,9 @@
-import type { Curriculum, GeneratedActivity, Theme } from "@after-school/types";
+import type {
+  Curriculum,
+  GeneratedActivity,
+  GeneratedChapter,
+  Theme,
+} from "@after-school/types";
 
 // One curriculum per child. Persisted in localStorage so generation is
 // one-time per browser (until the user clears storage or re-onboards).
@@ -23,6 +28,88 @@ export function loadCurriculum(childId: string): Curriculum | null {
 export function clearCurriculum(childId: string): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(STORAGE_KEY(childId));
+}
+
+/**
+ * Apaga curriculum + progresso de TODOS os chapters daquele filho.
+ * Útil pro fluxo "Refazer trilhas" — depois disso a chamada de
+ * `api.generateCurriculum({ child })` recria do zero.
+ *
+ * (As fotos no IndexedDB ficam intactas; histórico visual preserva.)
+ */
+export function clearCurriculumAndProgress(
+  childId: string,
+  themes: readonly Theme[] = ["portugues", "matematica", "mundo", "arte"],
+): void {
+  if (typeof window === "undefined") return;
+  // Apaga curriculum.
+  localStorage.removeItem(STORAGE_KEY(childId));
+  // Apaga progresso de cada chapter (chave: 'after-school:progress:{chapterId}').
+  for (const theme of themes) {
+    localStorage.removeItem(`after-school:progress:${childId}__${theme}`);
+  }
+}
+
+/**
+ * Acha a próxima atividade pendente da criança, varrendo os chapters em ordem
+ * fixa (português → matemática → mundo → arte). Dentro de cada chapter, pega
+ * o primeiro stage com atividade não concluída, e dentro dele a primeira
+ * atividade não concluída.
+ *
+ * Retorna `null` se tudo está completo ou se não há curriculum.
+ *
+ * `isActivityDone(chapterId, stageId, activityId)` é injetado pelo caller
+ * (vem do progress.ts) pra evitar acoplamento circular entre os módulos.
+ */
+export type NextPending = {
+  childId: string;
+  chapterId: string;
+  chapterTitle: string;
+  chapterTheme: GeneratedChapter["theme"];
+  stageId: string;
+  stageTitle: string;
+  stageDescription: string;
+  activity: GeneratedActivity;
+};
+
+export function findNextPendingActivity(
+  childId: string,
+  isActivityDone: (
+    chapterId: string,
+    stageId: string,
+    activityId: string,
+  ) => boolean,
+): NextPending | null {
+  const c = loadCurriculum(childId);
+  if (!c) return null;
+  const order: GeneratedChapter["theme"][] = [
+    "portugues",
+    "matematica",
+    "mundo",
+    "arte",
+  ];
+  const chaptersInOrder = order
+    .map((t) => c.chapters.find((ch) => ch.theme === t))
+    .filter((x): x is GeneratedChapter => Boolean(x));
+  for (const chapter of chaptersInOrder) {
+    for (const stage of chapter.stages) {
+      for (const activity of stage.activities) {
+        if (!isActivityDone(chapter.id, stage.id, activity.id)) {
+          return {
+            childId,
+            chapterId: chapter.id,
+            chapterTitle: chapter.title,
+            chapterTheme: chapter.theme,
+            stageId: stage.id,
+            stageTitle: stage.title,
+            stageDescription: stage.description,
+            activity,
+          };
+        }
+      }
+    }
+  }
+  return null;
 }
 
 /**
