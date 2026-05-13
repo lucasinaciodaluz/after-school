@@ -54,6 +54,22 @@ Convenções:
 Cada versão é uma tag git: `git tag v0.4.0 && git push --tags`. Para
 recuperar uma release: `git checkout v0.4.0`.
 
+### v0.6.0 — 2026-05-13 · _Sugestão pela trilha + refazer trilhas_ (`55077ce`)
+**Added**
+- Helper `findNextPendingActivity` em `curriculum-storage`: varre os
+  chapters na ordem fixa e retorna a primeira atividade pendente.
+- `NextStepCard` na home substitui a sugestão livre quando há atividade
+  pendente na trilha. Botão "Começar atividade" linka direto pro player;
+  "Ver sugestão livre" cai pro fluxo antigo.
+- `clearCurriculumAndProgress(childId)`: apaga curriculum + progresso
+  dos 4 chapters da criança. Fotos do registro são preservadas.
+- Pílula "Refazer trilhas" no painel de cada filho, com confirmação +
+  overlay fullscreen igual ao do onboarding.
+
+**Changed**
+- Home só chama `/api/agents/suggest-activity` quando NÃO há atividade
+  pendente no curriculum (economiza chamada de LLM + dá mais coerência).
+
 ### v0.5.0 — 2026-05-13 · _Timestamps e ritmo da semana_ (`b692664`)
 **Added**
 - `progress.ts` agora persiste timestamp (unix ms) por stage e atividade.
@@ -136,15 +152,14 @@ recuperar uma release: `git checkout v0.4.0`.
 ---
 
 ### Unreleased (em andamento)
-Roadmap próximo. Vira `v0.6.0` quando shipar.
+Roadmap próximo.
 
-- **Persistência no Supabase**: schema Drizzle, endpoints CRUD para
-  curriculum/progress, auth via Supabase Auth.
-- **Sugestão diária ligada ao curriculum**: a sugestão de hoje passa a
-  ser a próxima atividade pendente da trilha.
-- **Refazer trilhas / editar perfil**: regeneração on-demand quando a
-  criança evolui ou o perfil muda.
 - **App mobile (Expo)**: trilhas + players + foto no celular.
+- **Persistência em backend**: a critério; opções abertas (Supabase,
+  Postgres direto, Firebase). Hoje tudo é local (localStorage +
+  IndexedDB) e sem auth.
+- **Editar perfil da criança**: hoje só dá pra "refazer com perfil
+  atual". Ideal poder atualizar idade/nível/interesses e regerar.
 
 ---
 
