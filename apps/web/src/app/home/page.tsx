@@ -407,6 +407,12 @@ function ChildPanel({ child }: { child: Child }) {
             <span className="text-foreground/70">{band.label.toLowerCase()}</span>
           </p>
         </div>
+        <Link
+          href={`/historico/${child.id}`}
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-foreground/80 transition hover:border-primary/40 hover:text-primary"
+        >
+          Histórico
+        </Link>
       </header>
 
       <section className="mt-6 grid gap-5 sm:grid-cols-2">

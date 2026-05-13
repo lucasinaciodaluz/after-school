@@ -9,6 +9,8 @@ import { parseChapterId, type LibraryActivity } from "@after-school/core";
 import type { GeneratedActivity } from "@after-school/types";
 import { appendActivityToStage, loadCurriculum } from "@/lib/curriculum-storage";
 import { ActivityPlayer } from "@/components/activities/player";
+import { PhotoGallery } from "@/components/activities/photo-gallery";
+import { activityKey } from "@/lib/photo-storage";
 import { api } from "@/lib/api";
 import {
   getCompletedActivityIds,
@@ -322,6 +324,10 @@ export default function StageActivityPage({
             )}
           </Button>
         </div>
+      </section>
+
+      <section className="mx-auto mt-4 w-full max-w-3xl px-5 sm:px-6">
+        <PhotoGallery activityKey={activityKey(id, sid, aid)} />
       </section>
 
       <section className="mx-auto mt-4 w-full max-w-3xl px-5 pb-16 sm:px-6">
