@@ -6,6 +6,7 @@ import { notFound, useRouter } from "next/navigation";
 import { ArrowRight, Check, Loader2, Printer, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { parseChapterId, type LibraryActivity } from "@after-school/core";
+import type { GeneratedActivity } from "@after-school/types";
 import { appendActivityToStage, loadCurriculum } from "@/lib/curriculum-storage";
 import { ActivityPlayer } from "@/components/activities/player";
 import { api } from "@/lib/api";
@@ -39,6 +40,7 @@ export default function StageActivityPage({
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [activity, setActivity] = useState<LibraryActivity | null>(null);
+  const [rawActivity, setRawActivity] = useState<GeneratedActivity | null>(null);
   const [stageTitle, setStageTitle] = useState("");
   const [allActivityIds, setAllActivityIds] = useState<string[]>([]);
   const [completed, setCompleted] = useState(false);
@@ -49,6 +51,9 @@ export default function StageActivityPage({
     | { kind: "loading" }
     | { kind: "error"; message: string }
   >({ kind: "idle" });
+  const [printing, setPrinting] = useState(false);
+  const [chapterTitle, setChapterTitle] = useState("");
+  const [childName, setChildName] = useState("");
 
   useEffect(() => {
     const parsed = parseChapterId(id);
@@ -66,6 +71,7 @@ export default function StageActivityPage({
     }
     setAllActivityIds(stage.activities.map((a) => a.id));
     setCompleted(getCompletedActivityIds(id, sid).has(aid));
+    setRawActivity(found);
     // GeneratedActivity is shape-compatible with LibraryActivity for the
     // player components — both share the same item shapes per type.
     setActivity({
@@ -85,12 +91,57 @@ export default function StageActivityPage({
       goal_area: chapter?.title ?? "",
     });
     setStageTitle(stage.title);
+    setChapterTitle(chapter?.title ?? "");
     setParentIntro(found.parentIntro ?? null);
     setObjective(found.objective ?? null);
+
+    // child name for the PDF cover
+    if (typeof window !== "undefined") {
+      try {
+        const raw = sessionStorage.getItem("primeiros-passos:onboarding");
+        if (raw) {
+          const onb = JSON.parse(raw) as {
+            children: { id: string; name: string }[];
+          };
+          const c = onb.children.find((cc) => cc.id === parsed.childId);
+          if (c) setChildName(c.name);
+        }
+      } catch {
+        // ignore
+      }
+    }
+
     setReady(true);
   }, [id, sid, aid, router]);
 
   const backHref = useMemo(() => `/chapters/${id}`, [id]);
+
+  async function handlePrint() {
+    if (!rawActivity) return;
+    setPrinting(true);
+    try {
+      const blob = await api.activityPdf({
+        activity: rawActivity,
+        chapterTitle,
+        stageTitle,
+        childName,
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${rawActivity.title}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      // give the browser a beat to start downloading before revoking.
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "Erro ao gerar PDF.";
+      alert(msg);
+    } finally {
+      setPrinting(false);
+    }
+  }
 
   async function handleGenerateExtra() {
     const parsed = parseChapterId(id);
@@ -200,11 +251,20 @@ export default function StageActivityPage({
           <Button
             variant="outline"
             className="h-10 shrink-0 rounded-full"
-            disabled
-            title="Em breve: gerar PDF imprimível"
+            onClick={handlePrint}
+            disabled={printing}
           >
-            <Printer className="mr-2 size-4" />
-            Imprimir
+            {printing ? (
+              <>
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                Gerando PDF...
+              </>
+            ) : (
+              <>
+                <Printer className="mr-2 size-4" />
+                Imprimir
+              </>
+            )}
           </Button>
         </div>
       </header>

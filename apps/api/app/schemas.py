@@ -135,6 +135,20 @@ class GeneratedChapter(BaseModel):
     )
 
 
+class ActivityPdfInput(BaseModel):
+    """Entrada do endpoint /api/curriculum/activity-pdf.
+
+    O frontend envia a atividade que está vendo (já está no localStorage do
+    navegador) + contexto pra capa do PDF. Nada precisa ser regenerado por LLM
+    — o renderer só formata o que recebeu.
+    """
+
+    activity: GeneratedActivity
+    chapterTitle: str = ""
+    stageTitle: str = ""
+    childName: str = ""
+
+
 class GenerateExtraActivityInput(BaseModel):
     """Entrada do endpoint /api/curriculum/extra-activity.
 

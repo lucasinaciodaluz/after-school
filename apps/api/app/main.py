@@ -8,10 +8,14 @@ if os.getenv("VERCEL") is None:
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from fastapi.responses import Response
+
 from app.agents.curriculum import generate_curriculum, generate_extra_activity
 from app.agents.suggest_activity import suggest_activity
+from app.pdf import render_activity_pdf
 from app.schemas import (
     Activity,
+    ActivityPdfInput,
     Curriculum,
     GeneratedActivity,
     GenerateCurriculumInput,
@@ -58,3 +62,24 @@ def extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivity:
         return generate_extra_activity(inp)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/curriculum/activity-pdf")
+def activity_pdf(inp: ActivityPdfInput) -> Response:
+    try:
+        pdf_bytes = render_activity_pdf(
+            inp.activity,
+            chapter_title=inp.chapterTitle,
+            stage_title=inp.stageTitle,
+            child_name=inp.childName,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    safe_title = inp.activity.title.replace('"', "").replace("\n", " ").strip() or "atividade"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "content-disposition": f'attachment; filename="{safe_title}.pdf"',
+        },
+    )
