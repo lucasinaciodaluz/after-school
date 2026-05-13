@@ -1,5 +1,6 @@
 import anthropic
 
+from app.rag import retrieve_book_context
 from app.schemas import Activity, SuggestActivityInput
 from app.utils.age import age_in_months
 
@@ -47,6 +48,24 @@ SYSTEM = " ".join(
 _client = anthropic.Anthropic()
 
 
+def _build_rag_query(inp: SuggestActivityInput) -> str:
+    ages = [str(age_in_months(c.birthDate) // 12) for c in inp.children if c.birthDate]
+    age_part = f"crianças de {', '.join(ages)} anos" if ages else "criança"
+    interests = sorted({i for c in inp.children for i in (c.interests or [])})
+    interests_part = f"interesses: {', '.join(interests)}" if interests else ""
+    levels = sorted({c.level for c in inp.children if c.level})
+    level_part = f"nível: {', '.join(levels)}" if levels else ""
+    return " — ".join(
+        p for p in [
+            "atividade educativa em casa",
+            age_part,
+            interests_part,
+            level_part,
+            "leitura escrita matemática consciência fonológica",
+        ] if p
+    )
+
+
 def suggest_activity(inp: SuggestActivityInput) -> Activity:
     children_lines: list[str] = []
     for c in inp.children:
@@ -65,6 +84,13 @@ def suggest_activity(inp: SuggestActivityInput) -> Activity:
         else "sem preferência declarada"
     )
 
+    book_context = retrieve_book_context(_build_rag_query(inp), top_k=6)
+    context_block = (
+        f"\n\nContexto do livro \"A Mente Bem Treinada\" (use como inspiração, sem citar o livro nem páginas):\n\n{book_context}\n"
+        if book_context
+        else ""
+    )
+
     prompt = "\n".join(
         [
             f"Família com {len(inp.children)} filho(s):",
@@ -74,7 +100,7 @@ def suggest_activity(inp: SuggestActivityInput) -> Activity:
             f"Momentos preferidos: {moments_text}.",
             f"Intenção da mãe: {GOAL_LABELS.get(inp.goal, 'não informada')}.",
             f"Preferência sobre irmãos juntos: {MULTI_LABELS.get(inp.multiChildMode, 'não informada')}.",
-            "",
+            context_block,
             "Sugira UMA atividade apropriada para HOJE que respeite tempo, momento e intenção descritos.",
         ]
     )

@@ -124,9 +124,17 @@ export default function HomePage() {
           >
             After School
           </Link>
-          <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
-            Semana 1 / 8
-          </span>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/atividades"
+              className="text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground"
+            >
+              Biblioteca
+            </Link>
+            <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
+              Semana 1 / 8
+            </span>
+          </div>
         </div>
 
         <div className="mt-10">

@@ -6,6 +6,8 @@ function key(chapterId: string): string {
 
 type StoredProgress = {
   completedStageIds: string[];
+  // Atividades concluídas dentro de cada stage. Chave = stageId, valor = ids.
+  completedActivitiesByStage?: Record<string, string[]>;
 };
 
 function read(chapterId: string): StoredProgress | null {
@@ -34,7 +36,10 @@ export function ensureSeeded(chapterId: string, stageIds: string[]): void {
   const existing = read(chapterId);
   if (existing) return;
   if (stageIds.length === 0) return;
-  write(chapterId, { completedStageIds: [stageIds[0]] });
+  write(chapterId, {
+    completedStageIds: [stageIds[0]],
+    completedActivitiesByStage: {},
+  });
 }
 
 export function getCompletedStageIds(chapterId: string): Set<string> {
@@ -47,11 +52,61 @@ export function setStageCompleted(
   stageId: string,
   completed: boolean,
 ): Set<string> {
-  const current = getCompletedStageIds(chapterId);
-  if (completed) current.add(stageId);
-  else current.delete(stageId);
-  write(chapterId, { completedStageIds: [...current] });
-  return current;
+  const stored = read(chapterId) ?? { completedStageIds: [] };
+  const stages = new Set(stored.completedStageIds);
+  if (completed) stages.add(stageId);
+  else stages.delete(stageId);
+  write(chapterId, {
+    ...stored,
+    completedStageIds: [...stages],
+  });
+  return stages;
+}
+
+export function getCompletedActivityIds(
+  chapterId: string,
+  stageId: string,
+): Set<string> {
+  const stored = read(chapterId);
+  return new Set(stored?.completedActivitiesByStage?.[stageId] ?? []);
+}
+
+/**
+ * Marca/desmarca uma atividade como concluída. Se a marcação fizer todas as
+ * atividades do stage ficarem completas, o stage também é marcado como concluído
+ * automaticamente. (Não desmarca o stage automaticamente — pra evitar "perder"
+ * progresso quando a pessoa desmarca uma atividade.)
+ *
+ * Retorna o novo conjunto de atividades concluídas naquele stage.
+ */
+export function setActivityCompleted(
+  chapterId: string,
+  stageId: string,
+  activityId: string,
+  completed: boolean,
+  allActivityIdsInStage: string[],
+): Set<string> {
+  const stored = read(chapterId) ?? { completedStageIds: [] };
+  const map = { ...(stored.completedActivitiesByStage ?? {}) };
+  const cur = new Set(map[stageId] ?? []);
+  if (completed) cur.add(activityId);
+  else cur.delete(activityId);
+  map[stageId] = [...cur];
+
+  const stages = new Set(stored.completedStageIds);
+  if (
+    completed &&
+    allActivityIdsInStage.length > 0 &&
+    allActivityIdsInStage.every((id) => cur.has(id))
+  ) {
+    stages.add(stageId);
+  }
+
+  write(chapterId, {
+    completedStageIds: [...stages],
+    completedActivitiesByStage: map,
+  });
+  return cur;
 }
 
 export function resetProgress(chapterId: string): void {

@@ -1,0 +1,778 @@
+{
+  "portugues": {
+    "4-5": [
+      {
+        "title": "Caça aos sons do dia",
+        "description": "Escolha 3 objetos da casa e brinque de ouvir o som inicial de cada nome: \"mesa\" começa com /m/, \"bola\" com /b/. Diga o nome bem devagar, destaque o primeiro som e peça para a criança repetir e achar outro objeto que comece igual.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Bate-palmas das sílabas",
+        "description": "Falem palavras curtas do cotidiano e batam palmas para cada pedacinho: ca-sa, bo-la, bo-ne-ca. Depois, peça para a criança escolher um brinquedo e mostrar quantas palmas a palavra dele tem.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Qual palavra rima?",
+        "description": "Diga duas palavras que rimam e uma que não rima, como \"pato, gato, sapato\". A criança aponta quais combinam no final e, se quiser, inventa outra palavra engraçada para entrar na brincadeira.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Montando palavras com letras",
+        "description": "Use tampinhas, cartões ou letras de papel para montar palavras de 3 letras, como B-A-LA, C-A-SA, M-A-LA. Você diz os sons separados e a criança junta as letras na ordem, lendo junto com você sem pressa.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Ache a letra do som",
+        "description": "Escreva algumas letras em papéis ou use ímãs da geladeira. Faça pedidos simples como \"me traga a letra de /m/\" ou \"cadê a letra que faz o som de /t/?\" e depois peça para a criança dizer uma palavra que comece com aquela letra.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Leitura curtinha com autonomia",
+        "description": "Monte ou escolha frases muito simples com palavras já trabalhadas, como \"A mãe vê a bola.\" Leia primeiro com apoio e depois peça para a criança tentar sozinha, apontando as palavras e tentando juntar os sons com calma.",
+        "durationMinutes": 20
+      }
+    ],
+    "0-2": [
+      {
+        "title": "Brincar de sons do dia a dia",
+        "description": "Faça barulhos simples com a boca, as mãos e objetos da casa: bater palmas, assoprar, fazer \"mmm\", \"pá-pá\" e \"tchiii\". Depois, pause e espere a criança olhar, sorrir, tentar imitar ou se aproximar do som.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Cadê o som?",
+        "description": "Escolha dois ou três objetos conhecidos, como bola, mamadeira e sapato. Nomeie cada um devagar, repetindo a palavra com clareza e destacando o primeiro som: \"b-b-bola\", \"s-s-sapato\". Se a criança já balbucia, celebre qualquer tentativa de repetir.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Canta e aponta",
+        "description": "Cante uma música curta com o nome da criança, membros da família ou objetos da rotina. Aponte para a pessoa ou objeto enquanto fala, para ligar som, significado e atenção compartilhada. Repita várias vezes, deixando a criança participar com gestos, olhar ou sons.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Livrinho de perguntas e respostas",
+        "description": "Leia um livro de imagens ou conte uma história curtinha. Em seguida, faça perguntas simples sobre o que acabou de acontecer e, se a criança não responder, responda você mesmo em frase completa e convide-a a repetir uma palavra ou parte da frase.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "A primeira caça às letras",
+        "description": "Mostre letras grandes em papel, revista ou embalagem: uma de cada vez, sem pressa. Diga o nome da letra e um som curto ligado a uma palavra conhecida, como \"M de mamãe\" ou \"B de bola\", e peça que a criança aponte, toque ou encontre a mesma letra em outro lugar.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Jogo de combinar som e letra",
+        "description": "Separe 3 a 5 letras bem conhecidas e objetos ou figuras que comecem com esses sons. Diga uma palavra, deixe a criança procurar a letra correspondente e, se ela conseguir, incentive a \"escutar o começo\" da palavra antes de escolher. Termine pedindo que ela mostre uma letra e você diga o som junto com ela.",
+        "durationMinutes": 20
+      }
+    ],
+    "2-3": [
+      {
+        "title": "Caça aos sons da casa",
+        "description": "Escolha 3 objetos bem conhecidos e faça sons deles de um jeito brincalhão: \"b-b-b\" para bola, \"m-m-m\" para mamãe, \"p-p-p\" para panela. Diga a palavra inteira devagar, destacando o começo, e peça para a criança imitar o som e apontar o objeto. Se ela quiser, deixe que troque a ordem e você imita também.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Letras do dia a dia",
+        "description": "Pegue letras de papel, ímãs ou tampinhas com letras desenhadas e mostre uma por vez. Fale o nome da letra, depois o som curto: \"B faz b\"; \"M faz m\". Espalhe 3 ou 4 letras sobre a mesa e peça para a criança encontrar a letra que você falou, como um jogo rápido.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Pareamento som e objeto",
+        "description": "Separe alguns objetos da casa que comecem com sons fáceis, como bola, dado, toalha, mala e copo. Diga duas ou três opções e convide a criança a escolher qual começa com o som que você fez. Depois, vocês podem colocar cada objeto perto de uma letra correspondente.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Duplas que rimam",
+        "description": "Brinque com pares simples de palavras que soam parecido, como pão/mão, bola/cola, mala/casa, pato/gato. Fale uma palavra e deixe a criança tentar achar outra que termine parecido, mesmo que seja uma brincadeira de inventar palavras engraçadas. O objetivo é ouvir que as palavras podem combinar no final.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Montando palavras de brinquedo",
+        "description": "Use cartões com sílabas ou letras grandes para montar palavras curtas de três sons, como sol, mão, pé, mapa ou bolo, sempre que fizer sentido para a idade e para o vocabulário da criança. Você pode dizer cada pedacinho em voz alta enquanto monta, e a criança repete junto. Se cansar, façam só uma ou duas palavras e celebrem a tentativa.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Minha primeira leitura com ajuda",
+        "description": "Escolha frases curtinhas com imagens e letras grandes, como \"A bola é azul\" ou \"O gato pula\". Leia primeiro você, apontando para cada palavra, e depois convide a criança a completar uma palavra final ou a reconhecer uma letra ou som conhecido. Aos poucos, deixe que ela tente ler uma parte sozinha, enquanto você oferece apoio sem pressa.",
+        "durationMinutes": 25
+      }
+    ],
+    "3-4": [
+      {
+        "title": "Caça aos sons do dia",
+        "description": "Escolha 3 objetos da casa e brinque de achar um som no começo de cada palavra, como em \"bola\", \"boca\" e \"bolo\". Diga a palavra devagar, destaque o primeiro som e peça para a criança repetir, sem pressa.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Par de letras e sons",
+        "description": "Mostre 3 a 5 letras em papel, em ímãs ou em cartões feitos à mão. Para cada uma, diga o nome da letra e um som curto associado a ela, como \"m de mamãe\" ou \"b de bola\", sempre com bastante repetição e em clima de brincadeira.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Achou a letra",
+        "description": "Espalhe letras pela casa e peça para a criança encontrar uma letra específica pelo nome ou pelo som que ela faz. Se preferir, faça o caminho inverso: mostre a letra e peça para ela falar um objeto que comece com aquele som.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Juntando pedacinhos",
+        "description": "Use sílabas simples com apoio visual, como cartões separados em partes: \"bo\" + \"la\", \"ma\" + \"ta\". Leia junto, apontando cada pedaço, e convide a criança a juntar os sons até formar a palavra inteira.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Leitura de palavras curtinhas",
+        "description": "Monte pequenas listas com palavras de 3 letras bem regulares, usando letras em papel ou letras de geladeira. Leia uma palavra por vez, devagar, e deixe a criança tentar sozinha antes de você ajudar, sempre celebrando o esforço de ouvir os sons.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Mini-leitura com participação",
+        "description": "Escolha uma frase curta ou um livrinho simples com poucas palavras e leia junto, apontando cada palavra. Faça pausas para a criança completar uma palavra conhecida, repetir uma frase inteira e, no final, contar com as próprias palavras o que aconteceu.",
+        "durationMinutes": 25
+      }
+    ],
+    "5-6": [
+      {
+        "title": "Caça aos sons do dia",
+        "description": "Separe 5 a 8 objetos da casa e diga o nome de cada um bem devagar, destacando o som inicial: \"mmmmesa\", \"ssssabão\", \"bbbbola\". Peça que a criança encontre, em volta da casa, algo que comece com o mesmo som e tragam para perto de vocês.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Qual é a letra que faz esse som?",
+        "description": "Escolha três sons fáceis, como /m/, /b/ e /c/ de \"cão\". Mostre a letra em papel ou imã de geladeira e diga: \"Essa letra faz esse som\"; depois peça que a criança repita e aponte a letra certa quando você falar o som.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Batalha das sílabas",
+        "description": "Escreva em pedaços de papel sílabas simples como BA, BO, CA, CO, MA, MO. Leia uma sílaba por vez e brinque de montar palavrinhas orais com elas, trocando as fichas como se fosse um jogo de encaixe.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Lendo palavras de três letras",
+        "description": "Monte palavras curtas com letras móveis ou em cartões, como PATO não, mas sim PÉ? melhor: PÃO não; use C-A-L, M-A-L, S-A-L, P-A-T-O não. Comece com palavras simples de três letras formadas por consoante + vogal + consoante, leia junto e peça que a criança aponte cada som antes de falar a palavra inteira.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Da palavra à frase curtinha",
+        "description": "Escreva duas ou três frases bem curtas com palavras já conhecidas, por exemplo: \"A mala é da Ana.\" Leia com a criança, peça que ela localize uma palavra específica e, depois, tente ler a frase inteira sozinha com sua ajuda se necessário.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Minha leitura com ajuda mínima",
+        "description": "Escolha um livrinho simples de sílabas e palavras conhecidas. Combine um ritual curto: a criança lê sozinha um trecho pequeno, você só ajuda quando ela travar, e depois vocês conversam sobre o que foi lido com perguntas bem diretas e respostas em frase completa.",
+        "durationMinutes": 25
+      }
+    ],
+    "6+": [
+      {
+        "title": "Caça ao som inicial",
+        "description": "Escolha 3 objetos da casa e combine um som inicial com cada um, como /m/ em \"mamãe\" ou /b/ em \"bola\". A criança escuta, aponta o objeto certo e repete a palavra devagar, brincando com o som do começo.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Letras na geladeira",
+        "description": "Use ímãs, cartões ou pedaços de papel com letras para brincar de achar e nomear. Você fala o nome e o som de uma letra, e a criança procura a correspondente; depois, troquem de papel e deixem a criança perguntar para você.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Bater palmas nas sílabas",
+        "description": "Falem palavras do dia a dia e batam palmas para cada pedacinho sonoro. Comece com nomes da família, objetos da casa e comidas, ajudando a criança a perceber como a palavra se parte em partes menores.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Montando palavras de três letras",
+        "description": "Com letras recortadas, tampinhas ou cartões, montem palavras simples como sol, mão, sapo ou cama, conforme o nível da criança. Primeiro leia junto, apontando cada letra; depois, deixe a criança tentar juntar os sons e dizer a palavra inteira.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Leitura com pausas e pistas",
+        "description": "Escolha frases curtas ou um livro bem simples e leia junto, pausando quando a criança travar. Se necessário, diga a palavra, destaque a letra ou o som que ajuda, e peça que ela repita a frase completa para seguir adiante.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Ler para entender e contar de novo",
+        "description": "Depois da leitura, faça perguntas simples sobre o que aconteceu, quem fez o quê e por quê. Incentive a criança a responder com frases completas e, em seguida, a contar a história com as próprias palavras, olhando para o livro sempre que precisar de apoio.",
+        "durationMinutes": 20
+      }
+    ]
+  },
+  "matematica": {
+    "0-2": [
+      {
+        "title": "Cadê o 1?",
+        "description": "Espalhe 2 ou 3 objetos grandes pela casa, como colheres, blocos ou tampinhas grandes. Mostre um de cada vez e diga o número com calma, deixando a criança olhar, tocar e apontar. Se quiser, faça uma pequena pausa antes de revelar o próximo objeto, como uma brincadeira de surpresa.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Duas mãos, dois objetos",
+        "description": "Pegue pares de coisas do dia a dia, como meias, copos ou brinquedos pequenos. Mostre dois de cada vez, juntando e separando, e nomeie: \"um\", \"dois\". Para bebês, vale bater palminhas duas vezes, entregar dois cubos ou mostrar dois dedos.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Parece igual?",
+        "description": "Separe objetos por formas simples: redondo, quadrado, comprido. Use itens fáceis de casa, como tampa, caixa, prato, guardanapo dobrado ou esponja. A criança pode tocar, comparar e ajudar a formar pequenos grupos parecidos.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Meu primeiro padrão",
+        "description": "Monte sequências curtas com dois elementos, como colher-prato-colher-prato, ou bloco-vermelho-bloco-azul. Faça bem devagar e convide a criança a completar a próxima peça com você. Se ela ainda não falar, pode apontar, entregar ou repetir a ação.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Contando no cotidiano",
+        "description": "Escolha um momento da rotina, como arrumar frutas na tigela, colocar talheres na mesa ou guardar brinquedos. Conte junto até 3, 4 ou 5, sempre com os objetos na mão. Repita a mesma contagem em dias diferentes, sem pressa.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Caça às formas e aos números",
+        "description": "Convide a criança a procurar formas e números pela casa: o círculo do prato, o quadrado do azulejo, o número na porta, o três da embalagem. Depois, ajude-a a separar os achados em pequenos grupos ou a montar uma fila simples, aumentando um pouco a participação dela.",
+        "durationMinutes": 25
+      }
+    ],
+    "2-3": [
+      {
+        "title": "Caça às formas pela casa",
+        "description": "Espalhe pela casa objetos simples com formas parecidas com círculo, quadrado, triângulo e retângulo: prato, tampa, guardanapo, livro, caixa. Caminhe com a criança procurando e nomeando cada forma com calma, como uma pequena caça ao tesouro.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Contar e guardar",
+        "description": "Separe feijões, tampinhas ou botões e peça para a criança colocar 1, 2, 3 itens em potinhos ou copos. Conte junto em voz alta enquanto ela coloca e tira os objetos, sem pressa, deixando ela tocar e ver os números acontecerem.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Onde está o número?",
+        "description": "Escreva números grandes em folhas ou em pedaços de papel, de 1 a 5, e espalhe no chão ou na mesa. Diga um número por vez para a criança apontar, pegar ou levar até você, brincando de encontrar o número falado.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Formas com comida",
+        "description": "Na hora do lanche, corte pão, fruta ou queijo em pedaços simples e mostre metade, dois pedaços ou quatro pedaços. Converse sobre o que ficou igual, o que é maior e o que é menor, usando palavras do dia a dia.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Padrões que se repetem",
+        "description": "Monte uma fileira com dois objetos alternados, como colher e garfo, pedra e tampinha, bloco vermelho e azul. Comece o padrão e peça para a criança continuar, primeiro imitando, depois tentando sozinha por alguns passos.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Pequena loja de números",
+        "description": "Brinquem de lojinha com moedas de brinquedo, tampinhas ou papéis com números. A criança escolhe 1, 2 ou 3 itens, conta o que levou e separa a quantidade combinada, acompanhando você em pequenas trocas e escolhas com um pouco mais de autonomia.",
+        "durationMinutes": 20
+      }
+    ],
+    "3-4": [
+      {
+        "title": "Caça às formas da casa",
+        "description": "Escolha 3 formas simples para procurar pela casa: círculo, quadrado e triângulo. Vocês podem apontar objetos reais que combinem com cada forma, como prato, almofada e cabide, sem precisar desenhar nada. Para fechar, separem os objetos em três pequenos grupos.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Contando tesouros do dia a dia",
+        "description": "Separe feijões, tampinhas, botões ou blocos e brinque de contar devagar juntos até 5, depois até 10. A criança pode colocar um objeto por vez em uma fileira, tocando e falando o número em voz alta. No fim, pergunte: “Quantos sobraram?” e repitam com quantidades diferentes.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Onde mora cada número?",
+        "description": "Faça cartões simples com números de 1 a 5 em papel ou escreva-os em folhas soltas. A criança escolhe um cartão e coloca ao lado da quantidade certa de tampinhas, colherzinhas ou brinquedos pequenos. Comece com pares bem fáceis e vá aumentando aos poucos, sempre conferindo juntos.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Dobrar e dividir lanches",
+        "description": "Use uma fruta, pão, sanduíche ou biscoito grande para mostrar metade e quartos de forma concreta. Enquanto corta, diga com calma o que está acontecendo: “agora temos duas partes iguais”, “agora ficou em quatro partes”. Depois, a criança pode montar de novo as partes, como um pequeno quebra-cabeça.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Padrões com o corpo e com objetos",
+        "description": "Crie sequências simples, como palma-palma-pausa ou bloco-vermelho-bloco-azul. A criança observa, continua o padrão e depois cria o seu próprio. Se quiser, troquem para sequências com mais um passo, como grande-pequeno-grande-pequeno.",
+        "durationMinutes": 18
+      },
+      {
+        "title": "Mini-loja de brincar",
+        "description": "Monte uma lojinha com 3 a 5 objetos da casa e etiquetas com preços simples, de 1 a 5. A criança escolhe um item, conta “moedas” de mentirinha com tampinhas ou feijões e entrega a quantidade certa. No final, pergunte o que ela comprou, quanto pagou e se sobrou alguma moeda, deixando ela resolver com mais autonomia.",
+        "durationMinutes": 25
+      }
+    ],
+    "4-5": [
+      {
+        "title": "Caça aos números da casa",
+        "description": "Escolha 3 a 5 números que existam no ambiente: na porta, no relógio, em embalagens ou em revistas. Caminhe com a criança procurando, apontando e dizendo o nome de cada número em voz alta. Se quiser, peça que ela traga um objeto para cada número encontrado, como uma tampa, um botão ou um grão de feijão.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Contando com as mãos e com objetos",
+        "description": "Separe pequenos objetos do dia a dia, como feijões, moedas ou tampinhas. Mostre um número pequeno, como 1 a 5, e peça para a criança montar a mesma quantidade em uma fileira ou pilha. Depois, inverta: você monta os objetos e ela conta quantos há.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Formas no lanche",
+        "description": "Durante um lanche, observe e nomeie formas simples em alimentos ou utensílios: círculo, quadrado, triângulo e retângulo. Você pode cortar um sanduíche em metades ou em quartos e falar sobre o que mudou. Convide a criança a encontrar outras formas parecidas na cozinha.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Padrões com cores e sons",
+        "description": "Monte uma sequência simples com dois elementos, como vermelho-azul-vermelho-azul, usando tampinhas, blocos ou pedaços de papel. Peça para a criança continuar o padrão. Depois, crie um padrão com palmas, batidas na mesa ou passos, e deixe a criança completar.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Mercadinho de brinquedo",
+        "description": "Separe alguns objetos para brincar de compras: frutas, embalagens vazias, moedas de brinquedo ou tampinhas. Diga um preço simples de 1 a 5 e peça para a criança 'comprar' contando os itens ou separando a quantidade pedida. Em seguida, troquem os papéis para ela também fazer pedidos.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Juntando e separando grupos",
+        "description": "Use feijões, palitos ou blocos para mostrar pequenas somas e retiradas. Faça dois grupos visíveis, como 3 e 2, e junte os dois enquanto a criança conta o total. Depois, mostre um grupo de 5 e tire 1 ou 2, perguntando quantos restam. No final, incentive a criança a inventar uma conta com os objetos.",
+        "durationMinutes": 25
+      }
+    ],
+    "5-6": [
+      {
+        "title": "Caça aos números da casa",
+        "description": "Espalhe cartões feitos em papel com números de 0 a 10 pela casa. Peça para a criança encontrar um cartão, dizer o número em voz alta e trazer uma quantidade igual de objetos pequenos, como tampinhas ou feijões.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Formas no cotidiano",
+        "description": "Conversem procurando círculos, quadrados, triângulos e retângulos em objetos da casa. Depois, desenhem juntos essas formas em papel ou no chão com giz, nomeando cada uma.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Coleções e contagens",
+        "description": "Separe pequenos grupos de objetos do dia a dia, como botões, talheres ou blocos. A criança conta cada grupo com calma, compara qual tem mais ou menos e organiza os objetos em fileiras para não se perder.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Padrões que se repetem",
+        "description": "Use tampinhas, peças de brinquedo, meias ou colheres para montar sequências simples, como vermelho-azul-vermelho-azul. Peça para a criança continuar o padrão e, depois, inventar um padrão para você completar.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Mercadinho em casa",
+        "description": "Brinquem de comprar e vender usando moedas, embalagens vazias ou alimentos de brinquedo. A criança pode contar itens, separar pequenas quantidades e escolher combinações simples, como 2 maçãs e 3 bananas, somando com objetos reais.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Construindo e registrando",
+        "description": "Monte figuras e pequenas construções com blocos, palitos ou canudos e depois desenhe o que foi feito, marcando quantas peças foram usadas. Se quiser, proponha desafios como fazer a mesma forma de outro jeito ou comparar dois conjuntos de peças.",
+        "durationMinutes": 25
+      }
+    ],
+    "6+": [
+      {
+        "title": "Caça às quantidades",
+        "description": "Separe objetos pequenos da casa, como tampinhas, feijões ou botões. Espalhe de 1 a 5 itens e peça para a criança contar, tocar em cada um e dizer onde há mais ou menos.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Desenho de números grandes",
+        "description": "Em uma folha, no quadro ou no chão com giz, escrevam números grandes juntos. Você pode falar um número e a criança tenta desenhá-lo com calma, sem preocupação com alinhamento perfeito.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Formas no dia a dia",
+        "description": "Passeie pela casa procurando círculos, quadrados, triângulos e retângulos em objetos comuns. A criança pode apontar, nomear e, depois, desenhar uma forma de cada em papel.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Metades e quartos na prática",
+        "description": "Use frutas, pão, sanduíche ou massinha para cortar em metade e em quatro partes. Enquanto corta, converse sobre o que ficou igual, o que ficou menor e quantas partes apareceram.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Construindo padrões",
+        "description": "Monte sequências simples com dois ou três objetos, como colher, garfo, colher, garfo. A criança continua o padrão, cria um novo e explica a regra com as próprias palavras.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Mercadinho e contas de verdade",
+        "description": "Brinquem de compra e venda com moedas, embalagens vazias e etiquetas com preços baixos. A criança lê números, soma dois valores simples, separa troco fictício e compara qual item custa mais ou menos.",
+        "durationMinutes": 30
+      }
+    ]
+  },
+  "mundo": {
+    "0-2": [
+      {
+        "title": "Olhos de ver",
+        "description": "Sente com a criança perto de uma janela ou no chão da casa e escolham juntos três coisas para olhar com calma: uma planta, um objeto e uma luz ou sombra. Aponte e nomeie devagar: “folha”, “porta”, “sol”, “sombra”, deixando a criança tocar ou seguir com os olhos o que chamou atenção.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "O passeio dos sons",
+        "description": "Faça uma caminhada curta pela casa, quintal ou calçada, parando em dois ou três lugares para escutar. Vocês podem imitar sons, como vento, pássaro, carro ou água, e repetir palavras simples para a criança acompanhar.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Mão na natureza",
+        "description": "Recolham com cuidado alguns materiais seguros do cotidiano: uma folha, uma pedra, um galhinho, um fruto grande ou uma flor caída. Observe um por um, mostre cores, formas e texturas, e deixe a criança segurar, passar de uma mão para a outra ou comparar “macio” e “áspero”.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Quem vive aqui?",
+        "description": "Olhem pela casa, varanda ou jardim procurando sinais de vida: insetos, pássaros, plantas, bichinhos de estimação ou marcas como ninho, casca, pegadas de barro. Converse com perguntas simples — “onde ele mora?”, “o que ele faz?” — sem precisar responder tudo, só observar e imaginar juntos.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "A planta que muda",
+        "description": "Escolham uma semente, um feijão ou uma muda fácil de acompanhar e plantem em algodão, copo com terra ou vaso pequeno. Durante alguns dias, observem se apareceu raiz, broto, folha ou mudança na cor, ajudando a criança a notar que as coisas vivas vão se transformando aos poucos.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Meu mini caderno do mundo",
+        "description": "Montem um pequeno registro com desenhos, fotos ou recortes de 3 coisas observadas ao longo da semana: um animal, uma planta e um detalhe da casa ou da rua. Peça que a criança mostre o que viu com palavras curtas, e você pode escrever a fala dela ao lado, criando uma pequena coleção de descobertas.",
+        "durationMinutes": 25
+      }
+    ],
+    "2-3": [
+      {
+        "title": "Caça aos sons de fora",
+        "description": "Abra a janela ou vá até a porta e escolham juntos 3 sons do mundo perto de vocês: passarinho, carro, vento, cachorro, chuva. Você fala o nome do que ouviu e a criança tenta repetir, apontar ou imitar o som.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Passeio de observador",
+        "description": "Façam uma volta curta pela casa, quintal ou calçada procurando uma coisa de cada vez: uma folha, uma pedra, uma flor, uma sombra, um inseto. Pergunte: “O que é isso?” e “Como é?” para a criança tocar, olhar e responder do jeito dela.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Animais da casa e do caminho",
+        "description": "Escolham 2 ou 3 animais que a criança já conhece, como cachorro, gato, pássaro ou formiga. Observem imagens, brinquedos ou os próprios animais, e conversem sobre partes simples: olhos, patas, asas, bico, rabo.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Onde mora e o que faz",
+        "description": "Conversem sobre um animal, planta ou pessoa e montem pequenas combinações com palavras e gestos: quem voa, quem anda, quem come folha, quem bebe água, quem cresce na terra. A criança pode separar objetos ou figuras em grupos simples enquanto vocês nomeiam tudo juntos.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "História de um ser vivo",
+        "description": "Escolham uma planta, um bichinho ou uma pessoa da família e contem uma pequena história de começo, meio e fim: “era pequeno”, “cresceu”, “mudou”. A criança pode encenar com bonecos, desenhar ou mostrar com as mãos como algo foi mudando.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Meu mini caderno da natureza",
+        "description": "A criança escolhe 3 coisas observadas na semana — um animal, uma planta e algo do cotidiano, como nuvem, pedra ou fruta — e dita para você uma frase sobre cada uma. Depois, ela cola um desenho, faz um rabisco ou aponta uma foto para montar uma pequena coleção de descobertas.",
+        "durationMinutes": 25
+      }
+    ],
+    "3-4": [
+      {
+        "title": "Caça ao que está perto",
+        "description": "Escolha um cantinho da casa ou do quintal e faça uma pequena caça aos detalhes: uma folha, uma pedra, um brinquedo, uma sombra, uma planta. O adulto nomeia o que a criança vê, e juntos dizem uma característica de cada coisa, como cor, tamanho ou textura.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Onde isso mora?",
+        "description": "Separe objetos do cotidiano em grupos simples: coisas da cozinha, do banheiro, do quarto, do jardim ou da rua. A criança ajuda a colocar cada item no lugar certo e vocês conversam sobre por que alguns objetos ficam juntos.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Quem cresce, o que muda?",
+        "description": "Observe uma planta, uma fruta, um animal de brinquedo ou fotos de um bebê e de uma criança. Pergunte: o que mudou? O que continua parecido? A criança pode apontar, comparar e contar com as próprias palavras o que percebeu.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Pequenos cientistas da água",
+        "description": "Use copos, colher, gelo, água e um pano para testar o que acontece quando algo derrete, molha, afunda ou flutua. Faça previsões simples antes de cada teste e deixe a criança mexer e descrever o que aconteceu.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Desenhando o que observei",
+        "description": "Depois de uma caminhada curta ou de observar uma planta/animal pela janela, peça que a criança faça um desenho com 2 ou 3 detalhes importantes. Em seguida, o adulto escreve uma frase ditada pela criança sobre o que ela viu.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Meu mini livro do mundo perto de mim",
+        "description": "Monte com a criança um livrinho de 3 páginas com temas diferentes: um animal, uma planta e uma coisa da casa ou da rua. Em cada página, ela desenha, você escreve o nome e vocês contam juntos duas coisas que aprenderam sobre aquele tema.",
+        "durationMinutes": 25
+      }
+    ],
+    "4-5": [
+      {
+        "title": "Caça às pistas da casa",
+        "description": "Percorram a casa juntos procurando 5 coisas que vêm da natureza ou lembram a natureza: uma folha, uma pedra, uma semente, uma madeira, uma concha, uma fruta. A criança aponta, você nomeia e conversa sobre cor, forma, tamanho e textura.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Ouvidos de detetive",
+        "description": "Façam uma pausa silenciosa perto de uma janela, no quintal ou na varanda. Peça para a criança contar os sons que consegue ouvir: pássaros, vento, carro, cachorro, passos, chuva, vozes. Depois, tentem imitar alguns sons com a boca e com as mãos.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Quem vive aqui?",
+        "description": "Mostre imagens simples ou observe ao vivo um animal comum, como pássaro, formiga, gato ou cachorro. Pergunte o que ele faz, onde mora, como se move e o que come, deixando a criança responder com palavras soltas ou frases curtas.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Semente, água e espera",
+        "description": "Plantem feijão, milho ou outra semente em algodão, copo com terra ou vaso pequeno. A criança ajuda a colocar a semente, regar e combinar um jeito de observar o crescimento por alguns dias, notando mudanças pequenas de cada vez.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "O céu de hoje",
+        "description": "Saia por alguns minutos para olhar o céu de dia ou no fim da tarde. Observem juntos o sol, as nuvens, a cor do céu e a posição das sombras; depois a criança pode desenhar o que viu com lápis, giz ou canetinha.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Meu mini caderno de observações",
+        "description": "Escolha uma descoberta preferida da semana e monte uma página simples com desenho, recorte ou foto. A criança dita para você duas ou três coisas que aprendeu, e vocês guardam a página como registro da investigação.",
+        "durationMinutes": 30
+      }
+    ],
+    "5-6": [
+      {
+        "title": "Caça aos detalhes do quintal",
+        "description": "Levem uma folha, uma pedra, uma semente e um gravetinho para a mesa. A criança observa cada item com calma, diz uma ou duas características de cada um e depois escolhe o que mais chamou atenção para desenhar.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Quem vive aqui?",
+        "description": "Num passeio curto dentro ou perto de casa, procurem sinais de vida: formigas, pássaros, folhas, pegadas ou ninhos. O adulto faz perguntas simples como 'onde você viu?' e 'como era?', e a criança responde com suas palavras.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Mistério das partes da planta",
+        "description": "Usem uma planta do jardim, uma flor ou legumes da cozinha para identificar partes visíveis: raiz, caule, folha, flor, fruto ou semente. A criança aponta, nomeia o que conseguir e compara duas plantas diferentes.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "O que muda com o tempo?",
+        "description": "Escolham um feijão, uma semente de abacate, um ramo com brotos ou uma fruta em amadurecimento. Observarão juntos por alguns dias, anotando ou desenhando pequenas mudanças em cada encontro.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Mapa do céu da janela",
+        "description": "Em um fim de tarde ou início da noite, observem o céu por alguns minutos e marquem o que aparece: nuvens, lua, estrelas, cor do céu, posição do sol se ainda houver luz. Depois, a criança conta o que percebeu em ordem, como se estivesse explicando para outra pessoa.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Meu mini caderno de investigações",
+        "description": "A criança escolhe um tema perto de casa — um animal, uma planta, uma pedra, uma nuvem ou um fenômeno do cotidiano — e faz uma pequena pesquisa com ajuda do adulto, usando um livro infantil ou observação direta. Em seguida, ela dita ou escreve algumas frases simples e monta uma página com desenho, colagem ou rótulo.",
+        "durationMinutes": 30
+      }
+    ],
+    "6+": [
+      {
+        "title": "Caça às curiosidades do quintal",
+        "description": "Peguem uma folha, uma pedra e um gravetinho no quintal, na calçada ou numa praça. Observe junto com a criança as diferenças de cor, textura, tamanho e formato, e peça que ela conte duas coisas que percebeu em cada item.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Quem vive aqui?",
+        "description": "Façam uma pequena caminhada perto de casa para procurar sinais de animais: pegadas, penas, teias, ninhos, insetos ou sons. Depois, conversem sobre onde cada ser vivo pode morar e o que ele talvez precise para viver.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Desenho de observador",
+        "description": "Escolha uma planta, uma árvore ou um pequeno inseto para observar por alguns minutos. A criança desenha o que viu com atenção e, se quiser, escreve ou dita três detalhes: forma, cor e partes que notou.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Diário do céu e do tempo",
+        "description": "Durante alguns dias, observem o céu por um instante no mesmo horário. Registrem juntos se está ensolarado, nublado, ventando ou chovendo, e conversem sobre o que mudou e o que continuou igual.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Classificando o que encontramos",
+        "description": "Separem objetos do cotidiano em grupos simples: coisas vivas e não vivas, lisas e ásperas, leves e pesadas, naturais e feitas pela pessoa. Peça que a criança explique por que colocou cada item em cada grupo.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Pequeno repórter da natureza",
+        "description": "Escolha um animal, planta ou fenômeno simples para pesquisar em um livro infantil ou enciclopédia. Depois da leitura, a criança narra o que aprendeu com suas próprias palavras e completa com um desenho ou uma frase sobre a parte que mais chamou atenção.",
+        "durationMinutes": 25
+      }
+    ]
+  },
+  "arte": {
+    "0-2": [
+      {
+        "title": "Brincar de apontar cores",
+        "description": "Separe 3 objetos coloridos da casa, como uma colher, uma fralda de pano e um brinquedo. Aponte um de cada vez, diga o nome da cor com calma e espere a criança olhar, tocar ou tentar alcançar. Se quiser, faça um joguinho de achar a cor na roupa, no pano ou em outro cantinho da casa.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Sons que aparecem e somem",
+        "description": "Use objetos simples para criar sons suaves: chacoalhar um pote com arroz, bater de leve uma colher na tigela ou amassar papel. Faça um som por vez e observe a reação da criança; depois, pare e espere um instante, como se o som tivesse ido embora. Repita com variações bem pequenas para a criança notar diferença entre alto, baixo, rápido e lento.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Passeio sensorial de cores e texturas",
+        "description": "Escolha duas ou três coisas seguras para tocar, como tecido, esponja e papel macio. Convide a criança a sentir com as mãos, cheirar se fizer sentido, olhar a cor e ouvir o som que cada material faz quando amassado ou batido. Nomeie com frases curtas: \"macio\", \"áspero\", \"faz barulho\".",
+        "durationMinutes": 15
+      },
+      {
+        "title": "História com gestos e voz",
+        "description": "Conte uma historinha bem curta sobre algo do cotidiano, como um passarinho, uma chuva ou uma mamadeira. Enquanto conta, use gestos simples, mude um pouco a voz e mostre um objeto, uma boneca ou um bichinho para representar a história. Se a criança já fala algumas palavras, pare em pontos-chave para ela completar com sons, palavras ou movimentos.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Desenho de observação bem pequeno",
+        "description": "Coloque no chão ou na mesa um objeto simples, como uma fruta, uma colher ou um brinquedo. Mostre para a criança olhar com atenção e tente fazer um rabisco ou desenho livre do que viu, usando lápis grosso, giz de cera ou canetão lavável. Não busque parecido; o foco é observar, escolher uma cor e marcar o papel com intenção.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Mini apresentação de cores, sons e história",
+        "description": "Monte uma sequência curta com três partes: primeiro, escolher uma cor e mostrar um objeto; depois, criar um som com um instrumento caseiro; por fim, dramatizar uma pequena história com boneco, pano ou almofada. Deixe a criança participar um pouco mais sozinha, escolhendo a ordem, repetindo um gesto ou inventando o final. Você ajuda só quando necessário, como um parceiro de brincadeira.",
+        "durationMinutes": 25
+      }
+    ],
+    "2-3": [
+      {
+        "title": "Caça às cores da casa",
+        "description": "Separe 3 a 5 objetos coloridos pela casa e mostre um de cada vez. Diga a cor com calma e peça que a criança toque, aponte ou pegue o objeto correspondente. Para fechar, juntem dois objetos e brinquem de “onde está o vermelho?”, sem pressa.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Som e movimento",
+        "description": "Use potes, colheres, chaves ou papel para fazer sons curtos e diferentes. Faça um som e convide a criança a copiar com o corpo: bater palmas, pisar, balançar ou parar. Alterne forte/fraco e rápido/devagar para virar uma pequena brincadeira de escuta.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Desenho de observação bem simples",
+        "description": "Coloque na mesa uma fruta, uma colher ou um brinquedo e desenhem juntos por poucos minutos. Primeiro, mostre o objeto, depois faça linhas simples enquanto a criança observa e risca do seu jeito. Valorize o ato de olhar com atenção, não o resultado final.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "História em três imagens",
+        "description": "Conte uma história curtinha com começo, meio e fim, e peça que a criança desenhe uma parte em cada folha ou quadrinho. Você pode ajudar com perguntas como “quem apareceu?”, “o que aconteceu depois?” e “como terminou?”. No fim, ela mostra os desenhos na ordem.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Música que vira cena",
+        "description": "Escolha uma música tranquila e outra mais animada e peça que a criança se mova como se fosse parte da música: leve como uma pena, pulando como um sapo, andando como um gigante. Depois, conversem com frases curtas: “essa música parece alegre ou calma?” e “que cor ela lembra?”.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Pequena apresentação em família",
+        "description": "Convide a criança a escolher um desenho, uma pintura com guache ou uma massinha simples e montar uma “mostra” em casa. Ela pode colocar o trabalho na parede, dizer o nome da obra e fazer um gesto ou som que combine com ela. Você faz perguntas abertas e a criança conta do seu jeito o que criou.",
+        "durationMinutes": 30
+      }
+    ],
+    "3-4": [
+      {
+        "title": "Caça às cores do dia",
+        "description": "Separe 3 a 5 objetos da casa com cores diferentes e convide a criança a procurar, tocar e nomear cada cor. Depois, vocês podem organizar os objetos em pequenos grupos de cor, como um jogo de “juntar iguais”.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Som e silêncio",
+        "description": "Use objetos simples da casa para fazer sons curtos e longos: bater palmas, chocalhar potes com arroz, amassar papel. A criança imita, pausa quando você faz silêncio e depois inventa uma sequência própria.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Desenho do que eu ouvi",
+        "description": "Toque um som ou música curta e peça para a criança desenhar com giz de cera ou lápis de cor o que aquele som lembra. Vale linha reta, curva, pontinhos, cores fortes ou suaves; o importante é associar som e imagem.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Meu quadro de história",
+        "description": "Conte uma historinha bem curta e peça para a criança desenhar a cena principal em 1 ou 2 partes. Depois, ela mostra o desenho e você ajuda com perguntas simples, como “quem apareceu?” e “o que aconteceu primeiro?”.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Teatro com objetos da casa",
+        "description": "Escolham 2 ou 3 objetos comuns, como colher, pano e copo, e transformem-nos em personagens. Recriem uma história conhecida ou inventem uma nova, alternando falas, gestos e sons para dar vida à cena.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Minha pequena apresentação",
+        "description": "A criança escolhe uma cor, um som e uma história que gostou nas etapas anteriores e monta uma sequência simples para apresentar à família. Ela pode desenhar, tocar um ritmo com as mãos e contar a história em voz alta, com sua ajuda apenas se precisar.",
+        "durationMinutes": 25
+      }
+    ],
+    "4-5": [
+      {
+        "title": "Caça às cores e aos sons",
+        "description": "Espalhe pela casa objetos de cores diferentes e faça uma pequena busca com a criança. Para cada objeto encontrado, nomeiem a cor, façam um som com ele ou ao redor dele, e inventem juntos uma palavrinha que combine com o objeto. É uma forma leve de começar brincando com atenção, cor e escuta.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Desenho que escuta",
+        "description": "Escolha um som caseiro por vez — palmas, chaves, papel amassado, colher na panela — e peça para a criança desenhar o que imagina ao ouvir. Depois, comparem os desenhos e conversem sobre qual som pareceu mais forte, mais rápido ou mais calmo. A atividade mistura ouvido, imaginação e traço livre.",
+        "durationMinutes": 12
+      },
+      {
+        "title": "Pintura de uma história curta",
+        "description": "Conte uma história bem breve e peça que a criança pinte uma cena dela usando poucas cores. Ao terminar, convide-a a explicar quem apareceu no desenho, o que aconteceu primeiro e o que aconteceu depois. Você pode ajudar com perguntas simples, sem corrigir a interpretação.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Teatro de objetos da casa",
+        "description": "Separem três objetos comuns, como colher, pano e caixa, e transformem-nos em personagens de uma mini-história. A criança pode dar voz aos personagens, criar falas curtas e encenar a história enquanto você narra junto. Se quiser, troquem os papéis no meio para manter a brincadeira viva.",
+        "durationMinutes": 18
+      },
+      {
+        "title": "Ritmo de palavras e nomes",
+        "description": "Escolha palavras do cotidiano da criança, como nomes da família, brinquedos ou alimentos, e bata palmas para cada pedacinho da palavra. Depois, criem um pequeno ritmo com palmas, pés ou mesa e a criança tenta repetir. No final, misturem duas palavras para criar uma mini cantiga divertida.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Minha história com som, cor e cena",
+        "description": "Convide a criança a criar uma história inteira: começo, meio e fim, com um desenho para cada parte e um som para acompanhar cada cena. Ela pode escolher cores, fazer efeitos sonoros com objetos da casa e contar a história para você no final. Aqui há mais autonomia, mas você ainda pode apoiar com perguntas e encorajamento.",
+        "durationMinutes": 25
+      }
+    ],
+    "5-6": [
+      {
+        "title": "Caça às cores da casa",
+        "description": "Espalhe pela casa objetos de 3 a 5 cores diferentes e convide a criança a encontrar, separar e nomear cada cor. Depois, façam pequenas combinações: “algo vermelho + algo azul”, como se estivessem montando um arco-íris da casa.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Som que combina com a imagem",
+        "description": "Mostre uma imagem simples, uma foto ou um desenho, e peça que a criança escolha um som para ela com a boca, com as mãos ou com objetos da casa. Vocês podem trocar de papéis: um faz o som e o outro tenta adivinhar qual cena está sendo representada.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Desenho de observação bem curtinho",
+        "description": "Escolha um objeto cotidiano, como uma colher, uma folha ou um brinquedo, e peça que a criança observe por um momento antes de desenhar. O foco é notar forma, tamanho e detalhes simples, sem pressa para “ficar bonito”.",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Pintura de clima e música",
+        "description": "Toque uma música calma ou animada e proponha uma pintura livre inspirada no que a música faz sentir. Vocês podem conversar sobre cores quentes, frias, fortes ou suaves, e a criança escolhe como mostrar isso no papel.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "História em três cenas",
+        "description": "Conte uma história curta ou inventada por vocês e peça que a criança desenhe três partes: começo, meio e fim. Depois, ela pode recontar a história olhando os desenhos, acrescentando sons, falas ou gestos para cada cena.",
+        "durationMinutes": 25
+      },
+      {
+        "title": "Pequeno espetáculo em casa",
+        "description": "A criança escolhe um tema simples, como uma festa, um animal ou uma viagem, e cria uma apresentação curta com desenho, som e dramatização. Ela pode montar cenário com objetos da casa, inventar falas e apresentar para a família em uma sequência que ela mesma organize.",
+        "durationMinutes": 30
+      }
+    ],
+    "6+": [
+      {
+        "title": "Caça às cores e aos sons",
+        "description": "Separe alguns objetos da casa em cores diferentes e escolha sons simples do cotidiano, como palmas, sino, colher na panela ou papel amassando. Peça para a criança encontrar uma cor, imitar um som e dizer com que aquilo parece combinar.",
+        "durationMinutes": 10
+      },
+      {
+        "title": "Desenho guiado de uma cena",
+        "description": "Escolha uma imagem ou uma cena da casa e desenhem juntos com lápis e papel. Você pode fazer perguntas leves sobre formas, tamanhos e posições: “o que fica no alto?”, “o que está perto?”, “qual cor vai aqui?”",
+        "durationMinutes": 15
+      },
+      {
+        "title": "Pintando com música",
+        "description": "Toque uma música calma e outra mais animada e proponha dois pequenos desenhos ou manchas de cor para cada uma. A criança pode notar se a música “pede” traços leves, fortes, rápidos ou lentos, sem certo ou errado.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "História em sequência",
+        "description": "Conte uma história curta em três ou quatro partes e peça para a criança desenhar uma cena de cada parte em quadrinhos simples. Depois, leiam os quadros na ordem e ela reconta a história usando as imagens como apoio.",
+        "durationMinutes": 20
+      },
+      {
+        "title": "Teatro de objetos",
+        "description": "Escolha brinquedos, meias, colheres ou bonecos e crie uma pequena cena com começo, meio e fim. A criança pode dar voz aos personagens, mudar o tom de voz e usar gestos para mostrar alegria, surpresa ou medo.",
+        "durationMinutes": 25
+      },
+      {
+        "title": "Minha pequena apresentação",
+        "description": "A criança escolhe uma cor, um som e uma história para montar uma apresentação curta para a família. Ela pode mostrar um desenho, fazer um ritmo com as mãos e contar a história com suas próprias palavras, com um pouco mais de autonomia.",
+        "durationMinutes": 30
+      }
+    ]
+  }
+}

@@ -67,3 +67,16 @@ drizzle/
 
 # feedbacks (podem conter dados sensíveis)
 feedbacks/
+
+# python (qdrant-scripts e apps/api)
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+**/.venv/
+
+# RAG/pipeline outputs (artefatos gerados, podem ser regerados)
+qdrant-scripts/output/
+
+# livro de referência (grande, fonte externa)
+reference_docs/

@@ -1,0 +1,3157 @@
+[
+  {
+    "type": "quiz",
+    "title": "Leia e escolha a palavra",
+    "instructions": "Olhe a figura na sua cabeça e escolha a palavra que você lê com atenção.",
+    "items": [
+      {
+        "question": "Qual palavra está escrita?",
+        "options": [
+          "pato",
+          "pote",
+          "pato"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual palavra está escrita?",
+        "options": [
+          "bola",
+          "bala",
+          "bota"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual palavra está escrita?",
+        "options": [
+          "casa",
+          "cama",
+          "casa"
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Consolidar decodificação de palavras simples",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "matching",
+    "title": "Junte a palavra à figura",
+    "instructions": "Ligue cada palavra ao desenho certo.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "sol",
+            "right": "sol"
+          },
+          {
+            "left": "pato",
+            "right": "pato"
+          },
+          {
+            "left": "uva",
+            "right": "uva"
+          },
+          {
+            "left": "mala",
+            "right": "mala"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Consolidar decodificação de palavras simples",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "ordering",
+    "title": "Coloque as letras na ordem",
+    "instructions": "Organize as letras para formar a palavra correta.",
+    "items": [
+      {
+        "items": [
+          "p",
+          "a",
+          "t",
+          "o"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "items": [
+          "b",
+          "o",
+          "l",
+          "a"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "items": [
+          "c",
+          "a",
+          "s",
+          "a"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Consolidar decodificação de palavras simples",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a palavra",
+    "instructions": "Leia com calma e complete a palavra que está faltando.",
+    "items": [
+      {
+        "sentence": "O ___ voa no céu.",
+        "answer": "pato"
+      },
+      {
+        "sentence": "A ___ é redonda.",
+        "answer": "bola"
+      },
+      {
+        "sentence": "A ___ tem telhado.",
+        "answer": "casa"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "medium",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Consolidar decodificação de palavras simples",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "tracing",
+    "title": "Leia e trace as palavras",
+    "instructions": "Leia cada palavra e depois trace com o dedo ou lápis.",
+    "items": [
+      {
+        "content": "pato bola casa sol",
+        "type": "words"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Consolidar decodificação de palavras simples",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Leia a frase e complete com a palavra que falta.",
+    "items": [
+      {
+        "sentence": "O gato ___ no sofá.",
+        "answer": "dorme"
+      },
+      {
+        "sentence": "A menina ___ água.",
+        "answer": "bebe"
+      },
+      {
+        "sentence": "O sol ___ no céu.",
+        "answer": "brilha"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ler frases curtas com fluência inicial",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "quiz",
+    "title": "Entenda a frase",
+    "instructions": "Leia a frase e escolha a resposta certa.",
+    "items": [
+      {
+        "question": "O cachorro corre no parque. O que o cachorro faz?",
+        "options": [
+          "Corre",
+          "Dorme",
+          "Pula",
+          "Come"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "A criança bebe leite. O que a criança bebe?",
+        "options": [
+          "Suco",
+          "Água",
+          "Leite",
+          "Chá"
+        ],
+        "correct": 2
+      },
+      {
+        "question": "A flor é vermelha. Como é a flor?",
+        "options": [
+          "Azul",
+          "Verde",
+          "Amarela",
+          "Vermelha"
+        ],
+        "correct": 3
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ler frases curtas com fluência inicial",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "ordering",
+    "title": "Monte a frase",
+    "instructions": "Coloque as palavras na ordem certa para formar a frase.",
+    "items": [
+      "O",
+      "pato",
+      "nada"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Ler frases curtas com fluência inicial",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "matching",
+    "title": "Junte frase e imagem mental",
+    "instructions": "Ligue a frase ao que ela quer dizer.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "A menina lê um livro.",
+            "right": "Ela está lendo."
+          },
+          {
+            "left": "O menino come uma maçã.",
+            "right": "Ele está comendo."
+          },
+          {
+            "left": "O pássaro voa alto.",
+            "right": "Ele está no ar."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ler frases curtas com fluência inicial",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "tracing",
+    "title": "Leia e trace palavras",
+    "instructions": "Leia as palavras e trace com o dedo ou lápis.",
+    "items": [
+      {
+        "content": "gato casa bola",
+        "type": "words"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Ler frases curtas com fluência inicial",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "tracing",
+    "title": "Ler e repetir as palavras",
+    "instructions": "Passe o dedo nas palavras e leia em voz alta com calma.",
+    "items": [],
+    "content": "sol bola casa pato",
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Desenvolver leitura em voz alta com naturalidade",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Leia a frase e complete com a palavra que faz sentido.",
+    "items": [],
+    "sentence": "O gato mia e o cachorro ___.",
+    "answer": "late",
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Desenvolver leitura em voz alta com naturalidade",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "ordering",
+    "title": "Coloque a frase na ordem",
+    "instructions": "Leia as palavras e coloque na ordem certa para formar a frase.",
+    "items": [
+      "corre",
+      "A menina",
+      "rápido"
+    ],
+    "correct_order": [
+      1,
+      2,
+      0
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "medium",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Desenvolver leitura em voz alta com naturalidade",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "quiz",
+    "title": "Leia com a entonação certa",
+    "instructions": "Leia a frase e escolha como ela deve soar.",
+    "items": [],
+    "question": "Como você lê esta frase: 'Que lindo dia!'?",
+    "options": [
+      "Com alegria",
+      "Com tristeza",
+      "Sussurrando",
+      "Muito devagar"
+    ],
+    "correct": 0,
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Desenvolver leitura em voz alta com naturalidade",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "matching",
+    "title": "Combine frase e emoção",
+    "instructions": "Ligue cada frase à emoção que combina com a leitura.",
+    "items": [],
+    "pairs": [
+      {
+        "left": "Estou feliz!",
+        "right": "Alegria"
+      },
+      {
+        "left": "Ai, que medo!",
+        "right": "Medo"
+      },
+      {
+        "left": "Que surpresa!",
+        "right": "Surpresa"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "medium",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Desenvolver leitura em voz alta com naturalidade",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "quiz",
+    "title": "Palavras da história",
+    "instructions": "Ouça a palavra e escolha a imagem que combina com ela.",
+    "items": [
+      {
+        "question": "Qual palavra combina com algo que voa?",
+        "options": [
+          "avião",
+          "mesa",
+          "bola",
+          "sapato"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual palavra combina com algo que mia?",
+        "options": [
+          "gato",
+          "peixe",
+          "livro",
+          "copo"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual palavra combina com algo que cresce no jardim?",
+        "options": [
+          "flor",
+          "carro",
+          "porta",
+          "cama"
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ampliar vocabulário por meio de leitura oral e livros de histórias",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "matching",
+    "title": "Junte a palavra à imagem",
+    "instructions": "Ligue cada palavra ao que ela representa.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "sol",
+            "right": "algo que ilumina o dia"
+          },
+          {
+            "left": "chuva",
+            "right": "água caindo do céu"
+          },
+          {
+            "left": "livro",
+            "right": "algo que lemos"
+          },
+          {
+            "left": "casa",
+            "right": "lugar onde moramos"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Ampliar vocabulário por meio de leitura oral e livros de histórias",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "ordering",
+    "title": "Ordem da historinha",
+    "instructions": "Coloque as partes da história na ordem em que acontecem.",
+    "items": [
+      {
+        "items": [
+          "A menina acorda.",
+          "Ela pega um livro.",
+          "Ela lê uma história."
+        ],
+        "correct_order": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "medium",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ampliar vocabulário por meio de leitura oral e livros de histórias",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Leia a frase e complete com a palavra certa.",
+    "items": [
+      {
+        "sentence": "O ___ canta de manhã.",
+        "answer": "pássaro"
+      },
+      {
+        "sentence": "A ___ é doce e vermelha.",
+        "answer": "maçã"
+      },
+      {
+        "sentence": "O ___ tem páginas para ler.",
+        "answer": "livro"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ampliar vocabulário por meio de leitura oral e livros de histórias",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "tracing",
+    "title": "Treino de palavras novas",
+    "instructions": "Passe o dedo para treinar a leitura das palavras.",
+    "items": [
+      {
+        "content": "sol lua flor livro",
+        "type": "words"
+      }
+    ],
+    "metadata": {
+      "area": "Leitura",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Ampliar vocabulário por meio de leitura oral e livros de histórias",
+    "goal_area": "Leitura"
+  },
+  {
+    "type": "tracing",
+    "title": "Traçando letras fáceis",
+    "instructions": "Passe o dedo por cima das letras com calma e capricho.",
+    "items": [],
+    "content": "Aa Ee Ii Oo Uu",
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Melhorar o traçado de letras e controle motor fino",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "tracing",
+    "title": "Traçado de letras do nome",
+    "instructions": "Trace as letras devagar, sem sair do caminho.",
+    "items": [],
+    "content": "Mm Aa Rr Ii Aa",
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Melhorar o traçado de letras e controle motor fino",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "ordering",
+    "title": "Ordem do traçado",
+    "instructions": "Coloque as partes na ordem certa para formar a letra.",
+    "items": [
+      "linha de cima",
+      "linha do meio",
+      "linha de baixo"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "medium",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Melhorar o traçado de letras e controle motor fino",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenho com controle",
+    "instructions": "Desenhe linhas retinhas e curvas suaves dentro do espaço.",
+    "items": [],
+    "prompt": "Desenhe um caminho com linhas retas e curvas suaves, sem sair do contorno.",
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "medium",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Melhorar o traçado de letras e controle motor fino",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "letters",
+    "title": "Treinar letras das palavras",
+    "instructions": "Passe o dedo por cima das letras e leia em voz alta.",
+    "items": [],
+    "metadata": {
+      "area": "Escrita / Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "content": "A a E e I i O o U u",
+    "goal_name": "Escrever palavras simples com ortografia inicial",
+    "goal_area": "Escrita / Ortografia"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a palavra",
+    "instructions": "Olhe a figura e complete a palavra com a letra que falta.",
+    "items": [],
+    "metadata": {
+      "area": "Escrita / Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "sentence": "O ___ato mia.",
+    "answer": "g",
+    "goal_name": "Escrever palavras simples com ortografia inicial",
+    "goal_area": "Escrita / Ortografia"
+  },
+  {
+    "type": "quiz",
+    "title": "Escolha a palavra certa",
+    "instructions": "Leia a frase e escolha a palavra que completa corretamente.",
+    "items": [],
+    "metadata": {
+      "area": "Escrita / Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "question": "Qual palavra começa com a letra P?",
+    "options": [
+      "bola",
+      "pato",
+      "casa",
+      "mesa"
+    ],
+    "correct": 1,
+    "goal_name": "Escrever palavras simples com ortografia inicial",
+    "goal_area": "Escrita / Ortografia"
+  },
+  {
+    "type": "matching",
+    "title": "Junte som e palavra",
+    "instructions": "Ligue a imagem ao nome correto.",
+    "items": [],
+    "metadata": {
+      "area": "Escrita / Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "pairs": [
+      {
+        "left": "sol",
+        "right": "sol"
+      },
+      {
+        "left": "pato",
+        "right": "pato"
+      },
+      {
+        "left": "casa",
+        "right": "casa"
+      }
+    ],
+    "goal_name": "Escrever palavras simples com ortografia inicial",
+    "goal_area": "Escrita / Ortografia"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e escreva",
+    "instructions": "Desenhe o objeto e tente escrever o nome dele.",
+    "items": [],
+    "metadata": {
+      "area": "Escrita / Ortografia",
+      "difficulty": "medium",
+      "estimated_minutes": 8
+    },
+    "prompt": "Desenhe um gato e escreva a palavra gato.",
+    "goal_name": "Escrever palavras simples com ortografia inicial",
+    "goal_area": "Escrita / Ortografia"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Leia e complete a frase com a palavra que falta.",
+    "items": [
+      {
+        "sentence": "O gato dorme na ___.",
+        "answer": "cama"
+      },
+      {
+        "sentence": "A bola é ___.",
+        "answer": "azul"
+      },
+      {
+        "sentence": "Eu gosto de ___.",
+        "answer": "sorvete"
+      }
+    ],
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Escrever frases curtas",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "ordering",
+    "title": "Monte a frase",
+    "instructions": "Coloque as palavras na ordem certa para formar uma frase.",
+    "items": [
+      "gato",
+      "o",
+      "pula"
+    ],
+    "correct_order": [
+      1,
+      0,
+      2
+    ],
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Escrever frases curtas",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "matching",
+    "title": "Junte as partes da frase",
+    "instructions": "Ligue o começo da frase ao final correto.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "A menina",
+            "right": "corre no parque."
+          },
+          {
+            "left": "O cachorro",
+            "right": "late alto."
+          },
+          {
+            "left": "Eu",
+            "right": "brinco com a bola."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Escrever frases curtas",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "quiz",
+    "title": "Qual frase está completa?",
+    "instructions": "Escolha a frase que faz sentido e está completa.",
+    "items": [
+      {
+        "question": "Qual frase está completa?",
+        "options": [
+          "A lua brilha no céu.",
+          "A lua brilha...",
+          "Brilha no..."
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Escrever frases curtas",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e escreva",
+    "instructions": "Desenhe uma cena e tente escrever uma frase curta sobre ela.",
+    "items": [
+      {
+        "prompt": "Desenhe seu brinquedo favorito e escreva uma frase curta sobre ele."
+      }
+    ],
+    "metadata": {
+      "area": "Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Escrever frases curtas",
+    "goal_area": "Escrita"
+  },
+  {
+    "type": "quiz",
+    "title": "O que aconteceu primeiro?",
+    "instructions": "Olhe a cena e diga em voz alta o que aconteceu primeiro. Depois escolha a melhor resposta.",
+    "items": [
+      {
+        "question": "Você viu uma criança cair e depois levantar. O que você pode contar primeiro?",
+        "options": [
+          "A criança caiu.",
+          "A criança dormiu.",
+          "A criança comeu um bolo.",
+          "A criança pintou um desenho."
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Você ouviu uma história sobre chuva. O que é melhor dizer antes de escrever?",
+        "options": [
+          "Frases completas sobre o que aconteceu.",
+          "Só uma palavra.",
+          "Só um desenho.",
+          "Nada."
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Escrita / Linguagem oral",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Narrar oralmente antes de escrever",
+    "goal_area": "Escrita / Linguagem oral"
+  },
+  {
+    "type": "matching",
+    "title": "Conte com frases completas",
+    "instructions": "Ligue cada ideia à frase completa que conta melhor o que aconteceu.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Vi um cachorro no parque",
+            "right": "Eu vi um cachorro correndo no parque."
+          },
+          {
+            "left": "Choveu ontem",
+            "right": "Ontem choveu muito e eu usei guarda-chuva."
+          },
+          {
+            "left": "Ganhei um brinquedo",
+            "right": "Eu ganhei um brinquedo novo no meu aniversário."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Escrita / Linguagem oral",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Narrar oralmente antes de escrever",
+    "goal_area": "Escrita / Linguagem oral"
+  },
+  {
+    "type": "ordering",
+    "title": "Primeiro, depois, por fim",
+    "instructions": "Coloque as partes da história na ordem certa para contar o que aconteceu.",
+    "items": [
+      "Eu acordei.",
+      "Eu tomei café da manhã.",
+      "Eu fui brincar."
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "Escrita / Linguagem oral",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Narrar oralmente antes de escrever",
+    "goal_area": "Escrita / Linguagem oral"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Fale a frase completa antes de escrever a palavra que falta.",
+    "items": [
+      {
+        "sentence": "Eu fui ao parque e vi um ____.",
+        "answer": "cachorro"
+      },
+      {
+        "sentence": "Minha mãe fez um ____ gostoso.",
+        "answer": "bolo"
+      },
+      {
+        "sentence": "Ontem eu brinquei com meu ____.",
+        "answer": "amigo"
+      }
+    ],
+    "metadata": {
+      "area": "Escrita / Linguagem oral",
+      "difficulty": "medium",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Narrar oralmente antes de escrever",
+    "goal_area": "Escrita / Linguagem oral"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e conte",
+    "instructions": "Desenhe algo que você viveu ou ouviu. Depois conte em uma frase completa o que desenhou.",
+    "items": [
+      {
+        "prompt": "Desenhe uma coisa que aconteceu com você hoje e diga: 'Eu...' "
+      }
+    ],
+    "metadata": {
+      "area": "Escrita / Linguagem oral",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Narrar oralmente antes de escrever",
+    "goal_area": "Escrita / Linguagem oral"
+  },
+  {
+    "type": "quiz",
+    "title": "Qual palavra está escrita certo?",
+    "instructions": "Leia com atenção e escolha a palavra correta.",
+    "items": [
+      {
+        "question": "Qual está correta?",
+        "options": [
+          "caza",
+          "casa",
+          "casaa",
+          "cassa"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual está correta?",
+        "options": [
+          "bola",
+          "bolla",
+          "bola",
+          "bolla"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual está correta?",
+        "options": [
+          "pato",
+          "patoo",
+          "pato",
+          "patoe"
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Fixar padrões básicos de ortografia de palavras frequentes",
+    "goal_area": "Ortografia"
+  },
+  {
+    "type": "matching",
+    "title": "Encontre a palavra igual",
+    "instructions": "Ligue cada palavra à sua forma correta.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "casa",
+            "right": "casa"
+          },
+          {
+            "left": "bola",
+            "right": "bola"
+          },
+          {
+            "left": "pato",
+            "right": "pato"
+          },
+          {
+            "left": "mesa",
+            "right": "mesa"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Fixar padrões básicos de ortografia de palavras frequentes",
+    "goal_area": "Ortografia"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a palavra",
+    "instructions": "Complete com a letra que falta.",
+    "items": [
+      {
+        "sentence": "ca_a",
+        "answer": "s"
+      },
+      {
+        "sentence": "bo_a",
+        "answer": "l"
+      },
+      {
+        "sentence": "pa_o",
+        "answer": "t"
+      }
+    ],
+    "metadata": {
+      "area": "Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Fixar padrões básicos de ortografia de palavras frequentes",
+    "goal_area": "Ortografia"
+  },
+  {
+    "type": "ordering",
+    "title": "Monte a palavra",
+    "instructions": "Coloque as letras na ordem certa para formar a palavra.",
+    "items": [
+      {
+        "items": [
+          "c",
+          "a",
+          "s",
+          "a"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "items": [
+          "b",
+          "o",
+          "l",
+          "a"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "items": [
+          "p",
+          "a",
+          "t",
+          "o"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Fixar padrões básicos de ortografia de palavras frequentes",
+    "goal_area": "Ortografia"
+  },
+  {
+    "type": "tracing",
+    "title": "Trace as palavras",
+    "instructions": "Passe o dedo sobre as palavras para treinar a escrita.",
+    "items": [
+      {
+        "content": "casa bola pato",
+        "type": "words"
+      }
+    ],
+    "metadata": {
+      "area": "Ortografia",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Fixar padrões básicos de ortografia de palavras frequentes",
+    "goal_area": "Ortografia"
+  },
+  {
+    "type": "ordering",
+    "title": "Monte a frase",
+    "instructions": "Coloque as palavras na ordem certa para formar uma frase.",
+    "items": [
+      "gato",
+      "O",
+      "dorme"
+    ],
+    "correct_order": [
+      1,
+      0,
+      2
+    ],
+    "metadata": {
+      "area": "Gramática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Entender que palavras se organizam em frases",
+    "goal_area": "Gramática"
+  },
+  {
+    "type": "quiz",
+    "title": "Qual frase faz sentido?",
+    "instructions": "Escolha a frase que está na ordem certa.",
+    "items": [
+      {
+        "question": "Qual frase está correta?",
+        "options": [
+          "Corre o menino",
+          "O menino corre",
+          "Menino o corre",
+          "Corre menino o"
+        ],
+        "correct": 1
+      }
+    ],
+    "metadata": {
+      "area": "Gramática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Entender que palavras se organizam em frases",
+    "goal_area": "Gramática"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete a frase com a palavra que falta.",
+    "items": [
+      {
+        "sentence": "A ___ mia.",
+        "answer": "gata"
+      },
+      {
+        "sentence": "O ___ late.",
+        "answer": "cachorro"
+      }
+    ],
+    "metadata": {
+      "area": "Gramática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Entender que palavras se organizam em frases",
+    "goal_area": "Gramática"
+  },
+  {
+    "type": "matching",
+    "title": "Palavra e função",
+    "instructions": "Ligue cada palavra à sua função na frase.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "O",
+            "right": "começa a frase"
+          },
+          {
+            "left": "menino",
+            "right": "diz quem é"
+          },
+          {
+            "left": "corre",
+            "right": "mostra a ação"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Gramática",
+      "difficulty": "medium",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Entender que palavras se organizam em frases",
+    "goal_area": "Gramática"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe a frase",
+    "instructions": "Desenhe algo que combine com a frase: 'A bola pula'.",
+    "items": [
+      {
+        "prompt": "Desenhe uma bola pulando."
+      }
+    ],
+    "metadata": {
+      "area": "Gramática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Entender que palavras se organizam em frases",
+    "goal_area": "Gramática"
+  },
+  {
+    "type": "quiz",
+    "title": "Frase completa ou palavra solta?",
+    "instructions": "Leia e escolha a resposta que é uma frase completa.",
+    "items": [
+      {
+        "question": "Qual opção é uma frase completa?",
+        "options": [
+          "O gato dorme.",
+          "Gato.",
+          "Dorme.",
+          "O gato."
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual opção é uma frase completa?",
+        "options": [
+          "A menina brinca no parque.",
+          "Menina brinca.",
+          "No parque.",
+          "Brinca."
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual opção é uma frase completa?",
+        "options": [
+          "Eu gosto de maçã.",
+          "Maçã.",
+          "Gosto.",
+          "Eu."
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Gramática / Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Usar frases completas na fala e na escrita",
+    "goal_area": "Gramática / Escrita"
+  },
+  {
+    "type": "matching",
+    "title": "Junte a pergunta à resposta completa",
+    "instructions": "Ligue cada pergunta à resposta que está completa.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "O que você comeu?",
+            "right": "Eu comi pão."
+          },
+          {
+            "left": "Onde você brincou?",
+            "right": "Eu brinquei no quintal."
+          },
+          {
+            "left": "Quem está feliz?",
+            "right": "A menina está feliz."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Gramática / Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Usar frases completas na fala e na escrita",
+    "goal_area": "Gramática / Escrita"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete cada frase com uma palavra que faça a frase ficar completa.",
+    "items": [
+      {
+        "sentence": "Eu gosto de ____.",
+        "answer": "brincar"
+      },
+      {
+        "sentence": "A mamãe está ____.",
+        "answer": "feliz"
+      },
+      {
+        "sentence": "O cachorro corre no ____.",
+        "answer": "quintal"
+      }
+    ],
+    "metadata": {
+      "area": "Gramática / Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Usar frases completas na fala e na escrita",
+    "goal_area": "Gramática / Escrita"
+  },
+  {
+    "type": "ordering",
+    "title": "Monte a frase",
+    "instructions": "Coloque as palavras na ordem certa para formar uma frase completa.",
+    "items": [
+      "o",
+      "menino",
+      "pula"
+    ],
+    "correct_order": [
+      1,
+      0,
+      2
+    ],
+    "metadata": {
+      "area": "Gramática / Escrita",
+      "difficulty": "medium",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Usar frases completas na fala e na escrita",
+    "goal_area": "Gramática / Escrita"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e conte",
+    "instructions": "Desenhe uma cena e depois diga uma frase completa sobre o seu desenho.",
+    "items": [
+      {
+        "prompt": "Desenhe você brincando no parque e conte: 'Eu estou brincando no parque.'"
+      }
+    ],
+    "metadata": {
+      "area": "Gramática / Escrita",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Usar frases completas na fala e na escrita",
+    "goal_area": "Gramática / Escrita"
+  },
+  {
+    "type": "quiz",
+    "title": "Conte os objetos",
+    "instructions": "Olhe os objetos e escolha quantos há.",
+    "items": [
+      {
+        "question": "Há 7 maçãs. Quantas maçãs são?",
+        "options": [
+          "5",
+          "7",
+          "9",
+          "10"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Há 12 bolas. Quantas bolas são?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correct": 2
+      },
+      {
+        "question": "Há 20 estrelas. Quantas estrelas são?",
+        "options": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "correct": 2
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Consolidar contagem até 20 com segurança",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "matching",
+    "title": "Número e quantidade",
+    "instructions": "Ligue o número à quantidade correta de objetos.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "3",
+            "right": "●●●"
+          },
+          {
+            "left": "5",
+            "right": "●●●●●"
+          },
+          {
+            "left": "8",
+            "right": "●●●●●●●●"
+          },
+          {
+            "left": "10",
+            "right": "●●●●●●●●●●"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Consolidar contagem até 20 com segurança",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "ordering",
+    "title": "Conte na ordem",
+    "instructions": "Coloque os números na ordem certa de 1 até 20.",
+    "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Consolidar contagem até 20 com segurança",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a contagem",
+    "instructions": "Complete o número que falta na sequência.",
+    "items": [
+      {
+        "sentence": "1, 2, 3, 4, __, 6",
+        "answer": "5"
+      },
+      {
+        "sentence": "8, 9, 10, __, 12",
+        "answer": "11"
+      },
+      {
+        "sentence": "14, 15, __, 17, 18",
+        "answer": "16"
+      },
+      {
+        "sentence": "17, 18, 19, __",
+        "answer": "20"
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "medium",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Consolidar contagem até 20 com segurança",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "tracing",
+    "title": "Trace os números",
+    "instructions": "Passe o dedo para treinar os números até 20.",
+    "items": [
+      {
+        "content": "1 2 3 4 5 6 7 8 9 10",
+        "type": "numbers"
+      },
+      {
+        "content": "11 12 13 14 15 16 17 18 19 20",
+        "type": "numbers"
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 8
+    },
+    "goal_name": "Consolidar contagem até 20 com segurança",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "quiz",
+    "title": "Conte os objetos",
+    "instructions": "Olhe para os objetos e escolha a resposta certa.",
+    "items": [
+      {
+        "question": "Quantos dedos há na mão?",
+        "options": [
+          "3",
+          "5",
+          "7",
+          "10"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quantos brinquedos você vê?",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "correct": 1
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Contar com objetos concretos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "matching",
+    "title": "Junte a quantidade",
+    "instructions": "Ligue cada grupo de objetos ao número certo.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "●●",
+            "right": "2"
+          },
+          {
+            "left": "●●●",
+            "right": "3"
+          },
+          {
+            "left": "●●●●",
+            "right": "4"
+          },
+          {
+            "left": "●●●●●",
+            "right": "5"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Contar com objetos concretos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "ordering",
+    "title": "Coloque na ordem",
+    "instructions": "Organize os números do menor para o maior.",
+    "items": [
+      {
+        "items": [
+          "1",
+          "3",
+          "2",
+          "5"
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Contar com objetos concretos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete contando",
+    "instructions": "Leia a frase e complete com o número certo.",
+    "items": [
+      {
+        "sentence": "Tenho ___ dedos em uma mão.",
+        "answer": "5"
+      },
+      {
+        "sentence": "Há ___ feijões no prato.",
+        "answer": "4"
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Contar com objetos concretos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e conte",
+    "instructions": "Desenhe a quantidade pedida de objetos.",
+    "items": [
+      {
+        "prompt": "Desenhe 3 bolinhas."
+      },
+      {
+        "prompt": "Desenhe 5 palitos."
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Contar com objetos concretos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "quiz",
+    "title": "Juntando maçãs",
+    "instructions": "Olhe os grupos e escolha quantas maçãs há ao todo.",
+    "items": [
+      {
+        "question": "Há 2 maçãs em um grupo e 1 maçã no outro. Quantas maçãs há ao todo?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Há 1 bola em um grupo e 2 bolas no outro. Quantas bolas há ao todo?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 3
+    },
+    "goal_name": "Entender adição simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "matching",
+    "title": "Junte os grupos",
+    "instructions": "Ligue cada grupo ao total correto.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "1 + 1",
+            "right": "2"
+          },
+          {
+            "left": "2 + 1",
+            "right": "3"
+          },
+          {
+            "left": "1 + 2",
+            "right": "3"
+          },
+          {
+            "left": "2 + 2",
+            "right": "4"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Entender adição simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "ordering",
+    "title": "Conte e coloque na ordem",
+    "instructions": "Coloque os números do menor para o maior, pensando no total.",
+    "items": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "correct_order": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 3
+    },
+    "goal_name": "Entender adição simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a soma",
+    "instructions": "Complete com o número que falta.",
+    "items": [
+      {
+        "sentence": "1 + 1 = ___",
+        "answer": "2"
+      },
+      {
+        "sentence": "2 + 1 = ___",
+        "answer": "3"
+      },
+      {
+        "sentence": "1 + 2 = ___",
+        "answer": "3"
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Entender adição simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e junte",
+    "instructions": "Desenhe os objetos e mostre o total juntando os grupos.",
+    "items": [
+      {
+        "prompt": "Desenhe 2 flores e depois desenhe mais 1 flor. Mostre quantas flores há ao todo."
+      },
+      {
+        "prompt": "Desenhe 1 carrinho e depois desenhe mais 2 carrinhos. Mostre quantos carrinhos há ao todo."
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Entender adição simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "quiz",
+    "title": "Quantos sobraram?",
+    "instructions": "Olhe os objetos e escolha quantos sobraram depois de tirar alguns.",
+    "items": [
+      {
+        "question": "Havia 5 maçãs. Tiraram 2. Quantas sobraram?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Havia 4 bolas. Tiraram 1. Quantas sobraram?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2
+      },
+      {
+        "question": "Havia 3 peixes. Tiraram 1. Quantos sobraram?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Entender subtração simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "matching",
+    "title": "Junte a conta ao resultado",
+    "instructions": "Ligue cada conta ao número que sobra.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "5 - 1",
+            "right": "4"
+          },
+          {
+            "left": "4 - 2",
+            "right": "2"
+          },
+          {
+            "left": "3 - 1",
+            "right": "2"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Entender subtração simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "ordering",
+    "title": "Coloque na ordem",
+    "instructions": "Coloque as etapas da subtração na ordem certa.",
+    "items": [
+      {
+        "items": [
+          "Começar com 4 brinquedos",
+          "Tirar 1 brinquedo",
+          "Ver que sobraram 3 brinquedos"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Entender subtração simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete com o número que sobra.",
+    "items": [
+      {
+        "sentence": "Tinha 6 balões. Tiraram 2. Sobraram ___.",
+        "answer": "4"
+      },
+      {
+        "sentence": "Tinha 5 doces. Tiraram 3. Sobraram ___.",
+        "answer": "2"
+      },
+      {
+        "sentence": "Tinha 3 lápis. Tiraram 2. Sobraram ___.",
+        "answer": "1"
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Entender subtração simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe e tire",
+    "instructions": "Desenhe os objetos e depois risque os que foram tirados.",
+    "items": [
+      {
+        "prompt": "Desenhe 5 estrelas. Depois risque 2. Mostre quantas sobraram."
+      },
+      {
+        "prompt": "Desenhe 4 flores. Depois risque 1. Mostre quantas sobraram."
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Entender subtração simples de forma concreta",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "matching",
+    "title": "Junte o número à quantidade",
+    "instructions": "Ligue cada número à quantidade de bolinhas.",
+    "items": {
+      "pairs": [
+        {
+          "left": "1",
+          "right": "●"
+        },
+        {
+          "left": "2",
+          "right": "●●"
+        },
+        {
+          "left": "3",
+          "right": "●●●"
+        }
+      ]
+    },
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 3
+    },
+    "goal_name": "Começar a reconhecer números como símbolos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "quiz",
+    "title": "Qual número mostra 4?",
+    "instructions": "Veja a quantidade e escolha o número certo.",
+    "items": [
+      {
+        "question": "Qual número representa 4 maçãs?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 2
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 2
+    },
+    "goal_name": "Começar a reconhecer números como símbolos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete com o número certo",
+    "instructions": "Olhe a quantidade e complete com o numeral correto.",
+    "items": [
+      {
+        "sentence": "Há ___ estrelas.",
+        "answer": "3"
+      },
+      {
+        "sentence": "Há ___ balões.",
+        "answer": "2"
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 3
+    },
+    "goal_name": "Começar a reconhecer números como símbolos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "ordering",
+    "title": "Coloque os números em ordem",
+    "instructions": "Organize os números do menor para o maior.",
+    "items": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correct_order": [
+      1,
+      2,
+      0
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 3
+    },
+    "goal_name": "Começar a reconhecer números como símbolos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe a quantidade",
+    "instructions": "Desenhe a quantidade pedida para cada número.",
+    "items": [
+      {
+        "prompt": "Desenhe 2 flores."
+      },
+      {
+        "prompt": "Desenhe 5 círculos."
+      }
+    ],
+    "metadata": {
+      "area": "Matemática",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Começar a reconhecer números como símbolos",
+    "goal_area": "Matemática"
+  },
+  {
+    "type": "quiz",
+    "title": "O que aconteceu primeiro?",
+    "instructions": "Escute a história curta e escolha o que aconteceu primeiro.",
+    "items": [
+      {
+        "question": "A história diz: 'João acordou, tomou café e foi brincar no parque.' O que aconteceu primeiro?",
+        "options": [
+          "Foi brincar no parque",
+          "Tomou café",
+          "Dormiu"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "A história diz: 'A galinha botou o ovo e depois o pintinho nasceu.' O que aconteceu primeiro?",
+        "options": [
+          "O pintinho nasceu",
+          "A galinha botou o ovo",
+          "O pintinho comeu milho"
+        ],
+        "correct": 1
+      }
+    ],
+    "metadata": {
+      "area": "Linguagem oral / Memória",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Recontar histórias e informações ouvidas",
+    "goal_area": "Linguagem oral / Memória"
+  },
+  {
+    "type": "matching",
+    "title": "Conte com suas palavras",
+    "instructions": "Ligue a história ao que você pode dizer depois de ouvir.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "A menina plantou uma semente, regou e a planta cresceu.",
+            "right": "Ela cuidou da semente até virar planta."
+          },
+          {
+            "left": "O menino lavou as mãos antes de comer.",
+            "right": "Ele limpou as mãos para ficar saudável."
+          },
+          {
+            "left": "O sol apareceu e as flores abriram.",
+            "right": "Quando o sol saiu, as flores se abriram."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Linguagem oral / Memória",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Recontar histórias e informações ouvidas",
+    "goal_area": "Linguagem oral / Memória"
+  },
+  {
+    "type": "ordering",
+    "title": "Coloque na ordem da história",
+    "instructions": "Organize as partes na ordem em que aconteceram.",
+    "items": [
+      {
+        "items": [
+          "A menina acordou.",
+          "Ela escovou os dentes.",
+          "Ela foi para a escola."
+        ],
+        "correct_order": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "items": [
+          "O cachorro encontrou a bola.",
+          "Ele correu atrás dela.",
+          "Depois ele descansou."
+        ],
+        "correct_order": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Linguagem oral / Memória",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Recontar histórias e informações ouvidas",
+    "goal_area": "Linguagem oral / Memória"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete o que ouviu",
+    "instructions": "Complete a frase com a palavra certa.",
+    "items": [
+      {
+        "sentence": "A ___ voou no céu azul.",
+        "answer": "pipa"
+      },
+      {
+        "sentence": "O ___ nadou na água.",
+        "answer": "peixe"
+      },
+      {
+        "sentence": "A mamãe fez ___ para o lanche.",
+        "answer": "sanduíche"
+      }
+    ],
+    "metadata": {
+      "area": "Linguagem oral / Memória",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Recontar histórias e informações ouvidas",
+    "goal_area": "Linguagem oral / Memória"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe a história que ouviu",
+    "instructions": "Desenhe uma parte da história e depois conte com suas palavras o que você desenhou.",
+    "items": [
+      {
+        "prompt": "Desenhe um personagem fazendo algo importante da história."
+      },
+      {
+        "prompt": "Desenhe o lugar onde a história aconteceu."
+      }
+    ],
+    "metadata": {
+      "area": "Linguagem oral / Memória",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Recontar histórias e informações ouvidas",
+    "goal_area": "Linguagem oral / Memória"
+  },
+  {
+    "type": "ordering",
+    "title": "Ordem da Rotina",
+    "instructions": "Coloque as ações na ordem certa para lembrar a rotina da manhã.",
+    "items": [
+      "Acordar",
+      "Escovar os dentes",
+      "Tomar café da manhã"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "Memória / Linguagem",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Memorizar listas, fatos e canções",
+    "goal_area": "Memória / Linguagem"
+  },
+  {
+    "type": "matching",
+    "title": "Duplas para Lembrar",
+    "instructions": "Ligue cada palavra à sua dupla para treinar a memória.",
+    "pairs": [
+      {
+        "left": "Sol",
+        "right": "Dia"
+      },
+      {
+        "left": "Lua",
+        "right": "Noite"
+      },
+      {
+        "left": "Peixe",
+        "right": "Água"
+      }
+    ],
+    "metadata": {
+      "area": "Memória / Linguagem",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Memorizar listas, fatos e canções",
+    "goal_area": "Memória / Linguagem"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a Frase",
+    "instructions": "Leia e complete a frase com a palavra que falta.",
+    "sentence": "O gato faz ___",
+    "answer": "miau",
+    "metadata": {
+      "area": "Memória / Linguagem",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Memorizar listas, fatos e canções",
+    "goal_area": "Memória / Linguagem"
+  },
+  {
+    "type": "quiz",
+    "title": "Lembre da Sequência",
+    "instructions": "Ouça a sequência e marque a palavra que vem depois.",
+    "question": "Qual palavra vem depois de: segunda, terça, quarta?",
+    "options": [
+      "quinta",
+      "sábado",
+      "domingo",
+      "sexta"
+    ],
+    "correct": 0,
+    "metadata": {
+      "area": "Memória / Linguagem",
+      "difficulty": "medium",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Memorizar listas, fatos e canções",
+    "goal_area": "Memória / Linguagem"
+  },
+  {
+    "type": "letters",
+    "title": "Treino de Memória com Letras",
+    "instructions": "Passe o dedo nas letras e tente lembrar o nome delas.",
+    "content": "A a B b C c",
+    "metadata": {
+      "area": "Memória / Linguagem",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Memorizar listas, fatos e canções",
+    "goal_area": "Memória / Linguagem"
+  },
+  {
+    "type": "quiz",
+    "title": "Quem viveu no passado?",
+    "instructions": "Ouça a história e marque a resposta certa.",
+    "items": [
+      {
+        "question": "Quem viveu há muito tempo, no passado?",
+        "options": [
+          "Um dinossauro",
+          "Um celular",
+          "Um carro novo",
+          "Uma televisão"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "O que as pessoas usavam para iluminar antes da luz elétrica?",
+        "options": [
+          "Velas",
+          "Tablet",
+          "Fone de ouvido",
+          "Geladeira"
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Ouvir histórias de História e Ciência com atenção",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "matching",
+    "title": "História e Ciência",
+    "instructions": "Ligue cada coisa ao seu lugar certo.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Dinossauro",
+            "right": "Viveu há muito tempo"
+          },
+          {
+            "left": "Sol",
+            "right": "Dá luz e calor"
+          },
+          {
+            "left": "Água",
+            "right": "Ajuda os seres vivos"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Ouvir histórias de História e Ciência com atenção",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "ordering",
+    "title": "A história em ordem",
+    "instructions": "Coloque os acontecimentos na ordem em que aconteceram.",
+    "items": [
+      "A criança acordou.",
+      "A criança ouviu uma história.",
+      "A criança desenhou o que ouviu."
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Ouvir histórias de História e Ciência com atenção",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete com a palavra certa.",
+    "items": [
+      {
+        "sentence": "O ___ é uma estrela que aquece a Terra.",
+        "answer": "sol"
+      },
+      {
+        "sentence": "A ___ ajuda as plantas a crescer.",
+        "answer": "água"
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Ouvir histórias de História e Ciência com atenção",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe a história",
+    "instructions": "Desenhe algo que você ouviu na história.",
+    "items": [
+      {
+        "prompt": "Desenhe um dinossauro, uma vela ou o Sol."
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Ouvir histórias de História e Ciência com atenção",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "quiz",
+    "title": "O que aprendemos?",
+    "instructions": "Leia com a ajuda do adulto e escolha a resposta certa.",
+    "items": [
+      {
+        "question": "O que a planta precisa para crescer?",
+        "options": [
+          "Água e sol",
+          "Bola e sapato",
+          "Livro e lápis",
+          "Areia e pedra"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Quem viveu há muito tempo na História?",
+        "options": [
+          "Dinossauros",
+          "Peixes de aquário",
+          "Gatos",
+          "Brinquedos"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Para que serve a escova de dentes?",
+        "options": [
+          "Pentear o céu",
+          "Limpar os dentes",
+          "Pintar a parede",
+          "Cortar papel"
+        ],
+        "correct": 1
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Recontar fatos simples de História e Ciência",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "matching",
+    "title": "Ligue a ideia",
+    "instructions": "Ligue cada coisa ao que ela faz ou precisa.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Planta",
+            "right": "Precisa de água"
+          },
+          {
+            "left": "Sol",
+            "right": "Ajuda a aquecer"
+          },
+          {
+            "left": "Livro",
+            "right": "Conta histórias"
+          },
+          {
+            "left": "Dinossauro",
+            "right": "Viveu há muito tempo"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Recontar fatos simples de História e Ciência",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "ordering",
+    "title": "Ordem das plantas",
+    "instructions": "Coloque na ordem do que acontece com a planta.",
+    "items": [
+      "A semente é plantada",
+      "A planta recebe água e sol",
+      "A planta cresce"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Recontar fatos simples de História e Ciência",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete a frase com a palavra certa.",
+    "items": [
+      {
+        "sentence": "A planta precisa de ___ para crescer.",
+        "answer": "água"
+      },
+      {
+        "sentence": "Os dinossauros viveram há muito ___.",
+        "answer": "tempo"
+      },
+      {
+        "sentence": "O livro pode contar uma ___.",
+        "answer": "história"
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Recontar fatos simples de História e Ciência",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe o que aprendeu",
+    "instructions": "Desenhe uma planta, um dinossauro ou algo que você aprendeu hoje. Depois, diga uma frase simples com ajuda do adulto.",
+    "items": [
+      {
+        "prompt": "Desenhe uma planta crescendo com água e sol."
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Recontar fatos simples de História e Ciência",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "quiz",
+    "title": "Quem viveu no passado?",
+    "instructions": "Olhe as opções e escolha a que mostra algo do passado.",
+    "items": [
+      {
+        "question": "Qual objeto é antigo?",
+        "options": [
+          "Celular",
+          "Roda de madeira",
+          "Tablet",
+          "Fone de ouvido"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quem usava roupa diferente há muito tempo?",
+        "options": [
+          "Uma criança de hoje",
+          "Um astronauta",
+          "Uma pessoa antiga",
+          "Um robô"
+        ],
+        "correct": 2
+      },
+      {
+        "question": "O que é um museu?",
+        "options": [
+          "Lugar de brincar",
+          "Lugar de guardar coisas antigas",
+          "Lugar de dormir",
+          "Lugar de nadar"
+        ],
+        "correct": 1
+      }
+    ],
+    "metadata": {
+      "area": "História",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Construir base de conhecimento por exposição contínua",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "matching",
+    "title": "Animais e seus lugares",
+    "instructions": "Ligue cada animal ao lugar onde ele vive.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Peixe",
+            "right": "Água"
+          },
+          {
+            "left": "Pássaro",
+            "right": "Ninho"
+          },
+          {
+            "left": "Leão",
+            "right": "Savana"
+          },
+          {
+            "left": "Cavalo",
+            "right": "Fazenda"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Construir base de conhecimento por exposição contínua",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "ordering",
+    "title": "A vida de uma planta",
+    "instructions": "Coloque na ordem certa o que acontece com a planta.",
+    "items": [
+      "A semente é plantada",
+      "A planta começa a crescer",
+      "A planta ganha folhas",
+      "A planta vira uma planta grande"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "metadata": {
+      "area": "Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Construir base de conhecimento por exposição contínua",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Palavras do passado",
+    "instructions": "Complete a frase com a palavra certa.",
+    "items": [
+      {
+        "sentence": "O museu guarda coisas do ____.",
+        "answer": "passado"
+      },
+      {
+        "sentence": "Os dinossauros viveram há muito ____.",
+        "answer": "tempo"
+      },
+      {
+        "sentence": "A semente pode virar uma ____.",
+        "answer": "planta"
+      }
+    ],
+    "metadata": {
+      "area": "História / Ciências",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Construir base de conhecimento por exposição contínua",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe um museu",
+    "instructions": "Desenhe um museu com objetos antigos dentro.",
+    "items": [
+      {
+        "prompt": "Desenhe um museu com pelo menos 3 objetos antigos."
+      }
+    ],
+    "metadata": {
+      "area": "História",
+      "difficulty": "easy",
+      "estimated_minutes": 7
+    },
+    "goal_name": "Construir base de conhecimento por exposição contínua",
+    "goal_area": "História / Ciências"
+  },
+  {
+    "type": "ordering",
+    "title": "Minha rotina de estudo",
+    "instructions": "Coloque as partes da rotina na ordem certa.",
+    "items": [
+      "Sentar na cadeira",
+      "Pegar o material",
+      "Fazer a atividade",
+      "Guardar tudo"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Desenvolver rotina curta e consistente de estudo",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "matching",
+    "title": "Tarefa e ação",
+    "instructions": "Ligue cada tarefa à ação certa.",
+    "pairs": [
+      {
+        "left": "Sentar por 2 minutos",
+        "right": "Ficar quietinho"
+      },
+      {
+        "left": "Fazer um desenho",
+        "right": "Usar lápis de cor"
+      },
+      {
+        "left": "Guardar os lápis",
+        "right": "Colocar na caixa"
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Desenvolver rotina curta e consistente de estudo",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Minha rotina curta",
+    "instructions": "Complete a frase com a palavra certa.",
+    "sentence": "Eu posso estudar por ___ minutos.",
+    "answer": "5",
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 3
+    },
+    "goal_name": "Desenvolver rotina curta e consistente de estudo",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "quiz",
+    "title": "O que fazer primeiro?",
+    "instructions": "Escolha a resposta certa.",
+    "question": "Antes de começar a tarefa, o que eu devo fazer?",
+    "options": [
+      "Sentar e pegar o material",
+      "Correr pela sala",
+      "Esconder o lápis",
+      "Sair sem avisar"
+    ],
+    "correct": 0,
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Desenvolver rotina curta e consistente de estudo",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "drawing",
+    "title": "Meu cantinho de estudo",
+    "instructions": "Desenhe um lugar calmo para estudar por pouco tempo.",
+    "prompt": "Desenhe uma cadeira, uma mesa e seus materiais de estudo.",
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Desenvolver rotina curta e consistente de estudo",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "quiz",
+    "title": "Onde guardar o trabalho?",
+    "instructions": "Olhe a situação e escolha onde guardar o trabalho depois de terminar.",
+    "items": [
+      {
+        "question": "Você terminou um desenho. Onde ele deve ficar guardado?",
+        "options": [
+          "Na pasta",
+          "No chão",
+          "No prato",
+          "No sapato"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Você fez uma atividade no caderno. O que fazer com o caderno depois?",
+        "options": [
+          "Guardar na mochila",
+          "Jogar fora",
+          "Molhar",
+          "Esconder debaixo da cama"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Para guardar folhas soltas, o melhor lugar é...",
+        "options": [
+          "A pasta",
+          "A pia",
+          "A janela",
+          "A caixa de brinquedos"
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Aprender a organizar materiais simples",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "matching",
+    "title": "Material e lugar certo",
+    "instructions": "Ligue cada material ao lugar onde ele pode ser guardado.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Desenho pronto",
+            "right": "Pasta"
+          },
+          {
+            "left": "Atividade escrita",
+            "right": "Caderno"
+          },
+          {
+            "left": "Folha solta",
+            "right": "Arquivo/pasta"
+          },
+          {
+            "left": "Lápis",
+            "right": "Estojo"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Aprender a organizar materiais simples",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "ordering",
+    "title": "Organizando o trabalho",
+    "instructions": "Coloque na ordem certa o que fazemos para guardar um trabalho.",
+    "items": [
+      "Terminar o trabalho",
+      "Colocar na pasta ou no caderno",
+      "Guardar no lugar certo"
+    ],
+    "correct_order": [
+      0,
+      1,
+      2
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Aprender a organizar materiais simples",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete com a palavra certa.",
+    "items": [
+      {
+        "sentence": "Depois de terminar, eu guardo o trabalho na ____.",
+        "answer": "pasta"
+      },
+      {
+        "sentence": "Eu uso o ____ para escrever e guardar atividades.",
+        "answer": "caderno"
+      },
+      {
+        "sentence": "O trabalho pode ser ____ para ficar guardado.",
+        "answer": "arquivado"
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "medium",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Aprender a organizar materiais simples",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe a organização",
+    "instructions": "Desenhe uma criança guardando um trabalho na pasta ou no caderno.",
+    "items": [
+      {
+        "prompt": "Desenhe um trabalho sendo guardado com cuidado em uma pasta."
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Aprender a organizar materiais simples",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "quiz",
+    "title": "Escolha o que fazer primeiro",
+    "instructions": "Leia a situação e escolha a melhor atitude para terminar a tarefa.",
+    "items": [
+      {
+        "question": "Você começou a guardar os brinquedos e quer parar para brincar. O que é melhor fazer?",
+        "options": [
+          "Terminar de guardar e depois brincar",
+          "Parar tudo e deixar no chão",
+          "Chamar alguém para fazer por você",
+          "Esconder os brinquedos"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Você está pintando um desenho e falta só um pouquinho. O que fazer?",
+        "options": [
+          "Guardar o lápis e não terminar",
+          "Terminar com calma",
+          "Amassar o papel",
+          "Começar outro desenho sem acabar este"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quando uma tarefa é pequena, o melhor é:",
+        "options": [
+          "Terminar antes de brincar",
+          "Sempre desistir",
+          "Esperar alguém fazer",
+          "Ficar reclamando"
+        ],
+        "correct": 0
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Fortalecer autodisciplina inicial",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "matching",
+    "title": "Terminar a tarefa",
+    "instructions": "Ligue cada começo de tarefa ao final correto.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Guardar os lápis",
+            "right": "na caixa"
+          },
+          {
+            "left": "Juntar os blocos",
+            "right": "no cesto"
+          },
+          {
+            "left": "Colocar os livros",
+            "right": "na prateleira"
+          },
+          {
+            "left": "Guardar os sapatos",
+            "right": "no lugar certo"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Fortalecer autodisciplina inicial",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "ordering",
+    "title": "Ordem para terminar",
+    "instructions": "Coloque as ações na ordem certa para terminar uma tarefa.",
+    "items": [
+      {
+        "items": [
+          "Pegar os brinquedos",
+          "Guardar os brinquedos",
+          "Brincar depois"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 4
+    },
+    "goal_name": "Fortalecer autodisciplina inicial",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "fill_blank",
+    "title": "Complete a frase",
+    "instructions": "Complete com a palavra que mostra que a tarefa foi terminada.",
+    "items": [
+      {
+        "sentence": "Eu vou terminar a tarefa antes de brincar e me sentir ___ .",
+        "answer": "orgulhoso"
+      },
+      {
+        "sentence": "Quando eu termino, eu ganho tempo para ___ .",
+        "answer": "brincar"
+      },
+      {
+        "sentence": "Eu faço um pouco de cada vez até ___ .",
+        "answer": "acabar"
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 5
+    },
+    "goal_name": "Fortalecer autodisciplina inicial",
+    "goal_area": "Habilidades gerais"
+  },
+  {
+    "type": "drawing",
+    "title": "Desenhe você terminando",
+    "instructions": "Desenhe você terminando uma tarefa pequena, como guardar brinquedos ou juntar livros.",
+    "items": [
+      {
+        "prompt": "Desenhe você terminando uma tarefa pequena antes de brincar."
+      }
+    ],
+    "metadata": {
+      "area": "Habilidades gerais",
+      "difficulty": "easy",
+      "estimated_minutes": 6
+    },
+    "goal_name": "Fortalecer autodisciplina inicial",
+    "goal_area": "Habilidades gerais"
+  }
+]

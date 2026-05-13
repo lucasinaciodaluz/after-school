@@ -1,6 +1,6 @@
 import type { Child } from "../onboarding";
 import { bandForAge } from "../milestones";
-import { stagesFor } from "./mock-data";
+import { stagesFor } from "./stages";
 import { THEMES, THEME_META, type Chapter, type Stage, type Theme } from "./types";
 
 /**

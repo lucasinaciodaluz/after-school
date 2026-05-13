@@ -1,4 +1,11 @@
-import { Activity, type SuggestActivityInput } from "@after-school/types";
+import {
+  Activity,
+  Curriculum,
+  GeneratedActivity,
+  type GenerateCurriculumInput,
+  type GenerateExtraActivityInput,
+  type SuggestActivityInput,
+} from "@after-school/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
@@ -28,5 +35,13 @@ export const api = {
   async suggestActivity(input: SuggestActivityInput) {
     const raw = await postJson("/api/agents/suggest-activity", input);
     return Activity.parse(raw);
+  },
+  async generateCurriculum(input: GenerateCurriculumInput) {
+    const raw = await postJson("/api/curriculum/generate", input);
+    return Curriculum.parse(raw);
+  },
+  async generateExtraActivity(input: GenerateExtraActivityInput) {
+    const raw = await postJson("/api/curriculum/extra-activity", input);
+    return GeneratedActivity.parse(raw);
   },
 };

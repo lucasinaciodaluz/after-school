@@ -20,6 +20,9 @@ import {
   ageLabel,
 } from "@after-school/core";
 import { saveOnboarding } from "@/lib/onboarding-storage";
+import { saveCurriculum } from "@/lib/curriculum-storage";
+import { api } from "@/lib/api";
+import { Sparkles } from "lucide-react";
 
 type StepId =
   | { kind: "welcome" }
@@ -236,6 +239,11 @@ export default function OnboardingPage() {
     multiChildMode: "",
   });
   const [stepIndex, setStepIndex] = useState(0);
+  const [generation, setGeneration] = useState<
+    | { kind: "idle" }
+    | { kind: "loading"; currentChild: string; doneCount: number; total: number }
+    | { kind: "error"; message: string }
+  >({ kind: "idle" });
 
   const stepIds = useMemo(() => buildStepIds(data.numChildren), [
     data.numChildren,
@@ -635,12 +643,42 @@ export default function OnboardingPage() {
 
             <div className="mt-10">
               <PrimaryCTA
-                onClick={() => {
+                onClick={async () => {
                   saveOnboarding(data);
-                  router.push("/home");
+                  const total = data.children.length;
+                  if (total === 0) {
+                    router.push("/home");
+                    return;
+                  }
+                  setGeneration({
+                    kind: "loading",
+                    currentChild: data.children[0]?.name || "",
+                    doneCount: 0,
+                    total,
+                  });
+                  try {
+                    for (let i = 0; i < data.children.length; i++) {
+                      const child = data.children[i];
+                      setGeneration({
+                        kind: "loading",
+                        currentChild: child.name || `Filho ${i + 1}`,
+                        doneCount: i,
+                        total,
+                      });
+                      const curriculum = await api.generateCurriculum({ child });
+                      saveCurriculum(curriculum);
+                    }
+                    router.push("/home");
+                  } catch (e) {
+                    setGeneration({
+                      kind: "error",
+                      message:
+                        e instanceof Error ? e.message : "Falha ao gerar.",
+                    });
+                  }
                 }}
               >
-                Ver a atividade de hoje
+                Montar trilhas e atividades
               </PrimaryCTA>
             </div>
           </div>
@@ -655,6 +693,64 @@ export default function OnboardingPage() {
       onBack={stepIndex > 0 ? goBack : undefined}
     >
       {renderStep()}
+      {generation.kind !== "idle" && (
+        <GenerationOverlay
+          state={generation}
+          onRetry={() => setGeneration({ kind: "idle" })}
+        />
+      )}
     </Shell>
+  );
+}
+
+function GenerationOverlay({
+  state,
+  onRetry,
+}: {
+  state:
+    | { kind: "loading"; currentChild: string; doneCount: number; total: number }
+    | { kind: "error"; message: string };
+  onRetry: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 px-6 backdrop-blur">
+      <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
+        {state.kind === "loading" ? (
+          <>
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-primary/10">
+              <Sparkles className="size-6 animate-pulse text-primary" />
+            </div>
+            <p className="font-serif text-2xl leading-tight">
+              Montando as trilhas
+              <br />
+              <span className="italic">de {state.currentChild}.</span>
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Personalizando atividades com base na idade, nível e interesses.
+              Costuma levar até 1 minuto por criança.
+            </p>
+            <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
+              <div
+                className="h-full rounded-full bg-primary transition-all"
+                style={{
+                  width: `${Math.max(((state.doneCount + 0.4) / state.total) * 100, 8)}%`,
+                }}
+              />
+            </div>
+            <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">
+              {state.doneCount + 1} de {state.total}
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="font-serif text-2xl">Algo não foi bem.</p>
+            <p className="mt-3 text-sm text-muted-foreground">{state.message}</p>
+            <Button onClick={onRetry} className="mt-6">
+              Voltar e tentar de novo
+            </Button>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

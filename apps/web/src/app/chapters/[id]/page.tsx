@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Check, Flag, MapPin, RotateCcw } from "lucide-react";
+import { ArrowLeft, Check, Flag, MapPin, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -16,13 +16,20 @@ import {
   type Chapter,
   type Stage,
 } from "@after-school/core";
+import type { GeneratedActivity, GeneratedChapter } from "@after-school/types";
 import { loadOnboarding } from "@/lib/onboarding-storage";
+import { loadCurriculum } from "@/lib/curriculum-storage";
 import {
   ensureSeeded,
+  getCompletedActivityIds,
   getCompletedStageIds,
   resetProgress,
   setStageCompleted,
 } from "@/lib/chapters/progress";
+
+// Stage no curriculum tem activities embarcadas; mantemos compat com o tipo
+// estático original (Stage) e carregamos as activities por id de stage.
+type StageWithActivities = Stage & { activities?: GeneratedActivity[] };
 
 export default function ChapterPage() {
   const router = useRouter();
@@ -51,7 +58,31 @@ export default function ChapterPage() {
       router.replace("/home");
       return;
     }
-    const ch = retriever.getChapter(foundChild, parsed.theme);
+    // Prefer per-child curriculum (RAG-generated). Fall back to static stages
+    // for legacy onboardings that didn't run the generator.
+    const curriculum = loadCurriculum(foundChild.id);
+    const generated = curriculum?.chapters.find(
+      (c: GeneratedChapter) => c.theme === parsed.theme,
+    );
+    const ch: Chapter = generated
+      ? {
+          id: chapterId,
+          childId: foundChild.id,
+          theme: parsed.theme,
+          title: generated.title,
+          description: generated.description,
+          ageBandId: "",
+          stages: generated.stages.map((s) => ({
+            id: s.id,
+            order: s.order,
+            title: s.title,
+            description: s.description,
+            durationMinutes: s.durationMinutes,
+            // attached for the StageDetail card below; not in static type
+            activities: s.activities,
+          } as StageWithActivities)),
+        }
+      : retriever.getChapter(foundChild, parsed.theme);
     ensureSeeded(
       ch.id,
       ch.stages.map((s) => s.id),
@@ -146,6 +177,7 @@ export default function ChapterPage() {
 
       <section className="mx-auto mt-10 w-full max-w-2xl px-5 sm:px-6">
         <TreasureMap
+          theme={chapter.theme}
           stages={chapter.stages}
           completed={completed}
           currentIndex={currentStageIndex}
@@ -157,7 +189,8 @@ export default function ChapterPage() {
       <section className="mx-auto mt-10 w-full max-w-2xl px-5 pb-20 sm:px-6">
         {selectedStage && (
           <StageDetail
-            stage={selectedStage}
+            stage={selectedStage as StageWithActivities}
+            chapterId={chapter.id}
             index={selectedIndex}
             total={totalStages}
             isCompleted={selectedIsCompleted}
@@ -188,12 +221,14 @@ function stateOf(
 }
 
 function TreasureMap({
+  theme,
   stages,
   completed,
   currentIndex,
   selectedIndex,
   onSelect,
 }: {
+  theme: string;
   stages: Stage[];
   completed: Set<string>;
   currentIndex: number;
@@ -209,29 +244,21 @@ function TreasureMap({
     [stages],
   );
 
-  const pathD = useMemo(() => buildPath(points), [points]);
-  const containerHeight = stages.length * 130;
+  const containerHeight = stages.length * 140;
 
   return (
     <div
-      className="relative w-full rounded-3xl border border-border bg-gradient-to-b from-[oklch(0.97_0.02_80)] to-card p-4"
-      style={{ height: `${containerHeight}px` }}
+      className="relative w-full overflow-hidden rounded-3xl border border-border"
+      style={{
+        height: `${containerHeight}px`,
+        backgroundImage: `url(/maps/${theme}.png)`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
     >
-      <svg
-        className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-      >
-        <path
-          d={pathD}
-          fill="none"
-          stroke="currentColor"
-          className="text-primary/40"
-          strokeWidth="0.6"
-          strokeDasharray="1.4 1.8"
-          strokeLinecap="round"
-        />
-      </svg>
+      {/* Soft overlay to keep stage labels readable on top of the map. */}
+      <div className="pointer-events-none absolute inset-0 bg-card/15" aria-hidden />
 
       {stages.map((stage, i) => {
         const state = stateOf(i, completed, currentIndex, stages);
@@ -250,10 +277,10 @@ function TreasureMap({
             <StageNode index={i} state={state} selected={isSelected} isLast={i === stages.length - 1} />
             <span
               className={cn(
-                "max-w-[110px] text-center font-serif text-xs leading-tight",
+                "max-w-[120px] rounded-md bg-card/85 px-1.5 py-0.5 text-center font-serif text-xs leading-tight shadow-sm backdrop-blur-sm",
                 state === "done" && "text-foreground/80",
                 state === "current" && "text-primary",
-                state === "upcoming" && "text-muted-foreground/70",
+                state === "upcoming" && "text-foreground/70",
                 isSelected && "underline decoration-dotted underline-offset-4",
               )}
             >
@@ -306,37 +333,89 @@ function StageNode({
   );
 }
 
-function buildPath(points: { x: number; y: number }[]): string {
-  if (points.length === 0) return "";
-  let d = `M ${points[0].x} ${points[0].y}`;
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1];
-    const b = points[i];
-    const midY = (a.y + b.y) / 2;
-    d += ` C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`;
-  }
-  return d;
-}
-
 /* -------------------------------------------------------------------------- */
 /* Detalhe da etapa selecionada                                               */
 /* -------------------------------------------------------------------------- */
 
+const TYPE_LABELS: Record<string, string> = {
+  quiz: "Quiz",
+  matching: "Pareamento",
+  ordering: "Ordenação",
+  fill_blank: "Completar",
+  tracing: "Traçado",
+  drawing: "Desenho",
+  letters: "Letras",
+};
+
+function ActivityCard({
+  activity,
+  chapterId,
+  stageId,
+}: {
+  activity: GeneratedActivity;
+  chapterId: string;
+  stageId: string;
+}) {
+  const done = useMemo(
+    () => getCompletedActivityIds(chapterId, stageId).has(activity.id),
+    [chapterId, stageId, activity.id],
+  );
+  return (
+    <Link
+      href={`/chapters/${chapterId}/stages/${stageId}/${activity.id}`}
+      className={cn(
+        "group flex items-center justify-between gap-3 rounded-2xl border p-4 transition",
+        done
+          ? "border-primary/40 bg-primary/[0.04]"
+          : "border-border bg-card hover:border-primary/40 hover:bg-primary/[0.02]",
+      )}
+    >
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-wider">
+          <span className="text-primary/80">
+            {TYPE_LABELS[activity.type] ?? activity.type}
+          </span>
+          <span className="text-muted-foreground">·</span>
+          <span className="text-muted-foreground">
+            {activity.estimatedMinutes} min
+          </span>
+        </div>
+        <p className="mt-1 font-serif text-base leading-tight">
+          {activity.title}
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          {activity.instructions}
+        </p>
+      </div>
+      {done ? (
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Check className="size-4" />
+        </span>
+      ) : (
+        <Play className="size-5 shrink-0 text-primary/60 transition group-hover:text-primary" />
+      )}
+    </Link>
+  );
+}
+
 function StageDetail({
   stage,
+  chapterId,
   index,
   total,
   isCompleted,
   isCurrent,
   onToggle,
 }: {
-  stage: Stage;
+  stage: StageWithActivities;
+  chapterId: string;
   index: number;
   total: number;
   isCompleted: boolean;
   isCurrent: boolean;
   onToggle: () => void;
 }) {
+  const activities = stage.activities ?? [];
   return (
     <article className="rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -365,6 +444,25 @@ function StageDetail({
       <p className="mt-4 leading-relaxed text-foreground/90">
         {stage.description}
       </p>
+
+      {activities.length > 0 && (
+        <section className="mt-7">
+          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+            Atividades desta etapa
+          </p>
+          <div className="mt-3 flex flex-col gap-3">
+            {activities.map((a) => (
+              <ActivityCard
+                key={a.id}
+                activity={a}
+                chapterId={chapterId}
+                stageId={stage.id}
+              />
+
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mt-7">
         <Button

@@ -18,6 +18,81 @@ export const SuggestActivityInput = z.object({
 });
 export type SuggestActivityInput = z.infer<typeof SuggestActivityInput>;
 
+// ── Curriculum (curriculum personalizado da criança) ────────────────────────
+
+export const ActivityTypeEnum = z.enum([
+  "quiz",
+  "matching",
+  "ordering",
+  "fill_blank",
+  "tracing",
+  "drawing",
+  "letters",
+]);
+export type ActivityTypeEnum = z.infer<typeof ActivityTypeEnum>;
+
+export const Difficulty = z.enum(["easy", "medium", "hard"]);
+export type Difficulty = z.infer<typeof Difficulty>;
+
+export const Theme = z.enum(["portugues", "matematica", "mundo", "arte"]);
+export type Theme = z.infer<typeof Theme>;
+
+export const GeneratedActivity = z.object({
+  id: z.string(),
+  type: ActivityTypeEnum,
+  title: z.string(),
+  instructions: z.string(),
+  parentIntro: z.string().nullable().optional(),
+  objective: z.string().nullable().optional(),
+  items: z.array(z.unknown()).default([]),
+  prompt: z.string().nullable().optional(),
+  content: z.string().nullable().optional(),
+  difficulty: Difficulty.default("easy"),
+  estimatedMinutes: z.number().int().min(3).max(20),
+});
+export type GeneratedActivity = z.infer<typeof GeneratedActivity>;
+
+export const GeneratedStage = z.object({
+  id: z.string(),
+  order: z.number().int().min(0),
+  title: z.string(),
+  description: z.string(),
+  durationMinutes: z.number().int().min(10).max(30),
+  activities: z.array(GeneratedActivity).min(2).max(3),
+});
+export type GeneratedStage = z.infer<typeof GeneratedStage>;
+
+export const GeneratedChapter = z.object({
+  id: z.string(),
+  theme: Theme,
+  title: z.string(),
+  description: z.string(),
+  stages: z.array(GeneratedStage).min(5).max(7),
+});
+export type GeneratedChapter = z.infer<typeof GeneratedChapter>;
+
+export const Curriculum = z.object({
+  childId: z.string(),
+  chapters: z.array(GeneratedChapter).length(4),
+});
+export type Curriculum = z.infer<typeof Curriculum>;
+
+export const GenerateCurriculumInput = z.object({
+  child: ChildInput,
+});
+export type GenerateCurriculumInput = z.infer<typeof GenerateCurriculumInput>;
+
+export const GenerateExtraActivityInput = z.object({
+  child: ChildInput,
+  theme: Theme,
+  stageId: z.string(),
+  stageTitle: z.string(),
+  stageDescription: z.string(),
+  existingTypes: z.array(ActivityTypeEnum).default([]),
+  existingTitles: z.array(z.string()).default([]),
+});
+export type GenerateExtraActivityInput = z.infer<typeof GenerateExtraActivityInput>;
+
 export const Activity = z.object({
   title: z
     .string()
