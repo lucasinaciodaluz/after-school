@@ -52,15 +52,7 @@ export const api = {
     return GeneratedActivity.parse(raw);
   },
   async activityPdf(input: ActivityPdfInput): Promise<Blob> {
-    const res = await fetch(`${API_BASE}/api/curriculum/activity-pdf`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(input),
-    });
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(text || `PDF request failed (${res.status})`);
-    }
-    return await res.blob();
+    const { generateActivityPdf } = await import("./activity-pdf");
+    return generateActivityPdf(input);
   },
 };

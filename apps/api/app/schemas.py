@@ -91,7 +91,7 @@ class GeneratedActivity(BaseModel):
     prompt: str | None = Field(default=None, description="Usado por `drawing`: o que a criança deve desenhar.")
     content: str | None = Field(default=None, description="Usado por `letters`/`tracing`: texto que aparece grande para a criança traçar por cima.")
     difficulty: Difficulty = Field(default="easy", description="Dificuldade percebida da atividade.")
-    estimatedMinutes: int = Field(ge=3, le=20, description="Tempo médio para concluir, em minutos.")
+    estimatedMinutes: int = Field(default=10, ge=3, le=20, description="Tempo médio para concluir, em minutos.")
 
 
 class GeneratedStage(BaseModel):
@@ -133,20 +133,6 @@ class GeneratedChapter(BaseModel):
         max_length=7,
         description="5 a 7 stages em progressão.",
     )
-
-
-class ActivityPdfInput(BaseModel):
-    """Entrada do endpoint /api/curriculum/activity-pdf.
-
-    O frontend envia a atividade que está vendo (já está no localStorage do
-    navegador) + contexto pra capa do PDF. Nada precisa ser regenerado por LLM
-    — o renderer só formata o que recebeu.
-    """
-
-    activity: GeneratedActivity
-    chapterTitle: str = ""
-    stageTitle: str = ""
-    childName: str = ""
 
 
 class GenerateExtraActivityInput(BaseModel):

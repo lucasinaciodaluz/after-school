@@ -4,4 +4,3 @@ anthropic==0.73.0
 python-dotenv==1.0.1
 qdrant-client==1.12.1
 openai>=1.55.0
-weasyprint>=63.0

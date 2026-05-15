@@ -296,20 +296,37 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         context=context or "(sem contexto adicional)",
     )
 
-    resp = _openai.chat.completions.create(
-        model=GEN_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_msg},
-        ],
-        tools=[_chapter_tool_schema()],
-        tool_choice={"type": "function", "function": {"name": "return_chapter"}},
-        max_completion_tokens=8000,
-    )
-    call = resp.choices[0].message.tool_calls[0]
-    payload = json.loads(call.function.arguments)
+    messages: list[dict] = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_msg},
+    ]
 
+    def _call(msgs: list[dict]) -> dict:
+        resp = _openai.chat.completions.create(
+            model=GEN_MODEL,
+            messages=msgs,
+            tools=[_chapter_tool_schema()],
+            tool_choice={"type": "function", "function": {"name": "return_chapter"}},
+            max_completion_tokens=16000,
+        )
+        call = resp.choices[0].message.tool_calls[0]
+        return json.loads(call.function.arguments)
+
+    payload = _call(messages)
     stages_raw = payload.get("stages", [])
+    if len(stages_raw) < 5:
+        messages.append(
+            {
+                "role": "user",
+                "content": (
+                    f"Você retornou apenas {len(stages_raw)} stage(s). "
+                    "Refaça a chamada retornando entre 5 e 7 stages em progressão clara, "
+                    "cada um com 2 a 3 atividades. NUNCA menos de 5."
+                ),
+            }
+        )
+        payload = _call(messages)
+        stages_raw = payload.get("stages", [])
     stages: list[GeneratedStage] = []
     for i, s in enumerate(stages_raw):
         s["order"] = i
