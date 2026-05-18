@@ -99,6 +99,37 @@ export function ageLabel(birthDate: string): string {
   return years === 1 ? "1 ano" : `${years} anos`;
 }
 
+export const MAX_AGE_YEARS = 15;
+
+export type BirthDateValidation = { ok: true } | { ok: false; reason: string };
+
+// Mirror das regras do backend (`Child._validate_birth_date` em
+// `apps/api/app/schemas.py`). Mudou aqui, mude lá também — senão o front
+// libera o `Próximo` e o backend devolve 422 na hora de gerar o curriculum.
+export function validateBirthDate(birthDate: string): BirthDateValidation {
+  if (!birthDate) {
+    return { ok: false, reason: "Informe a data de nascimento." };
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
+    return { ok: false, reason: "Data inválida." };
+  }
+  const d = new Date(birthDate + "T00:00:00");
+  if (isNaN(d.getTime())) {
+    return { ok: false, reason: "Data inválida." };
+  }
+  const now = new Date();
+  if (d > now) {
+    return { ok: false, reason: "A data não pode estar no futuro." };
+  }
+  if (now.getFullYear() - d.getFullYear() > MAX_AGE_YEARS) {
+    return {
+      ok: false,
+      reason: `Idade fora da faixa (até ${MAX_AGE_YEARS} anos).`,
+    };
+  }
+  return { ok: true };
+}
+
 export function interestLabel(id: string): string | undefined {
   return INTERESTS.find((x) => x.id === id)?.label;
 }

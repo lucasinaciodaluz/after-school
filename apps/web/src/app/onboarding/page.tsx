@@ -18,6 +18,8 @@ import {
   MULTI_CHILD,
   emptyChild,
   ageLabel,
+  validateBirthDate,
+  MAX_AGE_YEARS,
 } from "@after-school/core";
 import { saveOnboarding } from "@/lib/onboarding-storage";
 import { saveCurriculum } from "@/lib/curriculum-storage";
@@ -424,6 +426,10 @@ export default function OnboardingPage() {
       case "child-birthdate": {
         const i = current.childIndex;
         const child = data.children[i] ?? emptyChild();
+        const validation = validateBirthDate(child.birthDate);
+        const showError = !!child.birthDate && !validation.ok;
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const minIso = `${new Date().getFullYear() - MAX_AGE_YEARS}-01-01`;
         return (
           <div>
             <StepEyebrow>
@@ -437,17 +443,24 @@ export default function OnboardingPage() {
               <Input
                 type="date"
                 value={child.birthDate}
+                min={minIso}
+                max={todayIso}
                 onChange={(e) => updateChild(i, { birthDate: e.target.value })}
                 className="h-14 rounded-2xl px-4 text-lg"
+                aria-invalid={showError}
               />
-              {child.birthDate && (
+              {showError ? (
+                <p className="mt-3 text-sm text-destructive">
+                  {!validation.ok ? validation.reason : null}
+                </p>
+              ) : child.birthDate && validation.ok ? (
                 <p className="mt-3 text-sm text-muted-foreground">
                   {child.name || "Criança"} tem {ageLabel(child.birthDate)}.
                 </p>
-              )}
+              ) : null}
             </div>
             <div className="mt-10">
-              <PrimaryCTA onClick={goNext} disabled={!child.birthDate}>
+              <PrimaryCTA onClick={goNext} disabled={!validation.ok}>
                 Próximo
               </PrimaryCTA>
             </div>

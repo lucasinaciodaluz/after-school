@@ -21,18 +21,26 @@ mv .git .git.bak && vercel --prod --force; mv .git.bak .git
 
 Se falhar no meio, confira `.git.bak` na raiz e restaure manualmente (`mv .git.bak .git`).
 
+## Scripts de deploy (recomendado)
+
+Scripts em [scripts/](scripts/) encapsulam bypass do `.git` e — no caso da API — rodam a bateria de testes antes de subir:
+
+```sh
+./scripts/deploy-api.sh   # roda pytest mockado e só deploya se verde
+./scripts/deploy-web.sh   # deploy do web (sem testes nessa iteração)
+```
+
+Equivalente via npm: `pnpm deploy:api` / `pnpm deploy:web`.
+
+Para pular testes em hotfix urgente: `SKIP_TESTS=1 ./scripts/deploy-api.sh` (use com cuidado).
+
 ## Web (`apps/web`)
 
 - Projeto Vercel: `after-school` (ID `prj_IJV249QYQf8wiTA7yVoldKcu70Zq`)
 - Root Directory no dashboard: `apps/web`
 - Link do CLI: na **raiz do monorepo** (`/.vercel/`)
 - `apps/web/vercel.json`: `regions: ["gru1"]`
-- Deploy:
-
-```sh
-cd /Users/lucasinaciodaluz/projects/after-school
-mv .git .git.bak && vercel --prod --force; mv .git.bak .git
-```
+- Deploy: `./scripts/deploy-web.sh`
 
 Upload ~2.7MB, build ~50s.
 
@@ -43,11 +51,33 @@ Upload ~2.7MB, build ~50s.
 - Runtime: Python 3.12 (lido de `apps/api/.python-version`)
 - Entrypoint Vercel: [apps/api/api/index.py](apps/api/api/index.py) reexporta o `FastAPI` app de `app.main`
 - `apps/api/vercel.json`: `regions: ["gru1"]` + `functions: {"api/index.py": {runtime: "@vercel/python@4.3.1", maxDuration: 60, memory: 1024}}` + `rewrites` mandando `/api/*` e `/*` para `/api/index` (FastAPI faz o dispatch interno)
-- Deploy:
+- Deploy: `./scripts/deploy-api.sh` (roda `pytest tests --ignore=tests/live` antes — barra qualquer regressão antes do upload)
+
+## Testes (API)
+
+Bateria em [apps/api/tests/](apps/api/tests/) — pytest + httpx TestClient + monkeypatch dos clientes `_openai`/`_anthropic`. Cobre:
+
+- Validação Pydantic do input dos 4 endpoints (422)
+- Happy path do `/api/curriculum/generate` (4 chapters em paralelo)
+- Retry quando OpenAI retorna <5 stages
+- Fallback OpenAI → Anthropic (raise, empty tool_calls)
+- `_normalize_activity` salvando confusões do LLM (content-as-dict, pairs no root, etc)
+- Cada `ActivityType` (quiz, matching, ordering, fill_blank, tracing, drawing, letters)
+
+Rodar mockado (rápido, sem custo):
 
 ```sh
-cd /Users/lucasinaciodaluz/projects/after-school/apps/api
-mv ../../.git ../../.git.bak && vercel --prod --force; mv ../../.git.bak ../../.git
+cd apps/api && .venv/bin/pytest tests --ignore=tests/live -q
+# ou: pnpm test:api a partir da raiz
+```
+
+Smoke ao vivo (bate em LLM real, ~30-60s, custa créditos):
+
+```sh
+cd apps/api
+. .venv/bin/activate
+set -a; source .env.local; set +a
+RUN_LIVE_LLM_TESTS=1 pytest tests/live -q
 ```
 
 ## Env vars em produção

@@ -1,6 +1,13 @@
+from datetime import date
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+# Cutoff generoso pra um app de educação infantil: rejeita datas absurdas
+# (ex: 1232-03-12) antes de gastar tokens de LLM com prompt que o modelo
+# inevitavelmente vai aleijar.
+_MAX_AGE_YEARS = 15
 
 
 class Child(BaseModel):
@@ -12,6 +19,25 @@ class Child(BaseModel):
     birthDate: str = Field(description="Data de nascimento em ISO (YYYY-MM-DD). Convertida para meses pra escolher faixa etária.")
     interests: list[str] = Field(default=[], description="Tags de interesse (ex: 'animais', 'matematica'). Vazio = ainda não mapeado.")
     level: str = Field(default="", description="Nível autodeclarado pela mãe: 'explorando' | 'nome' | 'letras' | 'palavras' | 'prefiro-nao-dizer'.")
+
+    @field_validator("birthDate")
+    @classmethod
+    def _validate_birth_date(cls, v: str) -> str:
+        if not v:
+            return v  # string vazia é tolerada (age_in_months retorna 0)
+        try:
+            d = date.fromisoformat(v)
+        except ValueError as e:
+            raise ValueError(f"birthDate precisa ser ISO YYYY-MM-DD: {v!r}") from e
+        today = date.today()
+        if d > today:
+            raise ValueError(f"birthDate não pode estar no futuro: {v}")
+        if (today.year - d.year) > _MAX_AGE_YEARS:
+            raise ValueError(
+                f"birthDate muito antiga (>{_MAX_AGE_YEARS} anos): {v}. "
+                "App é pra educação infantil."
+            )
+        return v
 
 
 class SuggestActivityInput(BaseModel):

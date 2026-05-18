@@ -3,10 +3,14 @@
 Pipeline (1 chamada de LLM por chapter):
   child profile → 4 chamadas em paralelo (uma por tema):
      ├─ RAG no livro pelo tema + idade + nível + interesses
-     └─ GPT-5.4-mini com tool-use estruturado retornando o chapter
+     └─ LLM com tool-use estruturado retornando o chapter
         completo (stages + atividades + items).
 
-Modelo: OpenAI gpt-5.4-mini (mesmo do qdrant-scripts).
+Provedores:
+  - Primário: OpenAI gpt-5.4-mini.
+  - Fallback: Anthropic claude-sonnet-4-6 — usado em qualquer exceção da OpenAI
+    (5xx, rate limit, conexão, timeout do SDK, tool-call vazio). Configurar pelo
+    menos uma das duas chaves é suficiente; com as duas, ganha-se resiliência.
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
+import anthropic
 from openai import OpenAI
 
 from app.rag import retrieve_book_context
@@ -32,10 +37,17 @@ from app.schemas import (
 from app.utils.age import age_in_months
 
 GEN_MODEL = "gpt-5.4-mini"
+ANTHROPIC_MODEL = "claude-sonnet-4-6"
 
 _openai: OpenAI | None = (
     OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     if os.environ.get("OPENAI_API_KEY")
+    else None
+)
+
+_anthropic: anthropic.Anthropic | None = (
+    anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    if os.environ.get("ANTHROPIC_API_KEY")
     else None
 )
 
@@ -125,97 +137,192 @@ Gere o chapter completo para essa criança, neste tema. Lembre-se:
 - Conteúdo em português do Brasil."""
 
 
-def _chapter_tool_schema() -> dict:
-    # Loose item schema (additionalProperties true) — diferentes tipos têm
-    # shapes diferentes e queremos flexibilidade.
+_CHAPTER_TOOL_NAME = "return_chapter"
+_CHAPTER_TOOL_DESC = (
+    "Retorna um chapter completo (stages + atividades) personalizado para a criança."
+)
+
+
+def _chapter_input_schema() -> dict:
+    """JSON Schema do payload de chapter — compartilhado entre os providers.
+
+    Loose item schema (additionalProperties true) — diferentes tipos têm
+    shapes diferentes e queremos flexibilidade.
+    """
+    return {
+        "type": "object",
+        "properties": {
+            "title": {"type": "string"},
+            "description": {"type": "string"},
+            "stages": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 7,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "string"},
+                        "title": {"type": "string"},
+                        "description": {"type": "string"},
+                        "durationMinutes": {"type": "integer", "minimum": 10, "maximum": 30},
+                        "activities": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 3,
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {"type": "string"},
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "quiz",
+                                            "matching",
+                                            "ordering",
+                                            "fill_blank",
+                                            "tracing",
+                                            "drawing",
+                                            "letters",
+                                        ],
+                                    },
+                                    "title": {"type": "string"},
+                                    "instructions": {"type": "string"},
+                                    "parentIntro": {
+                                        "type": "string",
+                                        "description": "Roteiro curto (2-4 frases) para a mãe/tutora introduzir a atividade para a criança.",
+                                    },
+                                    "objective": {
+                                        "type": "string",
+                                        "description": "1 frase com a habilidade/conceito trabalhada — para a mãe/tutora.",
+                                    },
+                                    "items": {
+                                        "type": "array",
+                                        "items": {"type": "object", "additionalProperties": True},
+                                    },
+                                    "prompt": {"type": "string"},
+                                    "content": {"type": "string"},
+                                    "difficulty": {
+                                        "type": "string",
+                                        "enum": ["easy", "medium", "hard"],
+                                    },
+                                    "estimatedMinutes": {
+                                        "type": "integer",
+                                        "minimum": 3,
+                                        "maximum": 20,
+                                    },
+                                },
+                                "required": [
+                                    "id",
+                                    "type",
+                                    "title",
+                                    "instructions",
+                                    "parentIntro",
+                                    "objective",
+                                    "difficulty",
+                                    "estimatedMinutes",
+                                ],
+                            },
+                        },
+                    },
+                    "required": ["id", "title", "description", "durationMinutes", "activities"],
+                },
+            },
+        },
+        "required": ["title", "description", "stages"],
+    }
+
+
+def _chapter_tool_openai() -> dict:
     return {
         "type": "function",
         "function": {
-            "name": "return_chapter",
-            "description": "Retorna um chapter completo (stages + atividades) personalizado para a criança.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "title": {"type": "string"},
-                    "description": {"type": "string"},
-                    "stages": {
-                        "type": "array",
-                        "minItems": 5,
-                        "maxItems": 7,
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "id": {"type": "string"},
-                                "title": {"type": "string"},
-                                "description": {"type": "string"},
-                                "durationMinutes": {"type": "integer", "minimum": 10, "maximum": 30},
-                                "activities": {
-                                    "type": "array",
-                                    "minItems": 2,
-                                    "maxItems": 3,
-                                    "items": {
-                                        "type": "object",
-                                        "properties": {
-                                            "id": {"type": "string"},
-                                            "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                    "quiz",
-                                                    "matching",
-                                                    "ordering",
-                                                    "fill_blank",
-                                                    "tracing",
-                                                    "drawing",
-                                                    "letters",
-                                                ],
-                                            },
-                                            "title": {"type": "string"},
-                                            "instructions": {"type": "string"},
-                                            "parentIntro": {
-                                                "type": "string",
-                                                "description": "Roteiro curto (2-4 frases) para a mãe/tutora introduzir a atividade para a criança.",
-                                            },
-                                            "objective": {
-                                                "type": "string",
-                                                "description": "1 frase com a habilidade/conceito trabalhada — para a mãe/tutora.",
-                                            },
-                                            "items": {
-                                                "type": "array",
-                                                "items": {"type": "object", "additionalProperties": True},
-                                            },
-                                            "prompt": {"type": "string"},
-                                            "content": {"type": "string"},
-                                            "difficulty": {
-                                                "type": "string",
-                                                "enum": ["easy", "medium", "hard"],
-                                            },
-                                            "estimatedMinutes": {
-                                                "type": "integer",
-                                                "minimum": 3,
-                                                "maximum": 20,
-                                            },
-                                        },
-                                        "required": [
-                                            "id",
-                                            "type",
-                                            "title",
-                                            "instructions",
-                                            "parentIntro",
-                                            "objective",
-                                            "difficulty",
-                                            "estimatedMinutes",
-                                        ],
-                                    },
-                                },
-                            },
-                            "required": ["id", "title", "description", "durationMinutes", "activities"],
-                        },
-                    },
-                },
-                "required": ["title", "description", "stages"],
-            },
+            "name": _CHAPTER_TOOL_NAME,
+            "description": _CHAPTER_TOOL_DESC,
+            "parameters": _chapter_input_schema(),
         },
     }
+
+
+def _chapter_tool_anthropic() -> dict:
+    return {
+        "name": _CHAPTER_TOOL_NAME,
+        "description": _CHAPTER_TOOL_DESC,
+        "input_schema": _chapter_input_schema(),
+    }
+
+
+def _to_anthropic_messages(messages: list[dict]) -> tuple[str, list[dict]]:
+    """Converte messages OpenAI-style → (system, messages) Anthropic-style.
+
+    Extrai system para fora e colapsa mensagens consecutivas do mesmo role
+    (Anthropic exige alternância de user/assistant).
+    """
+    system = ""
+    out: list[dict] = []
+    for m in messages:
+        role = m["role"]
+        content = m["content"]
+        if role == "system":
+            system = system + "\n\n" + content if system else content
+            continue
+        if out and out[-1]["role"] == role:
+            out[-1]["content"] += "\n\n" + content
+        else:
+            out.append({"role": role, "content": content})
+    return system, out
+
+
+def _call_openai_chapter(messages: list[dict]) -> dict:
+    assert _openai is not None
+    resp = _openai.chat.completions.create(
+        model=GEN_MODEL,
+        messages=messages,
+        tools=[_chapter_tool_openai()],
+        tool_choice={"type": "function", "function": {"name": _CHAPTER_TOOL_NAME}},
+        max_completion_tokens=16000,
+    )
+    call = resp.choices[0].message.tool_calls[0]
+    return json.loads(call.function.arguments)
+
+
+def _call_anthropic_chapter(messages: list[dict]) -> dict:
+    assert _anthropic is not None
+    system, anth_messages = _to_anthropic_messages(messages)
+    msg = _anthropic.messages.create(
+        model=ANTHROPIC_MODEL,
+        max_tokens=16000,
+        system=system,
+        messages=anth_messages,
+        tools=[_chapter_tool_anthropic()],
+        tool_choice={"type": "tool", "name": _CHAPTER_TOOL_NAME},
+    )
+    for block in msg.content:
+        if block.type == "tool_use" and block.name == _CHAPTER_TOOL_NAME:
+            return dict(block.input)
+    raise ValueError("Anthropic não retornou tool_use estruturado.")
+
+
+def _call_chapter(messages: list[dict]) -> dict:
+    """OpenAI com fallback automático pra Anthropic.
+
+    OpenAI é o caminho primário; qualquer exceção (rate limit, 5xx, erro de
+    conexão, timeout do SDK, tool-call vazio) faz cair pra Anthropic. Se a
+    OpenAI não estiver configurada, vai direto pra Anthropic.
+    """
+    if _openai is not None:
+        try:
+            return _call_openai_chapter(messages)
+        except Exception as e:
+            print(
+                f"[curriculum] OpenAI falhou ({type(e).__name__}: {e}); "
+                "caindo pra Anthropic.",
+                flush=True,
+            )
+    if _anthropic is None:
+        raise RuntimeError(
+            "Sem provedor disponível: OpenAI falhou e ANTHROPIC_API_KEY não está configurada."
+        )
+    return _call_anthropic_chapter(messages)
 
 
 def _normalize_activity(a: dict) -> None:
@@ -274,8 +381,10 @@ def _build_rag_query(theme: Theme, months: int, level: str, interests: list[str]
 
 
 def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedChapter:
-    if _openai is None:
-        raise RuntimeError("OPENAI_API_KEY ausente — curriculum precisa do gpt-5.4-mini.")
+    if _openai is None and _anthropic is None:
+        raise RuntimeError(
+            "Nenhum provedor LLM configurado — defina OPENAI_API_KEY e/ou ANTHROPIC_API_KEY."
+        )
 
     child = inp.child
     months = age_in_months(child.birthDate)
@@ -301,18 +410,7 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         {"role": "user", "content": user_msg},
     ]
 
-    def _call(msgs: list[dict]) -> dict:
-        resp = _openai.chat.completions.create(
-            model=GEN_MODEL,
-            messages=msgs,
-            tools=[_chapter_tool_schema()],
-            tool_choice={"type": "function", "function": {"name": "return_chapter"}},
-            max_completion_tokens=16000,
-        )
-        call = resp.choices[0].message.tool_calls[0]
-        return json.loads(call.function.arguments)
-
-    payload = _call(messages)
+    payload = _call_chapter(messages)
     stages_raw = payload.get("stages", [])
     if len(stages_raw) < 5:
         messages.append(
@@ -325,14 +423,18 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
                 ),
             }
         )
-        payload = _call(messages)
+        payload = _call_chapter(messages)
         stages_raw = payload.get("stages", [])
+    # LLMs ignoram com frequência o `maxItems` do tool schema. Cortar antes da
+    # validação Pydantic é mais barato que pedir retry do chapter inteiro.
+    stages_raw = stages_raw[:7]
     stages: list[GeneratedStage] = []
     for i, s in enumerate(stages_raw):
         s["order"] = i
         # Ensure stage id is unique within chapter even if model returned dups.
         s["id"] = s.get("id") or _slug(s.get("title", f"stage-{i}"))
-        for j, a in enumerate(s.get("activities", [])):
+        s["activities"] = s.get("activities", [])[:3]
+        for j, a in enumerate(s["activities"]):
             a["id"] = a.get("id") or _slug(a.get("title", f"activity-{i}-{j}"))
             _normalize_activity(a)
         stages.append(GeneratedStage.model_validate(s))
@@ -391,57 +493,121 @@ _EXTRA_USER_TEMPLATE = """## Criança
 Gere UMA nova atividade pra esta etapa, diferente das existentes."""
 
 
-def _extra_activity_tool_schema() -> dict:
+_EXTRA_TOOL_NAME = "return_activity"
+_EXTRA_TOOL_DESC = "Retorna UMA atividade extra alinhada ao stage."
+
+
+def _extra_input_schema() -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "id": {"type": "string"},
+            "type": {
+                "type": "string",
+                "enum": [
+                    "quiz",
+                    "matching",
+                    "ordering",
+                    "fill_blank",
+                    "tracing",
+                    "drawing",
+                    "letters",
+                ],
+            },
+            "title": {"type": "string"},
+            "instructions": {"type": "string"},
+            "parentIntro": {"type": "string"},
+            "objective": {"type": "string"},
+            "items": {
+                "type": "array",
+                "items": {"type": "object", "additionalProperties": True},
+            },
+            "prompt": {"type": "string"},
+            "content": {"type": "string"},
+            "difficulty": {
+                "type": "string",
+                "enum": ["easy", "medium", "hard"],
+            },
+            "estimatedMinutes": {"type": "integer", "minimum": 3, "maximum": 20},
+        },
+        "required": [
+            "id",
+            "type",
+            "title",
+            "instructions",
+            "parentIntro",
+            "objective",
+            "difficulty",
+            "estimatedMinutes",
+        ],
+    }
+
+
+def _extra_tool_openai() -> dict:
     return {
         "type": "function",
         "function": {
-            "name": "return_activity",
-            "description": "Retorna UMA atividade extra alinhada ao stage.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "id": {"type": "string"},
-                    "type": {
-                        "type": "string",
-                        "enum": [
-                            "quiz",
-                            "matching",
-                            "ordering",
-                            "fill_blank",
-                            "tracing",
-                            "drawing",
-                            "letters",
-                        ],
-                    },
-                    "title": {"type": "string"},
-                    "instructions": {"type": "string"},
-                    "parentIntro": {"type": "string"},
-                    "objective": {"type": "string"},
-                    "items": {
-                        "type": "array",
-                        "items": {"type": "object", "additionalProperties": True},
-                    },
-                    "prompt": {"type": "string"},
-                    "content": {"type": "string"},
-                    "difficulty": {
-                        "type": "string",
-                        "enum": ["easy", "medium", "hard"],
-                    },
-                    "estimatedMinutes": {"type": "integer", "minimum": 3, "maximum": 20},
-                },
-                "required": [
-                    "id",
-                    "type",
-                    "title",
-                    "instructions",
-                    "parentIntro",
-                    "objective",
-                    "difficulty",
-                    "estimatedMinutes",
-                ],
-            },
+            "name": _EXTRA_TOOL_NAME,
+            "description": _EXTRA_TOOL_DESC,
+            "parameters": _extra_input_schema(),
         },
     }
+
+
+def _extra_tool_anthropic() -> dict:
+    return {
+        "name": _EXTRA_TOOL_NAME,
+        "description": _EXTRA_TOOL_DESC,
+        "input_schema": _extra_input_schema(),
+    }
+
+
+def _call_openai_extra(messages: list[dict]) -> dict:
+    assert _openai is not None
+    resp = _openai.chat.completions.create(
+        model=GEN_MODEL,
+        messages=messages,
+        tools=[_extra_tool_openai()],
+        tool_choice={"type": "function", "function": {"name": _EXTRA_TOOL_NAME}},
+        max_completion_tokens=2000,
+    )
+    call = resp.choices[0].message.tool_calls[0]
+    return json.loads(call.function.arguments)
+
+
+def _call_anthropic_extra(messages: list[dict]) -> dict:
+    assert _anthropic is not None
+    system, anth_messages = _to_anthropic_messages(messages)
+    msg = _anthropic.messages.create(
+        model=ANTHROPIC_MODEL,
+        max_tokens=2000,
+        system=system,
+        messages=anth_messages,
+        tools=[_extra_tool_anthropic()],
+        tool_choice={"type": "tool", "name": _EXTRA_TOOL_NAME},
+    )
+    for block in msg.content:
+        if block.type == "tool_use" and block.name == _EXTRA_TOOL_NAME:
+            return dict(block.input)
+    raise ValueError("Anthropic não retornou tool_use estruturado.")
+
+
+def _call_extra(messages: list[dict]) -> dict:
+    """OpenAI com fallback automático pra Anthropic (extra-activity)."""
+    if _openai is not None:
+        try:
+            return _call_openai_extra(messages)
+        except Exception as e:
+            print(
+                f"[extra-activity] OpenAI falhou ({type(e).__name__}: {e}); "
+                "caindo pra Anthropic.",
+                flush=True,
+            )
+    if _anthropic is None:
+        raise RuntimeError(
+            "Sem provedor disponível: OpenAI falhou e ANTHROPIC_API_KEY não está configurada."
+        )
+    return _call_anthropic_extra(messages)
 
 
 # Mesma regra crítica de items por tipo — reaproveitada do SYSTEM_PROMPT.
@@ -457,8 +623,10 @@ _ITEM_RULES = """REGRA CRÍTICA sobre `items` (siga EXATAMENTE o shape):
 
 
 def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivity:
-    if _openai is None:
-        raise RuntimeError("OPENAI_API_KEY ausente — extra-activity precisa do gpt-5.4-mini.")
+    if _openai is None and _anthropic is None:
+        raise RuntimeError(
+            "Nenhum provedor LLM configurado — defina OPENAI_API_KEY e/ou ANTHROPIC_API_KEY."
+        )
 
     child = inp.child
     months = age_in_months(child.birthDate)
@@ -482,18 +650,12 @@ def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivit
         context=context or "(sem contexto adicional)",
     )
 
-    resp = _openai.chat.completions.create(
-        model=GEN_MODEL,
-        messages=[
+    a = _call_extra(
+        [
             {"role": "system", "content": _EXTRA_SYSTEM + "\n\n" + _ITEM_RULES},
             {"role": "user", "content": user_msg},
-        ],
-        tools=[_extra_activity_tool_schema()],
-        tool_choice={"type": "function", "function": {"name": "return_activity"}},
-        max_completion_tokens=2000,
+        ]
     )
-    call = resp.choices[0].message.tool_calls[0]
-    a = json.loads(call.function.arguments)
     a["id"] = a.get("id") or _slug(a.get("title", "activity"))
     _normalize_activity(a)
     return GeneratedActivity.model_validate(a)

@@ -1,4 +1,6 @@
 import os
+import sys
+import traceback
 
 from dotenv import load_dotenv
 
@@ -31,6 +33,15 @@ app.add_middleware(
 )
 
 
+def _log_and_500(endpoint: str, exc: Exception) -> HTTPException:
+    """Imprime stacktrace completo no stderr (cai no `vercel logs`) e devolve
+    HTTPException com o mesmo `detail` curto pro cliente.
+    """
+    print(f"[{endpoint}] exception: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    traceback.print_exc(file=sys.stderr)
+    return HTTPException(status_code=500, detail=str(exc))
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True}
@@ -41,7 +52,7 @@ def suggest(inp: SuggestActivityInput) -> Activity:
     try:
         return suggest_activity(inp)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise _log_and_500("suggest-activity", e)
 
 
 @app.post("/api/curriculum/generate", response_model=Curriculum)
@@ -49,7 +60,7 @@ def curriculum(inp: GenerateCurriculumInput) -> Curriculum:
     try:
         return generate_curriculum(inp)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise _log_and_500("curriculum-generate", e)
 
 
 @app.post("/api/curriculum/extra-activity", response_model=GeneratedActivity)
@@ -57,4 +68,4 @@ def extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivity:
     try:
         return generate_extra_activity(inp)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise _log_and_500("curriculum-extra-activity", e)
