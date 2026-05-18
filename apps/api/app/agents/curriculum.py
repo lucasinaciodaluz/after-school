@@ -279,9 +279,17 @@ def _call_openai_chapter(messages: list[dict]) -> dict:
         messages=messages,
         tools=[_chapter_tool_openai()],
         tool_choice={"type": "function", "function": {"name": _CHAPTER_TOOL_NAME}},
-        max_completion_tokens=16000,
+        # 32000 dá folga sobre o pico observado em prod (~17K tokens / 51KB JSON
+        # que causava truncamento com cap em 16000).
+        max_completion_tokens=32000,
     )
-    call = resp.choices[0].message.tool_calls[0]
+    choice = resp.choices[0]
+    if choice.finish_reason == "length":
+        raise ValueError(
+            "OpenAI truncou em finish_reason=length — tool args provavelmente "
+            "incompletos por estouro de max_completion_tokens."
+        )
+    call = choice.message.tool_calls[0]
     return json.loads(call.function.arguments)
 
 
@@ -290,7 +298,8 @@ def _call_anthropic_chapter(messages: list[dict]) -> dict:
     system, anth_messages = _to_anthropic_messages(messages)
     msg = _anthropic.messages.create(
         model=ANTHROPIC_MODEL,
-        max_tokens=16000,
+        # Mesma folga que o OpenAI — chapter completo cabe em ~17K tokens reais.
+        max_tokens=32000,
         system=system,
         messages=anth_messages,
         tools=[_chapter_tool_anthropic()],
@@ -323,6 +332,39 @@ def _call_chapter(messages: list[dict]) -> dict:
             "Sem provedor disponível: OpenAI falhou e ANTHROPIC_API_KEY não está configurada."
         )
     return _call_anthropic_chapter(messages)
+
+
+def _coerce_chapter_payload(payload: object) -> dict:
+    """Saneia payload do LLM antes da validação Pydantic.
+
+    Tool-use no Anthropic não força o input_schema de forma estrita e a OpenAI
+    raramente trunca a JSON — os dois jeitos quebram o shape esperado:
+    - stages como lista de strings (observado em prod com Anthropic)
+    - activities mistas (strings + dicts)
+    - payload não-dict no topo
+
+    Filtra só o que é dict-shaped pra não estourar TypeError nos acessos por
+    chave em `_generate_chapter`. Se sobrar menos de 5 stages, o retry-com-dica
+    em `_generate_chapter` cuida.
+    """
+    if not isinstance(payload, dict):
+        return {"title": "", "description": "", "stages": []}
+    raw_stages = payload.get("stages")
+    if not isinstance(raw_stages, list):
+        payload["stages"] = []
+        return payload
+    cleaned: list[dict] = []
+    for s in raw_stages:
+        if not isinstance(s, dict):
+            continue
+        acts = s.get("activities")
+        if isinstance(acts, list):
+            s["activities"] = [a for a in acts if isinstance(a, dict)]
+        else:
+            s["activities"] = []
+        cleaned.append(s)
+    payload["stages"] = cleaned
+    return payload
 
 
 def _normalize_activity(a: dict) -> None:
@@ -410,8 +452,8 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         {"role": "user", "content": user_msg},
     ]
 
-    payload = _call_chapter(messages)
-    stages_raw = payload.get("stages", [])
+    payload = _coerce_chapter_payload(_call_chapter(messages))
+    stages_raw = payload["stages"]
     if len(stages_raw) < 5:
         messages.append(
             {
@@ -423,8 +465,8 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
                 ),
             }
         )
-        payload = _call_chapter(messages)
-        stages_raw = payload.get("stages", [])
+        payload = _coerce_chapter_payload(_call_chapter(messages))
+        stages_raw = payload["stages"]
     # LLMs ignoram com frequência o `maxItems` do tool schema. Cortar antes da
     # validação Pydantic é mais barato que pedir retry do chapter inteiro.
     stages_raw = stages_raw[:7]
@@ -571,7 +613,13 @@ def _call_openai_extra(messages: list[dict]) -> dict:
         tool_choice={"type": "function", "function": {"name": _EXTRA_TOOL_NAME}},
         max_completion_tokens=2000,
     )
-    call = resp.choices[0].message.tool_calls[0]
+    choice = resp.choices[0]
+    if choice.finish_reason == "length":
+        raise ValueError(
+            "OpenAI truncou em finish_reason=length — tool args provavelmente "
+            "incompletos por estouro de max_completion_tokens."
+        )
+    call = choice.message.tool_calls[0]
     return json.loads(call.function.arguments)
 
 
@@ -656,6 +704,11 @@ def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivit
             {"role": "user", "content": user_msg},
         ]
     )
+    if not isinstance(a, dict):
+        raise ValueError(
+            f"LLM retornou payload inválido para extra-activity "
+            f"(esperava dict, veio {type(a).__name__})."
+        )
     a["id"] = a.get("id") or _slug(a.get("title", "activity"))
     _normalize_activity(a)
     return GeneratedActivity.model_validate(a)

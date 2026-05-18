@@ -17,11 +17,20 @@ from typing import Any
 # ── OpenAI ──────────────────────────────────────────────────────────────────
 
 
-def fake_openai_response(tool_payload: dict[str, Any]) -> SimpleNamespace:
-    """Mimics `openai.types.chat.ChatCompletion` para `_call_openai_*`."""
+def fake_openai_response(
+    tool_payload: dict[str, Any],
+    finish_reason: str = "stop",
+) -> SimpleNamespace:
+    """Mimics `openai.types.chat.ChatCompletion` para `_call_openai_*`.
+
+    `finish_reason` default = "stop" (sucesso). Passe `"length"` para simular
+    truncamento — `_call_openai_*` levanta ValueError nesse caso, acionando
+    o fallback Anthropic.
+    """
     return SimpleNamespace(
         choices=[
             SimpleNamespace(
+                finish_reason=finish_reason,
                 message=SimpleNamespace(
                     tool_calls=[
                         SimpleNamespace(
@@ -40,7 +49,7 @@ def fake_openai_empty_response() -> SimpleNamespace:
     """`tool_calls=[]` — força `IndexError` em `_call_openai_chapter` e cai pro fallback."""
     return SimpleNamespace(
         choices=[
-            SimpleNamespace(message=SimpleNamespace(tool_calls=[])),
+            SimpleNamespace(finish_reason="stop", message=SimpleNamespace(tool_calls=[])),
         ],
     )
 
