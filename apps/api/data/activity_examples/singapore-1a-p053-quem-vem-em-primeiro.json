@@ -1,0 +1,55 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números-ordinais",
+    "posições"
+  ],
+  "notes": "Atividade divertida que ensina a identificar posições em uma corrida, ajudando na compreensão dos números ordinais.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 53,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:39+00:00"
+  },
+  "activity": {
+    "id": "quem-vem-em-primeiro",
+    "type": "fill_blank",
+    "title": "Quem vem em primeiro?",
+    "instructions": "Preencha as lacunas com a palavra correta de ordem. Use as palavras: primeiro, segundo, terceiro, quarto, quinto e sexto.",
+    "parentIntro": "Vamos aprender sobre as posições em uma corrida! Olhe para a imagem das corridas e preencha as palavras que faltam sobre quem vem em cada lugar.",
+    "objective": "Identificar e nomear números ordinais.",
+    "items": [
+      {
+        "sentence": "___ vem em primeiro.",
+        "answer": "primeiro"
+      },
+      {
+        "sentence": "___ vem em segundo.",
+        "answer": "segundo"
+      },
+      {
+        "sentence": "___ vem em terceiro.",
+        "answer": "terceiro"
+      },
+      {
+        "sentence": "___ vem em quarto.",
+        "answer": "quarto"
+      },
+      {
+        "sentence": "___ vem em quinto.",
+        "answer": "quinto"
+      },
+      {
+        "sentence": "___ vem em sexto.",
+        "answer": "sexto"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

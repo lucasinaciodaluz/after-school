@@ -19,7 +19,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 from openai import OpenAI
 
-from app.rag import retrieve_book_context
+from app.rag import (
+    format_examples_for_prompt,
+    retrieve_book_context,
+    retrieve_similar_activities,
+)
 from app.schemas import (
     Curriculum,
     GeneratedActivity,
@@ -82,7 +86,37 @@ Princípios:
 - Use o contexto do livro como inspiração — NUNCA cite o livro ou páginas.
 - Atividades curtas (3-15 min), variando entre os 7 tipos de player disponíveis.
 
-Toda atividade deve ter:
+REGRA DE AUTO-SUFICIÊNCIA (crítica):
+A atividade aparece na tela do app SEM imagens, fotos ou ilustrações do livro de
+referência. A criança só tem o TEXTO da atividade. Os exemplos curados que você
+recebe foram extraídos de livros físicos e MUITOS deles dependem de ilustrações —
+use o ESTILO e a INTENÇÃO PEDAGÓGICA, mas reescreva pra que cada pergunta seja
+resolvível só com o texto. Concretamente:
+- ❌ NUNCA: "Quantos pássaros você vê?", "Conte as frutas da imagem", "Qual conjunto
+  tem mais?" (sem dizer quantos).
+- ✅ SIM: "Tenho 6 frutas e como 2, quantas sobram?", "Qual é maior: 4 ou 7?",
+  "Conte: 1, 2, 3... qual é o próximo?", "Numa caixa há 3 carrinhos e 2 bonecas.
+  Quantos brinquedos no total?".
+- Em `tracing`, `letters`, `drawing`: descreva a tarefa com palavras
+  ("Trace o número 5 três vezes", "Desenhe 2 cachorros e mais 1") — nada de
+  "como na figura".
+- Em `ordering`: as opções a ordenar devem ser objetos descritos por texto, não
+  imagens. E a `correct_order` deve ser uma permutação NÃO-TRIVIAL — se você
+  entrega items em ordem certa com correct_order [0,1,2,3], não há o que ordenar.
+
+Todo CHAPTER deve ter:
+- `expectedOutcomes`: 3 a 5 bullets curtos descrevendo o que a criança deve
+  saber/saber-fazer ao terminar a trilha inteira, considerando a idade.
+  Use o contexto do livro pra calibrar a expectativa pra essa faixa etária.
+  Tom direto, sem jargão, frases começando com verbo ("Reconhece...", "Conta até...",
+  "Identifica..."). Não escreva "aprende X" — descreva o COMPORTAMENTO observável.
+
+Todo STAGE deve ter:
+- `expectedOutcomes`: 2 a 4 bullets curtos descrevendo o que a criança será capaz
+  de fazer ao terminar essa etapa específica. Mesmo tom dos outcomes do chapter,
+  mas mais granular (uma sub-habilidade da trilha).
+
+Toda ATIVIDADE deve ter:
 - `parentIntro`: 2-4 frases falando DIRETO com a mãe/tutora, em tom de conversa, com
   o que dizer pra criança antes da atividade ("Convide a criança pra...", "Mostre que...").
   Sem jargão pedagógico. Sem citar o livro.
@@ -113,6 +147,9 @@ USER_TEMPLATE = """## Perfil da criança
 ## Contexto do livro (use como inspiração; não cite)
 {context}
 
+## Atividades curadas de referência (use como padrão de qualidade/estilo; não copie literalmente)
+{examples}
+
 ---
 
 Gere o chapter completo para essa criança, neste tema. Lembre-se:
@@ -138,6 +175,13 @@ def _chapter_tool_schema() -> dict:
                 "properties": {
                     "title": {"type": "string"},
                     "description": {"type": "string"},
+                    "expectedOutcomes": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 5,
+                        "items": {"type": "string"},
+                        "description": "3 a 5 bullets do que a criança deve saber/saber-fazer ao final do chapter.",
+                    },
                     "stages": {
                         "type": "array",
                         "minItems": 5,
@@ -148,6 +192,13 @@ def _chapter_tool_schema() -> dict:
                                 "id": {"type": "string"},
                                 "title": {"type": "string"},
                                 "description": {"type": "string"},
+                                "expectedOutcomes": {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "maxItems": 4,
+                                    "items": {"type": "string"},
+                                    "description": "2 a 4 bullets do que a criança será capaz ao final do stage.",
+                                },
                                 "durationMinutes": {"type": "integer", "minimum": 10, "maximum": 30},
                                 "activities": {
                                     "type": "array",
@@ -208,11 +259,18 @@ def _chapter_tool_schema() -> dict:
                                     },
                                 },
                             },
-                            "required": ["id", "title", "description", "durationMinutes", "activities"],
+                            "required": [
+                                "id",
+                                "title",
+                                "description",
+                                "expectedOutcomes",
+                                "durationMinutes",
+                                "activities",
+                            ],
                         },
                     },
                 },
-                "required": ["title", "description", "stages"],
+                "required": ["title", "description", "expectedOutcomes", "stages"],
             },
         },
     }
@@ -285,6 +343,8 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         _build_rag_query(theme, months, child.level, child.interests),
         top_k=6,
     )
+    examples_payload = retrieve_similar_activities(theme, months, top_k=3)
+    examples_block = format_examples_for_prompt(examples_payload)
     user_msg = USER_TEMPLATE.format(
         name=child.name,
         months=months,
@@ -294,6 +354,7 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         theme_label=meta["label"],
         theme_focus=meta["focus"],
         context=context or "(sem contexto adicional)",
+        examples=examples_block or "(sem exemplos curados disponíveis)",
     )
 
     resp = _openai.chat.completions.create(
@@ -325,6 +386,7 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         theme=theme,
         title=payload["title"],
         description=payload["description"],
+        expectedOutcomes=payload.get("expectedOutcomes", []),
         stages=stages,
     )
 
@@ -348,6 +410,15 @@ A atividade deve:
   diferente quando possível).
 - Seguir as mesmas regras de shape de `items` por tipo (ver instruções abaixo).
 - Incluir `parentIntro` (2-4 frases pra mãe/tutora) e `objective` (1 frase).
+
+REGRA DE AUTO-SUFICIÊNCIA (crítica):
+A atividade aparece SEM imagens — a criança só tem o TEXTO. Os exemplos curados
+que você recebe foram extraídos de livros físicos; muitos dependem de ilustrações.
+Use o ESTILO/INTENÇÃO mas reescreva pra ser auto-suficiente. NUNCA "quantos X você
+vê?", "qual conjunto tem mais?" (sem dizer quantos), "como na figura". SIM: "tenho
+6 X e como 2, quantos sobram?", "qual é maior: 4 ou 7?", "trace o número 5 três
+vezes". Em `ordering`, items + correct_order devem formar problema real (não dar
+sequência já ordenada com correct_order=[0,1,2,3]).
 """
 
 
@@ -368,6 +439,9 @@ _EXTRA_USER_TEMPLATE = """## Criança
 
 ## Contexto do livro
 {context}
+
+## Atividades curadas de referência (padrão de qualidade/estilo; não copie literalmente)
+{examples}
 
 ---
 
@@ -451,6 +525,8 @@ def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivit
         _build_rag_query(inp.theme, months, child.level, child.interests),
         top_k=4,
     )
+    examples_payload = retrieve_similar_activities(inp.theme, months, top_k=3)
+    examples_block = format_examples_for_prompt(examples_payload)
     user_msg = _EXTRA_USER_TEMPLATE.format(
         name=child.name,
         months=months,
@@ -463,6 +539,7 @@ def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivit
         existing_types=", ".join(inp.existingTypes) if inp.existingTypes else "(nenhuma ainda)",
         existing_titles=", ".join(inp.existingTitles) if inp.existingTitles else "(nenhuma ainda)",
         context=context or "(sem contexto adicional)",
+        examples=examples_block or "(sem exemplos curados disponíveis)",
     )
 
     resp = _openai.chat.completions.create(

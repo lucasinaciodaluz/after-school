@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "pesagem",
+    "experimentação"
+  ],
+  "notes": "Estimula a curiosidade e a prática de medição.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 89,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:31:07+00:00"
+  },
+  "activity": {
+    "id": "quantas-bolinhas",
+    "type": "fill_blank",
+    "title": "Quantas bolinhas?",
+    "instructions": "Descubra quantas bolinhas equilibram sua caixa de lápis.",
+    "parentIntro": "Essa atividade é bem divertida! \nVamos descobrir quantas bolinhas são necessárias para equilibrar sua caixa de lápis. É como fazer uma pequena experiência!",
+    "objective": "Fazer medições e comparações físicas para descobrir equivalências.",
+    "items": [
+      {
+        "sentence": "A minha caixa de lápis equilibra ___ bolinhas.",
+        "answer": ""
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "medium",
+    "estimatedMinutes": 10
+  }
+}

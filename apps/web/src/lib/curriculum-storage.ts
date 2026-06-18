@@ -141,3 +141,88 @@ export function appendActivityToStage(
   saveCurriculum(c);
   return saved;
 }
+
+/* ─ Exclusões (mãe controla o que sobra no curriculum) ───────────────────── */
+
+/**
+ * Remove um chapter inteiro do curriculum + apaga o progresso daquele chapter.
+ * Não regenera nada — fica um vazio no lugar; a mãe pode usar "Refazer trilhas"
+ * pra reconstruir tudo.
+ */
+export function deleteChapter(childId: string, chapterId: string): void {
+  const c = loadCurriculum(childId);
+  if (!c) return;
+  c.chapters = c.chapters.filter((ch) => ch.id !== chapterId);
+  saveCurriculum(c);
+  if (typeof window !== "undefined") {
+    localStorage.removeItem(`after-school:progress:${chapterId}`);
+  }
+}
+
+/** Remove um stage de dentro de um chapter. Progresso do stage também some. */
+export function deleteStage(
+  childId: string,
+  chapterId: string,
+  stageId: string,
+): void {
+  const c = loadCurriculum(childId);
+  if (!c) return;
+  const chapter = c.chapters.find((ch) => ch.id === chapterId);
+  if (!chapter) return;
+  chapter.stages = chapter.stages
+    .filter((s) => s.id !== stageId)
+    .map((s, i) => ({ ...s, order: i }));
+  saveCurriculum(c);
+  // Remove progresso só do stage (sem mexer no resto do chapter).
+  if (typeof window !== "undefined") {
+    const key = `after-school:progress:${chapterId}`;
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as {
+          stageCompletedAt?: Record<string, number>;
+          activityCompletedAt?: Record<string, Record<string, number>>;
+        };
+        if (parsed.stageCompletedAt) delete parsed.stageCompletedAt[stageId];
+        if (parsed.activityCompletedAt) delete parsed.activityCompletedAt[stageId];
+        localStorage.setItem(key, JSON.stringify(parsed));
+      } catch {
+        // ignore corruption
+      }
+    }
+  }
+}
+
+/** Remove uma atividade de dentro de um stage. */
+export function deleteActivity(
+  childId: string,
+  chapterId: string,
+  stageId: string,
+  activityId: string,
+): void {
+  const c = loadCurriculum(childId);
+  if (!c) return;
+  const chapter = c.chapters.find((ch) => ch.id === chapterId);
+  if (!chapter) return;
+  const stage = chapter.stages.find((s) => s.id === stageId);
+  if (!stage) return;
+  stage.activities = stage.activities.filter((a) => a.id !== activityId);
+  saveCurriculum(c);
+  if (typeof window !== "undefined") {
+    const key = `after-school:progress:${chapterId}`;
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as {
+          activityCompletedAt?: Record<string, Record<string, number>>;
+        };
+        if (parsed.activityCompletedAt?.[stageId]) {
+          delete parsed.activityCompletedAt[stageId][activityId];
+          localStorage.setItem(key, JSON.stringify(parsed));
+        }
+      } catch {
+        // ignore corruption
+      }
+    }
+  }
+}

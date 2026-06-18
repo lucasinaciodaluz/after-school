@@ -1,0 +1,55 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "animais"
+  ],
+  "notes": "Atividade divertida que estimula a contagem e o reconhecimento de diferentes animais.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 11,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:08+00:00"
+  },
+  "activity": {
+    "id": "quantas-criaturas",
+    "type": "matching",
+    "title": "Quantas criaturas?",
+    "instructions": "Ligue cada grupo de animais à quantidade correta.",
+    "parentIntro": "Vamos contar quantos animais existem em cada imagem. Ajude seu filho a ligar a imagem com o número correto!",
+    "objective": "Identificar e contar diferentes grupos de animais.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Borboletas",
+            "right": "___"
+          },
+          {
+            "left": "Pinguins",
+            "right": "___"
+          },
+          {
+            "left": "Pássaros",
+            "right": "___"
+          },
+          {
+            "left": "Coelhos",
+            "right": "___"
+          },
+          {
+            "left": "Sapos",
+            "right": "___"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "completar"
+  ],
+  "notes": "Esta atividade ajuda a desenvolver a habilidade de completar operações de adição.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 65,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:50+00:00"
+  },
+  "activity": {
+    "id": "complete-as-sentencas-de-adicao",
+    "type": "fill_blank",
+    "title": "Complete as Sentenças de Adição",
+    "instructions": "Complete as operações de adição abaixo.",
+    "parentIntro": "Nesta atividade, você vai praticar adição completando as frases. Preste atenção nos números e encontre as respostas!",
+    "objective": "Trabalhar a habilidade de completar operações de adição.",
+    "items": [
+      {
+        "sentence": "9 + 1 = ___",
+        "answer": "10"
+      },
+      {
+        "sentence": "8 + 2 = ___",
+        "answer": "10"
+      },
+      {
+        "sentence": "1 + 9 = ___",
+        "answer": "10"
+      },
+      {
+        "sentence": "2 + 8 = ___",
+        "answer": "10"
+      },
+      {
+        "sentence": "3 + 7 = ___",
+        "answer": "10"
+      },
+      {
+        "sentence": "9 + 8 = ___",
+        "answer": "17"
+      },
+      {
+        "sentence": "8 + 6 = ___",
+        "answer": "14"
+      },
+      {
+        "sentence": "3 + 9 = ___",
+        "answer": "12"
+      },
+      {
+        "sentence": "5 + 8 = ___",
+        "answer": "13"
+      },
+      {
+        "sentence": "6 + 7 = ___",
+        "answer": "13"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

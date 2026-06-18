@@ -1,0 +1,22 @@
+{
+  "id": "lia-mais-e-menos-001",
+  "type": "quiz",
+  "title": "Qual grupo tem mais?",
+  "instructions": "Leia os dois grupos e escolha onde há mais itens.",
+  "parentIntro": "Lia, vamos brincar de comparar quantidades usando animais e comidas. Leia com calma cada opção e conte se precisar. Depois escolha o grupo que tem mais itens. Se quiser, a mãe pode pedir para você apontar com o dedo enquanto conta.",
+  "objective": "Comparar duas quantidades e identificar qual grupo tem mais.",
+  "items": [
+    {
+      "question": "Qual grupo tem mais itens? Grupo A: 4 maçãs. Grupo B: 6 maçãs.",
+      "options": [
+        "Grupo A",
+        "Grupo B"
+      ],
+      "correct": 1
+    }
+  ],
+  "prompt": null,
+  "content": null,
+  "difficulty": "easy",
+  "estimatedMinutes": 5
+}

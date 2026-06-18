@@ -1,0 +1,43 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "números-1-5"
+  ],
+  "notes": "Esta atividade ajuda as crianças a visualizarem a adição através de uma abordagem interativa com sapos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 34,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:25:55+00:00"
+  },
+  "activity": {
+    "id": "complete-a-adicao",
+    "type": "fill_blank",
+    "title": "Complete a Adição",
+    "instructions": "Complete a adição para saber quantos sapos são no total.",
+    "parentIntro": "Vamos contar os sapos! Eles estão em folhas de vitória-régia. Complete as adições e veja quantos sapos temos ao todo!",
+    "objective": "Trabalhar a adição com números de 1 a 5.",
+    "items": [
+      {
+        "sentence": "4 + ___ = 5",
+        "answer": "1"
+      },
+      {
+        "sentence": "4 + ___ = 6",
+        "answer": "2"
+      },
+      {
+        "sentence": "4 + ___ = 7",
+        "answer": "3"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "narrativa"
+  ],
+  "notes": "Atividade que promove a compreensão da adição através de histórias.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 30,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:25:33+00:00"
+  },
+  "activity": {
+    "id": "complete-a-historia-de-adicao",
+    "type": "fill_blank",
+    "title": "Complete a história de adição",
+    "instructions": "Ajude a completar a frase: \"Maria viu 3 pássaros e depois mais ___ pássaros. Ela viu 6 pássaros ao todo.\"",
+    "parentIntro": "Vamos criar uma história divertida usando a adição! Pense no que pode acontecer.",
+    "objective": "Trabalhar a adição com histórias contextualizadas.",
+    "items": [
+      {
+        "sentence": "Maria viu 3 pássaros e depois mais ___ pássaros. Ela viu 6 pássaros ao todo.",
+        "answer": "3"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

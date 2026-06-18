@@ -1,0 +1,67 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "formas",
+    "identificação"
+  ],
+  "notes": "Ajuda as crianças a reconhecer as formas e a associá-las corretamente.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 73,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:36+00:00"
+  },
+  "activity": {
+    "id": "qual-grupo-pertence",
+    "type": "quiz",
+    "title": "Qual grupo pertence?",
+    "instructions": "Escolha a resposta correta para cada forma apresentada.",
+    "parentIntro": "Agora vamos testar o que aprendemos! Para cada forma mostrada, escolha o grupo ao qual ela pertence.",
+    "objective": "Determinar a que grupo cada forma pertence.",
+    "items": [
+      {
+        "question": "Qual grupo pertence o quadrado verde?",
+        "options": [
+          "Grupo de círculos",
+          "Grupo de quadrados",
+          "Grupo de triângulos"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual grupo pertence o triângulo vermelho?",
+        "options": [
+          "Grupo de quadrados",
+          "Grupo de círculos",
+          "Grupo de triângulos"
+        ],
+        "correct": 2
+      },
+      {
+        "question": "Qual grupo pertence o retângulo azul?",
+        "options": [
+          "Grupo de triângulos",
+          "Grupo de retângulos",
+          "Grupo de círculos"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual grupo pertence o círculo vermelho?",
+        "options": [
+          "Grupo de quadrados",
+          "Grupo de círculos",
+          "Grupo de triângulos"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

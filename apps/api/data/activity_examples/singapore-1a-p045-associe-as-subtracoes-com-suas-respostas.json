@@ -1,0 +1,63 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "visualização"
+  ],
+  "notes": "Exercício clássico que utiliza visualizações para tornar a subtração mais acessível.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 45,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:55+00:00"
+  },
+  "activity": {
+    "id": "associe-as-subtracoes-com-suas-respostas",
+    "type": "matching",
+    "title": "Associe as subtrações com suas respostas",
+    "instructions": "Ligue cada subtração à sua resposta correta.",
+    "parentIntro": "Vamos brincar de ligações! Você vai ajudar a conectar cada subtração ao seu resultado correto. Olhe as opções e faça as conexões.",
+    "objective": "Relacionar operações de subtração com seus resultados.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "6 - 2 =",
+            "right": "4"
+          },
+          {
+            "left": "6 - 4 =",
+            "right": "2"
+          },
+          {
+            "left": "6 - 1 =",
+            "right": "5"
+          },
+          {
+            "left": "6 - 5 =",
+            "right": "1"
+          },
+          {
+            "left": "6 - 3 =",
+            "right": "3"
+          },
+          {
+            "left": "6 - 6 =",
+            "right": "0"
+          },
+          {
+            "left": "6 - 0 =",
+            "right": "6"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

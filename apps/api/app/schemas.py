@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Child(BaseModel):
@@ -107,6 +107,14 @@ class GeneratedStage(BaseModel):
     order: int = Field(ge=0, description="Posição do stage na progressão (0 = primeiro).")
     title: str = Field(description="Título curto do stage.")
     description: str = Field(description="1-2 frases explicando o que a criança trabalha nessa etapa, sem jargão.")
+    expectedOutcomes: list[str] = Field(
+        default=[],
+        description=(
+            "2 a 4 bullets curtos descrevendo o que a criança será capaz de fazer "
+            "ao final desta trilha (não 'aprenderá X' mas 'reconhece o som inicial "
+            "de palavras simples'). Mostrados pra mãe na tela do stage."
+        ),
+    )
     durationMinutes: int = Field(ge=10, le=30, description="Soma estimada das atividades do stage, em minutos.")
     activities: list[GeneratedActivity] = Field(
         min_length=2,
@@ -128,6 +136,14 @@ class GeneratedChapter(BaseModel):
     theme: Theme = Field(description="Tema do chapter — um dos 4 fixos do app.")
     title: str = Field(description="Título personalizado para a criança (ex: 'Sons e letras para o Pedro').")
     description: str = Field(description="1-2 frases descrevendo a meta da trilha para essa criança.")
+    expectedOutcomes: list[str] = Field(
+        default=[],
+        description=(
+            "3 a 5 bullets curtos descrevendo o que a criança deve saber/saber-fazer "
+            "ao terminar este chapter, considerando a idade. Baseado em 'A Mente Bem "
+            "Treinada'. Mostrados pra mãe na home da criança e na tela do chapter."
+        ),
+    )
     stages: list[GeneratedStage] = Field(
         min_length=5,
         max_length=7,
@@ -183,6 +199,71 @@ class GenerateCurriculumInput(BaseModel):
     child: Child
 
 
+class ActivitySource(BaseModel):
+    """Metadados sobre a origem do exemplo (livro/página/modelo extrator),
+    pra rastreabilidade no Qdrant e curadoria humana.
+    """
+
+    kind: Literal["manual", "pdf"] = Field(
+        description="`manual` = digitado à mão; `pdf` = extraído automaticamente de PDF via vision LLM."
+    )
+    book: str = Field(
+        default="",
+        description="Nome amigável da fonte (ex: 'Singapore Math 1A', 'Mente Bem Treinada').",
+    )
+    file: str = Field(
+        default="",
+        description="Caminho relativo do arquivo de origem (PDF ou JSON), dentro de apps/api/data/.",
+    )
+    page: int | None = Field(
+        default=None,
+        description="Página do PDF de origem (1-indexada). Vazio quando kind='manual'.",
+    )
+    extractedBy: str = Field(
+        default="",
+        description="Modelo+versão que extraiu (ex: 'gpt-5.4-mini@2026-05'). Vazio em entradas manuais.",
+    )
+    extractedAt: str = Field(
+        default="",
+        description="ISO8601 do momento da extração, pra invalidar/regerar quando o prompt mudar.",
+    )
+
+
+class ActivityExample(BaseModel):
+    """Atividade curatorial de referência (não gerada pelo agent de currículo).
+    Mora em `apps/api/data/activity_examples/*.json`, é indexada no Qdrant via
+    `scripts/ingest_examples.py`, e o agent puxa os exemplos mais similares
+    (por tema + idade) pra usar como few-shot no prompt.
+
+    O `activity` é uma GeneratedActivity completa e válida (mesma shape do
+    que o agent produz). O `source` carrega rastreabilidade pra auditoria.
+    O resto é metadata pra recuperação por similaridade.
+    """
+
+    theme: Literal["portugues", "matematica", "mundo", "arte"] = Field(
+        description="Tema do app a que essa atividade pertence."
+    )
+    ageRange: str = Field(
+        pattern=r"^\d+-\d+$",
+        description="Faixa etária em anos, formato 'min-max' (ex: '4-5', '2-3').",
+    )
+    tags: list[str] = Field(
+        default=[],
+        description="Habilidades/conceitos cobertos (ex: 'rima', 'contagem-1-10').",
+    )
+    notes: str = Field(
+        default="",
+        description="Observações livres da curadora — por que essa atividade funciona, quando usar, o que evitar.",
+    )
+    source: ActivitySource = Field(
+        default_factory=lambda: ActivitySource(kind="manual"),
+        description="De onde veio esse exemplo. Default = manual.",
+    )
+    activity: GeneratedActivity = Field(
+        description="A atividade em si, no mesmo formato que o agent gera."
+    )
+
+
 class Curriculum(BaseModel):
     """Curriculum personalizado completo para UMA criança. Saída do endpoint
     /api/curriculum/generate. Pode ser persistido no cliente (localStorage)
@@ -195,3 +276,134 @@ class Curriculum(BaseModel):
         max_length=4,
         description="Um chapter por tema do app (português, matemática, mundo, arte).",
     )
+
+
+# ── Prova (gerador de provas avulso) ──────────────────────────────────────────
+#
+# Ferramenta independente do onboarding/curriculum: a mãe/tutora informa a idade
+# da criança, os temas e quantas questões quer, e o backend gera uma prova de
+# múltipla escolha (com gabarito) apropriada à faixa etária, ancorada nos livros
+# de referência via RAG.
+
+
+ProvaQuestionKind = Literal["multiple_choice", "open"]
+QuestionMode = Literal["multiple_choice", "open", "mixed"]
+ProvaDifficulty = Literal["facil", "medio", "dificil"]
+
+
+class ProvaQuestion(BaseModel):
+    """Uma questão da prova. Pode ser de múltipla escolha ou aberta (dissertativa),
+    opcionalmente com uma ilustração gerada por IA."""
+
+    number: int = Field(description="Número da questão (1-indexado), na ordem da prova.")
+    theme: Theme = Field(description="Tema desta questão — um dos 4 do app.")
+    kind: ProvaQuestionKind = Field(
+        default="multiple_choice",
+        description="'multiple_choice' = alternativas; 'open' = resposta livre/dissertativa.",
+    )
+    difficulty: ProvaDifficulty = Field(
+        default="medio",
+        description="Dificuldade desta questão dentro da faixa etária: 'facil' | 'medio' | 'dificil'.",
+    )
+    statement: str = Field(description="Enunciado da questão, claro e adequado à idade, em PT-BR.")
+    options: list[str] = Field(
+        default=[],
+        max_length=5,
+        description="Alternativas (3 ou 4) quando kind='multiple_choice'. VAZIO quando kind='open'. Sem letras/numeração no texto — a UI numera.",
+    )
+    correctIndex: int | None = Field(
+        default=None,
+        description="Índice (0-based) da alternativa correta em `options` quando kind='multiple_choice'. null quando kind='open'.",
+    )
+    expectedAnswer: str = Field(
+        default="",
+        description="Resposta esperada/modelo para a questão aberta (gabarito). Vazio em múltipla escolha.",
+    )
+    explanation: str = Field(description="Por que a resposta está correta, em 1-2 frases, para a mãe/tutora corrigir.")
+    imagePrompt: str = Field(
+        default="",
+        description=(
+            "Descrição visual curta e concreta (PT-BR) de uma ilustração infantil que ajude a entender "
+            "a questão (ex: 'três maçãs vermelhas sobre uma mesa'). VAZIO quando uma imagem não fizer sentido."
+        ),
+    )
+    imageUrl: str | None = Field(
+        default=None,
+        description="Data URL (base64) da ilustração — preenchido pelo BACKEND. Deixe null; não invente.",
+    )
+
+
+class Prova(BaseModel):
+    """Prova gerada. Saída do endpoint /api/prova/generate."""
+
+    title: str = Field(description="Título curto da prova, em PT-BR.")
+    ageYears: int = Field(description="Idade-alvo em anos, ecoada da entrada.")
+    themes: list[Theme] = Field(description="Temas cobertos, ecoados da entrada.")
+    context: str = Field(default="", description="Tema/contexto lúdico usado, ecoado da entrada (vazio se nenhum).")
+    instructions: str = Field(description="Orientações curtas para quem aplica a prova (1-2 frases).")
+    questions: list[ProvaQuestion] = Field(
+        min_length=1,
+        description="Questões na ordem de aplicação. A quantidade deve bater com a pedida.",
+    )
+
+
+class DifficultyMix(BaseModel):
+    """Quantas questões de cada dificuldade a prova terá. A SOMA é o total da prova.
+
+    Ex: facil=5, medio=10, dificil=12 → prova de 27 questões. As dificuldades modulam
+    DENTRO da faixa etária (fácil = base da faixa; difícil = topo/desafio).
+    """
+
+    facil: int = Field(default=0, ge=0, le=30, description="Quantidade de questões fáceis.")
+    medio: int = Field(default=8, ge=0, le=30, description="Quantidade de questões médias.")
+    dificil: int = Field(default=0, ge=0, le=30, description="Quantidade de questões difíceis.")
+
+    @property
+    def total(self) -> int:
+        return self.facil + self.medio + self.dificil
+
+
+class GenerateProvaInput(BaseModel):
+    """Entrada do endpoint /api/prova/generate. O total de questões é a SOMA do
+    `difficultyMix` (não há campo separado de quantidade)."""
+
+    ageYears: int = Field(ge=2, le=12, description="Idade da criança em anos.")
+    themes: list[Theme] = Field(
+        min_length=1,
+        description="Temas a cobrir na prova (1 a 4). As questões são distribuídas entre eles.",
+    )
+    questionMode: QuestionMode = Field(
+        default="multiple_choice",
+        description="'multiple_choice' (só alternativas), 'open' (só abertas) ou 'mixed' (mistura das duas).",
+    )
+    difficultyMix: DifficultyMix = Field(
+        default_factory=DifficultyMix,
+        description="Contagem de questões por dificuldade. A soma vira o total da prova (1 a 40).",
+    )
+    withImages: bool = Field(
+        default=False,
+        description="Se true, gera uma ilustração por questão via IA. Mais lento e com custo por imagem.",
+    )
+    context: str = Field(
+        default="",
+        max_length=120,
+        description="Tema/contexto lúdico que ambienta enunciados E imagens (ex: 'super-heróis', 'dinossauros'). Só a roupagem muda — não a habilidade, dificuldade ou adequação à idade.",
+    )
+    notes: str = Field(default="", description="Observações livres (ex: 'focar em rimas', 'evitar números acima de 20').")
+
+    @model_validator(mode="after")
+    def _check_total(self) -> "GenerateProvaInput":
+        total = self.difficultyMix.total
+        if total < 1:
+            raise ValueError("A prova precisa de pelo menos 1 questão (some o difficultyMix).")
+        if total > 40:
+            raise ValueError("Máximo de 40 questões por prova (some do difficultyMix).")
+        return self
+
+
+class ProvaPdfInput(BaseModel):
+    """Entrada do endpoint /api/prova/pdf. O frontend manda a prova que já tem
+    (nada é regenerado por LLM) + se deve incluir o gabarito."""
+
+    prova: Prova
+    withAnswers: bool = Field(default=False, description="Se true, marca as respostas certas e mostra o gabarito.")

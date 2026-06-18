@@ -1,0 +1,63 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "formas",
+    "comparação"
+  ],
+  "notes": "Atividade que trabalha reconhecimento de formas e tamanhos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 75,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:46+00:00"
+  },
+  "activity": {
+    "id": "as-formas-e-tamanhos-sao-iguais",
+    "type": "quiz",
+    "title": "As formas e tamanhos são iguais?",
+    "instructions": "Observe as formas nos buracos e responda as perguntas.",
+    "parentIntro": "Vamos brincar de comparar formas! Olhe para os buracos das figuras e veja se eles são iguais. Depois, responda às perguntas sobre eles.",
+    "objective": "Desenvolver habilidades de comparação de formas e tamanhos.",
+    "items": [
+      {
+        "question": "Os buracos das formas (a) são do mesmo tamanho?",
+        "options": [
+          "Sim",
+          "Não"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Os buracos das formas (b) são do mesmo tamanho?",
+        "options": [
+          "Sim",
+          "Não"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Os buracos das formas (c) são do mesmo formato?",
+        "options": [
+          "Sim",
+          "Não"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Os buracos das formas (d) são do mesmo formato?",
+        "options": [
+          "Sim",
+          "Não"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

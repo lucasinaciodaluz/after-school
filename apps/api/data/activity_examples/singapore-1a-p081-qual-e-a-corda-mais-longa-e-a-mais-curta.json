@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "tamanho",
+    "comprimento"
+  ],
+  "notes": "Atividade que envolve a comparação de comprimentos, ajudando as crianças a compreender noções de maior e menor.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 81,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:22+00:00"
+  },
+  "activity": {
+    "id": "qual-e-a-corda-mais-longa-e-a-mais-curta",
+    "type": "quiz",
+    "title": "Qual é a corda mais longa e a mais curta?",
+    "instructions": "Observe as cordas abaixo. Qual é a mais longa? E qual é a mais curta?",
+    "parentIntro": "Vamos aprender a comparar o tamanho das cordas! Olhe para as cordas e tente descobrir qual é a maior e qual é a menor. Você consegue?",
+    "objective": "Desenvolver a habilidade de comparação de tamanhos.",
+    "items": [
+      {
+        "question": "Qual é a corda mais longa?",
+        "options": [
+          "Cordão roxo",
+          "Cordão verde",
+          "Cordão amarelo"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual é a corda mais curta?",
+        "options": [
+          "Cordão roxo",
+          "Cordão verde",
+          "Cordão amarelo"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

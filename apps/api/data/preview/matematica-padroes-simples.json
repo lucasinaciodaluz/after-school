@@ -1,0 +1,28 @@
+{
+  "id": "stage-padroes-simples-extra-01",
+  "type": "ordering",
+  "title": "Complete a sequência dos animais",
+  "instructions": "Coloque as palavras na ordem correta para formar o padrão que se repete.",
+  "parentIntro": "Lia, vamos brincar de descobrir padrões com animais. Leia a sequência com atenção e pense em qual parte se repete. Se quiser, a mãe pode dizer as palavras em voz alta com você. Depois, organize as partes na ordem certa.",
+  "objective": "Reconhecer e completar um padrão simples de repetição.",
+  "items": [
+    {
+      "items": [
+        "gato, cachorro, gato",
+        "cachorro, gato, cachorro",
+        "gato, cachorro, gato",
+        "cachorro, gato, cachorro"
+      ],
+      "correct_order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "prompt": null,
+  "content": null,
+  "difficulty": "easy",
+  "estimatedMinutes": 6
+}

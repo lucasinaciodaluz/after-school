@@ -1,0 +1,47 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "mesmo-número"
+  ],
+  "notes": "Atividade que ajuda a desenvolver o reconhecimento de quantidades iguais.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 13,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:24+00:00"
+  },
+  "activity": {
+    "id": "quantidades-iguais",
+    "type": "matching",
+    "title": "Quantidades Iguais",
+    "instructions": "Vamos conectar os conjuntos que têm o mesmo número de elementos. Ligue os conjuntos que têm a mesma quantidade.",
+    "parentIntro": "Nesta atividade, você irá aprender a identificar conjuntos com a mesma quantidade de itens. Olhe com atenção e conecte os que são iguais!",
+    "objective": "Identificar conjuntos com a mesma quantidade de elementos.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Conjunto de robôs",
+            "right": "Conjunto de crianças"
+          },
+          {
+            "left": "Conjunto de pássaros",
+            "right": "Conjunto de pinguins"
+          },
+          {
+            "left": "Conjunto de coelhos",
+            "right": "Conjunto de cenouras"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

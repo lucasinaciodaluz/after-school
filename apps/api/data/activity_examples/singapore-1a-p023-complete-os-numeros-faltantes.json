@@ -1,0 +1,55 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números",
+    "adição"
+  ],
+  "notes": "Atividade que ajuda as crianças a entenderem a relação entre números e suas somas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 23,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:49+00:00"
+  },
+  "activity": {
+    "id": "complete-os-numeros-faltantes",
+    "type": "fill_blank",
+    "title": "Complete os números faltantes",
+    "instructions": "Complete os números que estão faltando na operação.",
+    "parentIntro": "Vamos brincar de completar os números! Olhe as frutas e veja quantas estão faltando. Assim você pode completar a conta.",
+    "objective": "Identificar e preencher os números que completam a adição.",
+    "items": [
+      {
+        "sentence": "___ + 5 = 7",
+        "answer": "2"
+      },
+      {
+        "sentence": "8 + ___ = 10",
+        "answer": "2"
+      },
+      {
+        "sentence": "5 + ___ = 10",
+        "answer": "5"
+      },
+      {
+        "sentence": "___ + 2 = 4",
+        "answer": "2"
+      },
+      {
+        "sentence": "___ + 1 = 2",
+        "answer": "1"
+      },
+      {
+        "sentence": "4 + ___ = 6",
+        "answer": "2"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

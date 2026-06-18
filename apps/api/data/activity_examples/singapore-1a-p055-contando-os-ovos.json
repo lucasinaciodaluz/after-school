@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "1-20"
+  ],
+  "notes": "Atividade que permite contar objetos e associar a quantidade ao número.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 55,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:52+00:00"
+  },
+  "activity": {
+    "id": "contando-os-ovos",
+    "type": "fill_blank",
+    "title": "Contando os ovos",
+    "instructions": "Complete a frase com o número correto de ovos: Temos ___ ovos.",
+    "parentIntro": "Vamos contar os ovos juntos! Olhe para os ovos na imagem e veja quantos são. Depois, preencha o espaço em branco.",
+    "objective": "Contar até 20 e associar números a quantidades.",
+    "items": [
+      {
+        "sentence": "Temos ___ ovos.",
+        "answer": "13"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

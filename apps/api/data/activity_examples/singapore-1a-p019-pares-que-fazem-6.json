@@ -1,0 +1,51 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "pares de números"
+  ],
+  "notes": "Essa atividade ajuda a reconhecer diferentes combinações numéricas que somam um determinado total.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 19,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:25+00:00"
+  },
+  "activity": {
+    "id": "pares-que-fazem-6",
+    "type": "matching",
+    "title": "Pares que fazem 6",
+    "instructions": "Relacione os números que, juntos, somam 6.",
+    "parentIntro": "Vamos descobrir quais números podem ser combinados para formar o número 6. Você pode usar a contagem com os dedos ou desenhar se precisar!",
+    "objective": "Identificar pares de números que somam 6.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "1",
+            "right": "5"
+          },
+          {
+            "left": "0",
+            "right": "6"
+          },
+          {
+            "left": "2",
+            "right": "4"
+          },
+          {
+            "left": "3",
+            "right": "3"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

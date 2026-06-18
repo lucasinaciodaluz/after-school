@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "números-1-10"
+  ],
+  "notes": "Atividade que ajuda a entender o conceito de subtração por meio de uma história simples e visual.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 40,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:23+00:00"
+  },
+  "activity": {
+    "id": "complete-a-operacao",
+    "type": "fill_blank",
+    "title": "Complete a operação",
+    "instructions": "Complete a frase com o número que falta.",
+    "parentIntro": "Agora vamos praticar a subtração com uma pequena história sobre pássaros. Preste atenção e complete a frase com o número que está faltando!",
+    "objective": "Identificar o resultado da subtração em uma frase.",
+    "items": [
+      {
+        "sentence": "8 - ___ = 5",
+        "answer": "3"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "mesmo-número"
+  ],
+  "notes": "Estimula a comparação entre grupos de objetos semelhantes.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 13,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:24+00:00"
+  },
+  "activity": {
+    "id": "contando-numeros-iguais",
+    "type": "matching",
+    "title": "Contando Números Iguais",
+    "instructions": "Ligue os grupos que possuem o mesmo número de itens.",
+    "parentIntro": "Agora você vai ajudar a contar! Vamos ver se os grupos têm a mesma quantidade de coisas. Conecte os que são iguais!",
+    "objective": "Comparar grupos de diferentes conjuntos para ver se têm a mesma quantidade.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Grupo de passáros azuis",
+            "right": "Grupo de pinguins"
+          },
+          {
+            "left": "Grupo de coelhos",
+            "right": "Grupo de cenouras"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

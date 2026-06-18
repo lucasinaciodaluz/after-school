@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "peso",
+    "comparação"
+  ],
+  "notes": "Atividade que ajuda as crianças a desenvolverem o conceito de leve e pesado através da comparação.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 85,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:46+00:00"
+  },
+  "activity": {
+    "id": "qual-e-mais-leve-e-mais-pesado",
+    "type": "quiz",
+    "title": "Qual é mais leve e mais pesado?",
+    "instructions": "Olhe as opções e escolha qual é o mais leve e qual é o mais pesado.",
+    "parentIntro": "Nesta atividade, vamos aprender sobre pesos diferentes. Você vai escolher qual item é mais leve e qual é mais pesado.",
+    "objective": "Reconhecer e comparar pesos de diferentes objetos.",
+    "items": [
+      {
+        "question": "Qual objeto é mais leve?",
+        "options": [
+          "computador",
+          "ovo",
+          "livro"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual objeto é mais pesado?",
+        "options": [
+          "computador",
+          "ovo",
+          "livro"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

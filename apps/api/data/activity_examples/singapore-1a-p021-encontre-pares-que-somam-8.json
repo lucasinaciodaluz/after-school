@@ -1,0 +1,56 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "8",
+    "números"
+  ],
+  "notes": "Ajuda a reconhecer pares de números que resultam na mesma soma.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 21,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:36+00:00"
+  },
+  "activity": {
+    "id": "encontre-pares-que-somam-8",
+    "type": "matching",
+    "title": "Encontre pares que somam 8",
+    "instructions": "Ligue os pares de números que fazem 8.",
+    "parentIntro": "Agora vamos brincar de encontrar números! Você precisa encontrar outros números que, juntos, formam 8. Vamos começar a ligar?",
+    "objective": "Praticar a adição e a identificação de pares de números que somam 8.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "4",
+            "right": "4"
+          },
+          {
+            "left": "2",
+            "right": "6"
+          },
+          {
+            "left": "3",
+            "right": "5"
+          },
+          {
+            "left": "0",
+            "right": "8"
+          },
+          {
+            "left": "1",
+            "right": "7"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

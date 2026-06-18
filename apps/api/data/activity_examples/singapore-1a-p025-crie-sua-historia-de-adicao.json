@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "histórias"
+  ],
+  "notes": "Essa atividade ajuda as crianças a entenderem a adição através de exemplos práticos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 25,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:25:00+00:00"
+  },
+  "activity": {
+    "id": "crie-sua-historia-de-adicao",
+    "type": "drawing",
+    "title": "Crie sua História de Adição",
+    "instructions": "Desenhe uma história que envolva adição, como por exemplo, quantas borboletas estão no jardim e quantas chegam depois.",
+    "parentIntro": "Vamos usar nossa imaginação para criar histórias! Pense em um tema que você gosta, como flores ou animais. Agora, vamos desenhar uma história de adição envolvendo quantidades.",
+    "objective": "Trabalhar a compreensão da adição através da criação de histórias visuais.",
+    "items": [],
+    "prompt": "Desenhe uma situação que envolva adição, como quantas crianças estão brincando e quantas chegam depois.",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

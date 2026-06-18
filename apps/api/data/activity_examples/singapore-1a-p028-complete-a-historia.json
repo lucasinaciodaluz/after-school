@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "contagem-1-10"
+  ],
+  "notes": "Essa atividade incentiva a combinação de matemática e storytelling, promovendo habilidades linguísticas e numéricas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 28,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:25:19+00:00"
+  },
+  "activity": {
+    "id": "complete-a-historia",
+    "type": "fill_blank",
+    "title": "Complete a história",
+    "instructions": "Complete a frase com um número para que a adição faça sentido: \"Eu tinha ___ galinhas e encontrei 4 mais. Agora tenho ___ galinhas.\"",
+    "parentIntro": "Vamos contar uma história de galinhas e praticar adição! Olhe para a equação '2 + 4 = 6' e pense em quantas galinhas você tem. Complete a frase e compartilhe sua história.",
+    "objective": "Praticar adição de forma lúdica ao contar uma história.",
+    "items": [
+      {
+        "sentence": "Eu tinha ___ galinhas e encontrei 4 mais. Agora tenho ___ galinhas.",
+        "answer": "2, 6"
+      },
+      {
+        "sentence": "Eu tinha ___ tartarugas e encontrei 4 mais. Agora tenho ___ tartarugas.",
+        "answer": "5, 9"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

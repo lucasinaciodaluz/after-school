@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números",
+    "contagem-1-20"
+  ],
+  "notes": "Atividade interativa que ajuda na comparação de quantidades.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 6,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:21:39+00:00"
+  },
+  "activity": {
+    "id": "contando-e-comparando",
+    "type": "quiz",
+    "title": "Contando e Comparando",
+    "instructions": "Quantas estrelas há na primeira imagem? E na segunda?",
+    "parentIntro": "Vamos contar quantas estrelas temos em cada imagem e ver qual é maior!",
+    "objective": "Desenvolver habilidades de contagem e comparação.",
+    "items": [
+      {
+        "question": "Quantas estrelas há na primeira imagem?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quantas estrelas há na segunda imagem?",
+        "options": [
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

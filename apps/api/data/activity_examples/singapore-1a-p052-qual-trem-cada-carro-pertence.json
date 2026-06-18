@@ -1,0 +1,75 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "subtração"
+  ],
+  "notes": "Atividade divertida que combina contagem com resolução de problemas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 52,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:34+00:00"
+  },
+  "activity": {
+    "id": "qual-trem-cada-carro-pertence",
+    "type": "matching",
+    "title": "Qual trem cada carro pertence?",
+    "instructions": "Ligue cada carro de trem ao seu respectivo trem, com base no resultado das operações.",
+    "parentIntro": "Nesta atividade, você vai ajudar os trens a ficarem juntos! Vamos descobrir a qual trem cada carro pertence. Olhe as operações e suas respostas.",
+    "objective": "Identificar a relação entre operações e seus resultados.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "4 + 1",
+            "right": "5"
+          },
+          {
+            "left": "7 - 2",
+            "right": "5"
+          },
+          {
+            "left": "8 - 2",
+            "right": "6"
+          },
+          {
+            "left": "3 + 3",
+            "right": "6"
+          },
+          {
+            "left": "5 + 2",
+            "right": "7"
+          },
+          {
+            "left": "8 - 1",
+            "right": "7"
+          },
+          {
+            "left": "9 - 4",
+            "right": "5"
+          },
+          {
+            "left": "2 + 3",
+            "right": "5"
+          },
+          {
+            "left": "10 - 4",
+            "right": "6"
+          },
+          {
+            "left": "0 + 6",
+            "right": "6"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "maior-menor",
+    "contagem"
+  ],
+  "notes": "Estimula a criança a perceber qual dos conjuntos possui menos elementos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 61,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:30+00:00"
+  },
+  "activity": {
+    "id": "qual-conjunto-tem-o-menor-numero",
+    "type": "quiz",
+    "title": "Qual conjunto tem o menor número?",
+    "instructions": "Observe as ilustrações e escolha qual delas tem menos elementos.",
+    "parentIntro": "Agora vamos ver qual grupo tem menos! Olhe bem para os desenhos das borboletas e escolha o que tem menos. Isso é importante para aprender sobre números menores!",
+    "objective": "Trabalhar a comparação entre quantidades.",
+    "items": [
+      {
+        "question": "Qual conjunto tem o menor número?",
+        "options": [
+          "A",
+          "B"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

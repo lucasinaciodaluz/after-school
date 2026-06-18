@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "adição"
+  ],
+  "notes": "Atividade que reforça a contagem de selos e a adição.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 58,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:10+00:00"
+  },
+  "activity": {
+    "id": "contando-os-selos",
+    "type": "fill_blank",
+    "title": "Contando os selos",
+    "instructions": "Quantos selos estão na imagem? Complete a frase. 10 e 4 fazem ___ .",
+    "parentIntro": "Agora vamos contar os selos! Veja quantos selos há e depois vamos preencher a frase juntos.",
+    "objective": "Reforçar a contagem e a adição.",
+    "items": [
+      {
+        "sentence": "10 e 4 fazem ___ .",
+        "answer": "14"
+      },
+      {
+        "sentence": "10 + 4 = ___",
+        "answer": "14"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

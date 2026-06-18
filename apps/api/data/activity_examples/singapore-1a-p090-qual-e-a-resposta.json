@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "subtração"
+  ],
+  "notes": "Atividade básica para desenvolver habilidades aritméticas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 90,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:31:13+00:00"
+  },
+  "activity": {
+    "id": "qual-e-a-resposta",
+    "type": "quiz",
+    "title": "Qual é a resposta?",
+    "instructions": "Escolha a resposta correta para cada uma das adições e subtrações abaixo:",
+    "parentIntro": "Vamos praticar adição e subtração juntos! Responda as perguntas e escolha a alternativa certa.",
+    "objective": "Identificar e resolver problemas simples de adição e subtração.",
+    "items": [
+      {
+        "question": "5 + 3 = ?",
+        "options": [
+          "7",
+          "8",
+          "9"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "10 - 4 = ?",
+        "options": [
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

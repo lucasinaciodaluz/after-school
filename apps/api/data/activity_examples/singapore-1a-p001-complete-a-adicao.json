@@ -1,0 +1,43 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "números"
+  ],
+  "notes": "Essas adições simples ajudam a desenvolver a habilidade de somar.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 1,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:21:27+00:00"
+  },
+  "activity": {
+    "id": "complete-a-adicao",
+    "type": "fill_blank",
+    "title": "Complete a Adição",
+    "instructions": "Complete a frase com o número que falta.",
+    "parentIntro": "Vamos resolver algumas adições! Preencha o espaço em branco com o número que falta.",
+    "objective": "Praticar adições simples.",
+    "items": [
+      {
+        "sentence": "1 + ___ = 3",
+        "answer": "2"
+      },
+      {
+        "sentence": "2 + ___ = 5",
+        "answer": "3"
+      },
+      {
+        "sentence": "3 + ___ = 4",
+        "answer": "1"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

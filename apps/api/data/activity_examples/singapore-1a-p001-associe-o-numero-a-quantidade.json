@@ -1,0 +1,55 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números",
+    "quantidade"
+  ],
+  "notes": "Atividade que ajuda a entender a relação entre números e suas respectivas quantidades.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 1,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:21:27+00:00"
+  },
+  "activity": {
+    "id": "associe-o-numero-a-quantidade",
+    "type": "matching",
+    "title": "Associe o número à quantidade",
+    "instructions": "Ligue cada número à quantidade de objetos correspondente.",
+    "parentIntro": "Vamos brincar de ligar os números com a quantidade certa de objetos! Isso vai nos ajudar a entender melhor os números.",
+    "objective": "Identificar e associar números a quantidades.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "1",
+            "right": "⚪"
+          },
+          {
+            "left": "2",
+            "right": "⚪⚪"
+          },
+          {
+            "left": "3",
+            "right": "⚪⚪⚪"
+          },
+          {
+            "left": "4",
+            "right": "⚪⚪⚪⚪"
+          },
+          {
+            "left": "5",
+            "right": "⚪⚪⚪⚪⚪"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

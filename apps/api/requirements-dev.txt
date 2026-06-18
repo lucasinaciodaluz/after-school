@@ -1,2 +1,6 @@
 -r requirements.txt
 uvicorn[standard]==0.32.1
+
+# Local-only: extração de atividades de PDFs (scripts/extract_pdf_examples.py).
+# Não roda em prod (Vercel) — ficam fora de requirements.txt pra manter o bundle leve.
+pymupdf>=1.24.0

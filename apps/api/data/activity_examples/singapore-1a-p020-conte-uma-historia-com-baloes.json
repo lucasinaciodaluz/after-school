@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "narrativa",
+    "contagem"
+  ],
+  "notes": "Estimula a criatividade e a associação de números com histórias práticas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 20,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:30+00:00"
+  },
+  "activity": {
+    "id": "conte-uma-historia-com-baloes",
+    "type": "drawing",
+    "title": "Conte uma história com balões",
+    "instructions": "Crie uma história sobre os 7 balões e desenhe a cena.",
+    "parentIntro": "Vamos usar a imaginação! Pense em uma história divertida sobre 7 balões. Depois, desenhe o que você imaginou.",
+    "objective": "Desenvolver habilidades de narração e contagem.",
+    "items": [],
+    "prompt": "Desenhe a sua história com os 7 balões.",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

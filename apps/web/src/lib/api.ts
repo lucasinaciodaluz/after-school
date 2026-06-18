@@ -2,8 +2,11 @@ import {
   Activity,
   Curriculum,
   GeneratedActivity,
+  Prova,
   type GenerateCurriculumInput,
   type GenerateExtraActivityInput,
+  type GenerateProvaInput,
+  type Prova as ProvaType,
   type SuggestActivityInput,
 } from "@after-school/types";
 
@@ -12,6 +15,11 @@ type ActivityPdfInput = {
   chapterTitle?: string;
   stageTitle?: string;
   childName?: string;
+};
+
+type ProvaPdfInput = {
+  prova: ProvaType;
+  withAnswers: boolean;
 };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
@@ -50,6 +58,22 @@ export const api = {
   async generateExtraActivity(input: GenerateExtraActivityInput) {
     const raw = await postJson("/api/curriculum/extra-activity", input);
     return GeneratedActivity.parse(raw);
+  },
+  async generateProva(input: GenerateProvaInput) {
+    const raw = await postJson("/api/prova/generate", input);
+    return Prova.parse(raw);
+  },
+  async provaPdf(input: ProvaPdfInput): Promise<Blob> {
+    const res = await fetch(`${API_BASE}/api/prova/pdf`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(text || `PDF request failed (${res.status})`);
+    }
+    return await res.blob();
   },
   async activityPdf(input: ActivityPdfInput): Promise<Blob> {
     const res = await fetch(`${API_BASE}/api/curriculum/activity-pdf`, {

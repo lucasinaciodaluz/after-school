@@ -1,0 +1,21 @@
+{
+  "theme": "portugues",
+  "ageRange": "4-5",
+  "tags": ["rima", "consciencia-fonologica"],
+  "notes": "Funciona bem com crianças tímidas — quiz curto, dá pra repetir várias vezes em sessões diferentes. Mãe pode adaptar exagerando o som final das palavras.",
+  "activity": {
+    "id": "quiz-rimas-iniciais",
+    "type": "quiz",
+    "title": "Quem rima com 'gato'?",
+    "instructions": "Vou falar uma palavra e três opções. Qual delas rima?",
+    "parentIntro": "Convide a criança a brincar de descobrir sons parecidos. Fale as palavras alto, devagar, exagerando o final. Dê tempo pra ela tentar antes de mostrar as opções.",
+    "objective": "Reconhecer rimas em palavras simples do cotidiano.",
+    "items": [
+      { "question": "O que rima com 'gato'?", "options": ["pato", "leão", "cachorro"], "correct": 0 },
+      { "question": "O que rima com 'lua'?", "options": ["estrela", "rua", "fogo"], "correct": 1 },
+      { "question": "O que rima com 'pé'?", "options": ["mão", "café", "olho"], "correct": 1 }
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

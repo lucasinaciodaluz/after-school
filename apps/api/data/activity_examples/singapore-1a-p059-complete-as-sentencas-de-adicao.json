@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "contagem"
+  ],
+  "notes": "Atividade prática para reforçar a adição e a contagem.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 59,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:17+00:00"
+  },
+  "activity": {
+    "id": "complete-as-sentencas-de-adicao",
+    "type": "fill_blank",
+    "title": "Complete as sentenças de adição",
+    "instructions": "Complete as sentenças abaixo.",
+    "parentIntro": "Vamos praticar a adição! Olhe para as imagens e complete as sentenças. Quais números estão faltando?",
+    "objective": "Desenvolver habilidades de adição através da visualização de quantidades.",
+    "items": [
+      {
+        "sentence": "10 + ___ = 15",
+        "answer": "5"
+      },
+      {
+        "sentence": "10 + ___ = 12",
+        "answer": "2"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem-reversa"
+  ],
+  "notes": "Incentiva a memória e o reconhecimento dos números.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 59,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:17+00:00"
+  },
+  "activity": {
+    "id": "conte-de-volta",
+    "type": "fill_blank",
+    "title": "Conte de volta",
+    "instructions": "Conte de 20 até 1.",
+    "parentIntro": "Agora vamos contar para trás! Isso é divertido e conquista mais habilidade com os números!",
+    "objective": "Desenvolver habilidades de contagem ao contrário.",
+    "items": [
+      {
+        "sentence": "20, 19, 18, ___, ___, ___",
+        "answer": "17, 16, 15"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 3
+  }
+}

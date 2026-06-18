@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "maior-menor",
+    "contagem"
+  ],
+  "notes": "Atividade excelente para desenvolver a percepção de quantidade e comparação de números.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 61,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:30+00:00"
+  },
+  "activity": {
+    "id": "qual-conjunto-tem-o-maior-numero",
+    "type": "quiz",
+    "title": "Qual conjunto tem o maior número?",
+    "instructions": "Observe as duas ilustrações e escolha qual delas tem mais elementos.",
+    "parentIntro": "Vamos brincar de contar! Olhe bem para os desenhos de pinguins e tente descobrir qual grupo tem mais. Isso ajuda a aprender sobre números maiores!",
+    "objective": "Trabalhar a comparação entre quantidades.",
+    "items": [
+      {
+        "question": "Qual conjunto tem o maior número?",
+        "options": [
+          "A",
+          "B"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

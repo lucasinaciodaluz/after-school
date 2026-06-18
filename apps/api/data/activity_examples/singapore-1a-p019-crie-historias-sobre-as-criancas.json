@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "números"
+  ],
+  "notes": "Essa atividade incentiva a criatividade das crianças a partir da matemática.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 19,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:25+00:00"
+  },
+  "activity": {
+    "id": "crie-historias-sobre-as-criancas",
+    "type": "drawing",
+    "title": "Crie histórias sobre as crianças",
+    "instructions": "Desenhe e conte uma história sobre as 6 crianças que estão brincando.",
+    "parentIntro": "Agora vamos usar a imaginação! Olhe para as 6 crianças que estão no parque. O que elas estão fazendo? Vamos criar histórias juntos.",
+    "objective": "Desenvolver a habilidade de narrar histórias e trabalhar com contagem.",
+    "items": [],
+    "prompt": "Desenhe uma cena onde você imagina o que as crianças estão fazendo.",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

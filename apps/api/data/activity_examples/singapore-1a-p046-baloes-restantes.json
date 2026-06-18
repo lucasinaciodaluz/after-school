@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "contagem-1-10"
+  ],
+  "notes": "Ajuda a trabalhar a subtração de forma visual e com objetos concretos como balões.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 46,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:59+00:00"
+  },
+  "activity": {
+    "id": "baloes-restantes",
+    "type": "fill_blank",
+    "title": "Balões Restantes",
+    "instructions": "Complete a frase com o número de balões que sobraram.",
+    "parentIntro": "Vamos trabalhar com balões! Alguém soltou alguns balões e precisamos descobrir quantos sobraram. Olhe a frase e complete.",
+    "objective": "Trabalhar a subtração e a contagem de objetos.",
+    "items": [
+      {
+        "sentence": "6 - ___ = 4",
+        "answer": "2"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -22,3 +22,18 @@ export function clearOnboarding(): void {
   if (typeof window === "undefined") return;
   sessionStorage.removeItem(STORAGE_KEY);
 }
+
+/**
+ * Remove uma criança do onboarding. Não toca em curriculum/progress —
+ * o caller deve chamar clearCurriculumAndProgress(childId) antes pra limpar
+ * tudo da criança.
+ */
+export function removeChildFromOnboarding(childId: string): void {
+  const data = loadOnboarding();
+  if (!data) return;
+  data.children = data.children.filter((c) => c.id !== childId);
+  if (typeof data.numChildren === "number") {
+    data.numChildren = Math.max(0, data.children.length);
+  }
+  saveOnboarding(data);
+}

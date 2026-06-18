@@ -1,0 +1,30 @@
+{
+  "id": "stage-somando-ate-5-extra-1",
+  "type": "fill_blank",
+  "title": "Complete as somas com comida",
+  "instructions": "Complete cada soma usando a contagem para chegar a um resultado de até 5.",
+  "parentIntro": "Lia, esta atividade usa comidinhas para ajudar na conta. Você pode contar nos dedos, juntar objetos de verdade ou desenhar bolinhas se quiser. O importante é perceber quantos ficam quando juntamos dois grupos pequenos. Faça com calma e diga o resultado em voz alta.",
+  "objective": "Resolver somas simples com resultado até 5.",
+  "items": [
+    {
+      "sentence": "2 maçãs + 1 maçã = ___",
+      "answer": "3"
+    },
+    {
+      "sentence": "1 banana + 3 bananas = ___",
+      "answer": "4"
+    },
+    {
+      "sentence": "2 morangos + 2 morangos = ___",
+      "answer": "4"
+    },
+    {
+      "sentence": "4 uvas + 1 uva = ___",
+      "answer": "5"
+    }
+  ],
+  "prompt": null,
+  "content": null,
+  "difficulty": "easy",
+  "estimatedMinutes": 6
+}

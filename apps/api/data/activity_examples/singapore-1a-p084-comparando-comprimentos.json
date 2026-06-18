@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "comparação",
+    "comprimento"
+  ],
+  "notes": "Estimula a criança a fazer comparações e a raciocinar sobre as relações de tamanho.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 84,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:43+00:00"
+  },
+  "activity": {
+    "id": "comparando-comprimentos",
+    "type": "quiz",
+    "title": "Comparando Comprimentos",
+    "instructions": "Responda a pergunta abaixo sobre seu pé e sua mão.",
+    "parentIntro": "Agora que você mediu sua mão e seu pé, vamos comparar! Veja a pergunta abaixo e escolha a resposta certa.",
+    "objective": "Desenvolver a habilidade de comparação entre medidas.",
+    "items": [
+      {
+        "question": "Qual é mais longo, sua mão ou seu pé?",
+        "options": [
+          "Minha mão",
+          "Meu pé"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

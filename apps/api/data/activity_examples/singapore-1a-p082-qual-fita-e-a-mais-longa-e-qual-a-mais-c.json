@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "comprimento",
+    "comparação"
+  ],
+  "notes": "Essa atividade é ótima para ensinar sobre comparação de tamanhos de forma visual.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 82,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:29+00:00"
+  },
+  "activity": {
+    "id": "qual-fita-e-a-mais-longa-e-qual-a-mais-c",
+    "type": "quiz",
+    "title": "Qual fita é a mais longa e qual a mais curta?",
+    "instructions": "Observe as fitas P, Q e R. Escolha qual fita é a mais longa e qual é a mais curta.",
+    "parentIntro": "Vamos olhar para as fitas e comparar seus tamanhos! Tente descobrir qual fita é a mais longa e qual é a mais curta.",
+    "objective": "Comparar comprimentos de objetos.",
+    "items": [
+      {
+        "question": "Qual fita é a mais longa?",
+        "options": [
+          "P",
+          "Q",
+          "R"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual fita é a mais curta?",
+        "options": [
+          "P",
+          "Q",
+          "R"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

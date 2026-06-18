@@ -1,0 +1,51 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "contagem"
+  ],
+  "notes": "Exercício clássico de subtração que trabalha com contagem visual.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 47,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:05+00:00"
+  },
+  "activity": {
+    "id": "combine-os-numeros-com-as-quantidades",
+    "type": "matching",
+    "title": "Combine os números com as quantidades",
+    "instructions": "Ligue os números às quantidades corretas de peixes e barcos.",
+    "parentIntro": "Vamos trabalhar com números e quantidades! Você vai ligar os números às imagens que correspondem a eles.",
+    "objective": "A criança irá entender a relação entre números e quantidades.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "8",
+            "right": "8 peixes"
+          },
+          {
+            "left": "7",
+            "right": "7 barcos"
+          },
+          {
+            "left": "2",
+            "right": "2 peixes"
+          },
+          {
+            "left": "4",
+            "right": "4 barcos"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

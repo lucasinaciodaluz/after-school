@@ -1,0 +1,40 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "mais",
+    "menos"
+  ],
+  "notes": "Atividade permite que a criança compare quantidades, desenvolvendo habilidades de contagem e comparação.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 14,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:39+00:00"
+  },
+  "activity": {
+    "id": "qual-conjunto-tem-mais",
+    "type": "quiz",
+    "title": "Qual conjunto tem mais?",
+    "instructions": "Observe os dois grupos e escolha qual tem mais itens.",
+    "parentIntro": "Vamos aprender a comparar quantidades diferentes! Veja bem os dois conjuntos e me diga: qual deles possui mais itens?",
+    "objective": "Desenvolver a habilidade de comparação entre quantidades.",
+    "items": [
+      {
+        "question": "Qual conjunto tem mais?",
+        "options": [
+          "Robôs",
+          "Crianças"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

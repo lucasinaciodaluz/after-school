@@ -1,0 +1,47 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem-1-10",
+    "números"
+  ],
+  "notes": "Atividade que ajuda a desenvolver a habilidade de contagem e reconhecimento numérico.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 9,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:21:58+00:00"
+  },
+  "activity": {
+    "id": "liga-a-quantidade-ao-numero-corresponden",
+    "type": "matching",
+    "title": "Liga a quantidade ao número correspondente",
+    "instructions": "Ligue a quantidade de frutas ao número correto.",
+    "parentIntro": "Vamos brincar de ligar as frutas ao número? Olhe para cada grupo de frutas e ligue ao número certo. Isso vai te ajudar a contar better!",
+    "objective": "Identificar e associar números à quantidade correspondente.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "6 abacaxis",
+            "right": "seis"
+          },
+          {
+            "left": "7 cenouras",
+            "right": "sete"
+          },
+          {
+            "left": "8 mangas",
+            "right": "oito"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

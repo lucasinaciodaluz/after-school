@@ -1,0 +1,51 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números",
+    "adição"
+  ],
+  "notes": "A atividade permite que as crianças pratiquem a adição de forma visual e intuitiva.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 23,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:49+00:00"
+  },
+  "activity": {
+    "id": "ligue-os-numeros-a-quantidade",
+    "type": "matching",
+    "title": "Ligue os números à quantidade",
+    "instructions": "Relacione os números com a quantidade de frutas.",
+    "parentIntro": "Agora vamos fazer uma atividade divertida! Você vai ligar os números à quantidade correspondente de frutas que temos. Vamos lá!",
+    "objective": "Desenvolver a habilidade de relacionar números a quantidades visuais.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "5",
+            "right": "5 frutas"
+          },
+          {
+            "left": "2",
+            "right": "2 frutas"
+          },
+          {
+            "left": "4",
+            "right": "4 frutas"
+          },
+          {
+            "left": "1",
+            "right": "1 fruta"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 7
+  }
+}

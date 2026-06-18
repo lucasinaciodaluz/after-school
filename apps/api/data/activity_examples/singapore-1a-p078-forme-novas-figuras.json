@@ -1,0 +1,31 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "formas",
+    "recorte",
+    "criatividade"
+  ],
+  "notes": "Atividade que estimula a coordenação motora e a percepção espacial.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 78,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:04+00:00"
+  },
+  "activity": {
+    "id": "forme-novas-figuras",
+    "type": "drawing",
+    "title": "Forme Novas Figuras",
+    "instructions": "Use os 4 pedaços que você recortou para formar as figuras a seguir.",
+    "parentIntro": "Vamos brincar de montar formas com os pedaços que você recortou! Você poderá usar sua criatividade para criar as figuras que estão aqui.",
+    "objective": "Trabalhar a coordenação motora e a percepção de formas.",
+    "items": [],
+    "prompt": "Use os 4 pedaços recortados para formar as figuras: (a) e (b). Desenhe como você formou essas figuras.",
+    "content": null,
+    "difficulty": "medium",
+    "estimatedMinutes": 10
+  }
+}

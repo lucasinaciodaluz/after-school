@@ -1,0 +1,48 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "classificação",
+    "formas",
+    "tamanho"
+  ],
+  "notes": "Atividade interessante para desenvolver a percepção de características de formas geométricas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 74,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:42+00:00"
+  },
+  "activity": {
+    "id": "classificando-por-tamanho",
+    "type": "matching",
+    "title": "Classificando por Tamanho",
+    "instructions": "Ligue cada forma ao grupo correto de acordo com seu tamanho.",
+    "parentIntro": "Vamos aprender sobre como as formas podem ser agrupadas! Você vai ligar as formas a seus grupos com base no tamanho.",
+    "objective": "Identificar e classificar formas geométricas por tamanho.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Quadrado verde",
+            "right": "Grupo de tamanhos pequenos"
+          },
+          {
+            "left": "Triângulo azul",
+            "right": "Grupo de tamanhos médios"
+          },
+          {
+            "left": "Retângulo vermelho",
+            "right": "Grupo de tamanhos grandes"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

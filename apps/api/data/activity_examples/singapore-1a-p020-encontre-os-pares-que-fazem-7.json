@@ -1,0 +1,52 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "números",
+    "pares"
+  ],
+  "notes": "A atividade promove a identificação de pares que formam um número, facilitando a compreensão de adições.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 20,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:30+00:00"
+  },
+  "activity": {
+    "id": "encontre-os-pares-que-fazem-7",
+    "type": "matching",
+    "title": "Encontre os pares que fazem 7",
+    "instructions": "Ligue os números que, juntos, somam 7.",
+    "parentIntro": "Vamos brincar de encontrar números que, juntos, formam 7. Veja os números e ligue os pares!",
+    "objective": "Identificar números que somam para formar um total.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "3",
+            "right": "4"
+          },
+          {
+            "left": "2",
+            "right": "5"
+          },
+          {
+            "left": "1",
+            "right": "6"
+          },
+          {
+            "left": "0",
+            "right": "7"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

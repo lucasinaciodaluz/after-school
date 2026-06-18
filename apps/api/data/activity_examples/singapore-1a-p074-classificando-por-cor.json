@@ -1,0 +1,48 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "classificação",
+    "formas",
+    "cor"
+  ],
+  "notes": "Exercício que ajuda a criança a desenvolver habilidades de percepção de cores e formas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 74,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:42+00:00"
+  },
+  "activity": {
+    "id": "classificando-por-cor",
+    "type": "matching",
+    "title": "Classificando por Cor",
+    "instructions": "Ligue cada forma ao grupo correto de acordo com sua cor.",
+    "parentIntro": "Agora vamos observar as cores! Você vai ligar as formas a seus grupos com base na cor.",
+    "objective": "Identificar e classificar formas geométricas por cor.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Círculo vermelho",
+            "right": "Grupo de cores quentes"
+          },
+          {
+            "left": "Quadrado azul",
+            "right": "Grupo de cores frias"
+          },
+          {
+            "left": "Triângulo verde",
+            "right": "Grupo de cores neutras"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

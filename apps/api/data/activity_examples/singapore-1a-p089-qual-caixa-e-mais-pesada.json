@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "pesagem",
+    "comparação"
+  ],
+  "notes": "Atividade interessante para entender conceitos de peso e comparação entre objetos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 89,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:31:07+00:00"
+  },
+  "activity": {
+    "id": "qual-caixa-e-mais-pesada",
+    "type": "quiz",
+    "title": "Qual caixa é mais pesada?",
+    "instructions": "Observe as caixas A, B e C e escolha qual delas é a mais pesada e a mais leve.",
+    "parentIntro": "Vamos aprender sobre pesos! \nObserve as caixas na balança e tente descobrir qual delas é a mais pesada e qual é a mais leve. Isso vai te ajudar a entender melhor como comparar diferentes objetos.",
+    "objective": "Identificar a maior e a menor carga entre objetos usando a balança.",
+    "items": [
+      {
+        "question": "Qual caixa é a mais pesada?",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qual caixa é a mais leve?",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct": 2
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

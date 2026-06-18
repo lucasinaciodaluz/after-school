@@ -1,0 +1,95 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "números-1-10"
+  ],
+  "notes": "Atividade interativa que ajuda na identificação de operações de adição.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 38,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:14+00:00"
+  },
+  "activity": {
+    "id": "qual-rato-cada-gato-vai-pegar",
+    "type": "matching",
+    "title": "Qual rato cada gato vai pegar?",
+    "instructions": "Ligue cada rato ao número correto que o gato vai pegar.",
+    "parentIntro": "Vamos ajudar os gatinhos a pegar os ratos! Cada gato pega um número específico de ratos. Vamos descobrir quais são?",
+    "objective": "Identificar as somas que resultam em 10 ou 9.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "8 + 2",
+            "right": "10"
+          },
+          {
+            "left": "7 + 2",
+            "right": "9"
+          },
+          {
+            "left": "6 + 3",
+            "right": "9"
+          },
+          {
+            "left": "5 + 5",
+            "right": "10"
+          },
+          {
+            "left": "4 + 6",
+            "right": "10"
+          },
+          {
+            "left": "3 + 7",
+            "right": "10"
+          },
+          {
+            "left": "2 + 8",
+            "right": "10"
+          },
+          {
+            "left": "1 + 9",
+            "right": "10"
+          },
+          {
+            "left": "0 + 9",
+            "right": "9"
+          },
+          {
+            "left": "2 + 7",
+            "right": "9"
+          },
+          {
+            "left": "5 + 4",
+            "right": "9"
+          },
+          {
+            "left": "6 + 4",
+            "right": "10"
+          },
+          {
+            "left": "7 + 3",
+            "right": "10"
+          },
+          {
+            "left": "6 + 3",
+            "right": "9"
+          },
+          {
+            "left": "8 + 1",
+            "right": "9"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

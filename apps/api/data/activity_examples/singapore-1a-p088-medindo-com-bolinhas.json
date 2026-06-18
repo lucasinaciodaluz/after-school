@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "medição",
+    "peso"
+  ],
+  "notes": "Atividade que promove a compreensão da medição e como diferentes objetos podem representar a mesma quantidade.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 88,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:31:00+00:00"
+  },
+  "activity": {
+    "id": "medindo-com-bolinhas",
+    "type": "fill_blank",
+    "title": "Medindo com Bolinhas",
+    "instructions": "Preencha o espaço com a unidade correspondente.",
+    "parentIntro": "Agora, vamos usar bolinhas para medir o peso das tesouras novamente. Vamos ver quantas bolinhas são necessárias!",
+    "objective": "Entender que diferentes objetos podem ser usados para medir a mesma coisa.",
+    "items": [
+      {
+        "sentence": "O peso das tesouras, agora medido com bolinhas, é ___ unidades.",
+        "answer": "Z"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem-1-10",
+    "números"
+  ],
+  "notes": "Função interativa para incentivar a contagem com itens visuais.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 10,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:04+00:00"
+  },
+  "activity": {
+    "id": "complete-a-quantidade",
+    "type": "fill_blank",
+    "title": "Complete a quantidade",
+    "instructions": "Complete a frase com o número correto dos pássaros: Eu vejo ___ pássaros.",
+    "parentIntro": "Vamos falar sobre quantos pássaros você consegue contar. Olhe para a imagem e diga o número de pássaros que você vê.",
+    "objective": "Praticar a escrita de números e a contagem visual.",
+    "items": [
+      {
+        "sentence": "Eu vejo ___ pássaros.",
+        "answer": "9"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

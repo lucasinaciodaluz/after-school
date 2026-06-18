@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "modelagem",
+    "pesagem"
+  ],
+  "notes": "Estimula a criatividade e a percepção de peso.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 87,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:55+00:00"
+  },
+  "activity": {
+    "id": "faca-uma-bolinha-de-massinha",
+    "type": "drawing",
+    "title": "Faça uma bolinha de massinha.",
+    "instructions": "Faça uma bolinha de massinha que tenha o mesmo peso que a sua régua.",
+    "parentIntro": "Vamos usar massinha para criar algo divertido! Tente fazer uma bolinha que tenha o mesmo peso que a régua que você tem. Você consegue?",
+    "objective": "Desenvolver a habilidade de relação entre peso e volume.",
+    "items": [],
+    "prompt": "Crie uma bolinha de massinha e meça com a régua para ver se está igual!",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

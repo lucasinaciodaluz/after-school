@@ -1,0 +1,43 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "formas",
+    "comparação"
+  ],
+  "notes": "Atividade que ajuda as crianças a reconhecer e comparar formas comuns no dia a dia.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 70,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:20+00:00"
+  },
+  "activity": {
+    "id": "compare-formas",
+    "type": "matching",
+    "title": "Compare Formas",
+    "instructions": "Ligue as formas aos objetos que correspondem a elas.",
+    "parentIntro": "Vamos brincar de associar! Você vai ligar as formas que aparecem à esquerda com os objetos que têm a mesma forma. Preste atenção!",
+    "objective": "Desenvolver a habilidade de reconhecer e comparar formas geométricas.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "círculo",
+            "right": "objeto com formato circular"
+          },
+          {
+            "left": "triângulo",
+            "right": "objeto com formato triangular"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

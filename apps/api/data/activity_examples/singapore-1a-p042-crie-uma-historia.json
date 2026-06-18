@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "história"
+  ],
+  "notes": "Atividade divertida para desenvolver a criatividade enquanto se aprende subtração.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 42,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:36+00:00"
+  },
+  "activity": {
+    "id": "crie-uma-historia",
+    "type": "drawing",
+    "title": "Crie uma história",
+    "instructions": "Dê um nome para cada sapinho e crie uma história sobre eles! Como eles se comportam? O que aconteceu com um dos sapos?",
+    "parentIntro": "Vamos usar nossa criatividade para contar uma história com sapinhos! Olhe para a imagem e pense no que pode ter acontecido.",
+    "objective": "Desenvolver habilidades de narrativa e compreensão básica de subtração.",
+    "items": [],
+    "prompt": "Crie uma história sobre os sapinhos. O que eles estavam fazendo? O que aconteceu com os sapos que estavam juntos?",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

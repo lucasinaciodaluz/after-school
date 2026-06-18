@@ -1,0 +1,36 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "números",
+    "cálculo"
+  ],
+  "notes": "Atividade que auxilia na compreensão de subtração em um contexto prático.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 67,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:05+00:00"
+  },
+  "activity": {
+    "id": "subtraia-4-de-12",
+    "type": "fill_blank",
+    "title": "Subtraia 4 de 12",
+    "instructions": "Resolva a operação de subtração abaixo.",
+    "parentIntro": "Agora vamos fazer uma subtração! Pense no que você tem e subtraia 4. Isso vai te ajudar a entender melhor os números.",
+    "objective": "Realizar a subtração de 4 a partir de 12.",
+    "items": [
+      {
+        "sentence": "12 - 4 = ___",
+        "answer": "8"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

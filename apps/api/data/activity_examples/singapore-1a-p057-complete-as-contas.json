@@ -1,0 +1,43 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "contagem-1-10"
+  ],
+  "notes": "Ajuda na formação de grupos de dez, importante para a compreensão da adição e contagem.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 57,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:05+00:00"
+  },
+  "activity": {
+    "id": "complete-as-contas",
+    "type": "fill_blank",
+    "title": "Complete as Contas",
+    "instructions": "Preencha as lacunas com os números que completam a frase: '10 e ___'.",
+    "parentIntro": "Agora vamos fazer algumas contas! Ajude a completar as frases sobre as quantidades que vemos nas imagens.",
+    "objective": "Praticar a adição e a contagem através do preenchimento.",
+    "items": [
+      {
+        "sentence": "10 e ___ = 16",
+        "answer": "6"
+      },
+      {
+        "sentence": "10 e ___ = 15",
+        "answer": "5"
+      },
+      {
+        "sentence": "10 e ___ = 18",
+        "answer": "8"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -3,20 +3,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RefreshCw, Sparkles } from "lucide-react";
+import { ChevronRight, RefreshCw, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   ageLabel,
-  interestLabel,
   type Child,
   type OnboardingData,
   type Suggestion,
-  bandForAge,
-  levelLabel,
-  retriever,
-  THEME_META,
-  type Chapter,
 } from "@after-school/core";
 import { loadOnboarding } from "@/lib/onboarding-storage";
 import {
@@ -25,10 +19,8 @@ import {
   getCompletedStageIds,
 } from "@/lib/chapters/progress";
 import {
-  clearCurriculumAndProgress,
   findNextPendingActivity,
   loadCurriculum,
-  saveCurriculum,
   type NextPending,
 } from "@/lib/curriculum-storage";
 import { api } from "@/lib/api";
@@ -78,11 +70,6 @@ export default function HomePage() {
   const [nextPending, setNextPending] = useState<NextPending | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [regenerating, setRegenerating] = useState<
-    | { kind: "idle" }
-    | { kind: "loading"; childName: string }
-    | { kind: "error"; message: string }
-  >({ kind: "idle" });
 
   useEffect(() => {
     const loaded = loadOnboarding();
@@ -91,7 +78,6 @@ export default function HomePage() {
       return;
     }
     setData(loaded);
-    // Tenta achar próxima atividade pendente em qualquer filho.
     for (const child of loaded.children) {
       const np = findNextPendingActivity(child.id, (cid, sid, aid) =>
         getCompletedActivityIds(cid, sid).has(aid),
@@ -123,8 +109,7 @@ export default function HomePage() {
       });
       setSuggestion(s);
     } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : "Erro desconhecido.";
+      const msg = err instanceof Error ? err.message : "Erro desconhecido.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -132,45 +117,12 @@ export default function HomePage() {
   }, [data]);
 
   useEffect(() => {
-    // Só chama a API se NÃO há próxima atividade pendente na trilha.
     if (data && !nextPending) {
       void fetchSuggestion();
     } else if (data && nextPending) {
       setLoading(false);
     }
   }, [data, nextPending, fetchSuggestion]);
-
-  async function regenerateForChild(child: Child) {
-    const ok =
-      typeof window !== "undefined" &&
-      window.confirm(
-        `Refazer todas as trilhas e progresso de ${child.name}? As fotos do registro são preservadas.`,
-      );
-    if (!ok) return;
-    setRegenerating({ kind: "loading", childName: child.name });
-    try {
-      clearCurriculumAndProgress(child.id);
-      const curriculum = await api.generateCurriculum({
-        child: {
-          id: child.id,
-          name: child.name,
-          birthDate: child.birthDate,
-          interests: child.interests,
-          level: child.level,
-        },
-      });
-      saveCurriculum(curriculum);
-      // Recalcula próxima pendente após regenerar.
-      const np = findNextPendingActivity(child.id, () => false);
-      setNextPending(np);
-      setRegenerating({ kind: "idle" });
-    } catch (e) {
-      setRegenerating({
-        kind: "error",
-        message: e instanceof Error ? e.message : "Falha ao refazer.",
-      });
-    }
-  }
 
   if (!data) return null;
 
@@ -189,6 +141,12 @@ export default function HomePage() {
             After School
           </Link>
           <div className="flex items-center gap-4">
+            <Link
+              href="/gerar-prova"
+              className="text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground"
+            >
+              Gerar prova
+            </Link>
             <Link
               href="/atividades"
               className="text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground"
@@ -224,7 +182,9 @@ export default function HomePage() {
         {nextPending ? (
           <NextStepCard
             pending={nextPending}
-            childName={data.children.find((c) => c.id === nextPending.childId)?.name ?? ""}
+            childName={
+              data.children.find((c) => c.id === nextPending.childId)?.name ?? ""
+            }
             onWantFree={() => {
               setNextPending(null);
               void fetchSuggestion();
@@ -255,53 +215,15 @@ export default function HomePage() {
             {data.children.length === 1 ? "criança" : "crianças"}
           </span>
         </div>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-3">
           {data.children.map((c) => (
-            <ChildPanel
-              key={c.id}
-              child={c}
-              onRegenerate={() => void regenerateForChild(c)}
-              regenerating={
-                regenerating.kind === "loading" &&
-                regenerating.childName === c.name
-              }
-            />
+            <ChildCard key={c.id} child={c} />
           ))}
         </div>
+        <p className="mt-4 text-xs text-muted-foreground">
+          Clique no nome pra ver os capítulos, expectativas e progresso.
+        </p>
       </section>
-
-      {regenerating.kind !== "idle" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 px-6 backdrop-blur">
-          <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
-            {regenerating.kind === "loading" ? (
-              <>
-                <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-primary/10">
-                  <Sparkles className="size-6 animate-pulse text-primary" />
-                </div>
-                <p className="font-serif text-2xl leading-tight">
-                  Refazendo as trilhas
-                  <br />
-                  <span className="italic">de {regenerating.childName}.</span>
-                </p>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Costuma levar até 1 minuto. As fotos do registro são preservadas.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="font-serif text-2xl">Algo não foi bem.</p>
-                <p className="mt-3 text-sm text-muted-foreground">{regenerating.message}</p>
-                <Button
-                  onClick={() => setRegenerating({ kind: "idle" })}
-                  className="mt-6"
-                >
-                  Voltar
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
     </main>
   );
 }
@@ -366,7 +288,7 @@ function NextStepCard({
   childName: string;
   onWantFree: () => void;
 }) {
-  const href = `/chapters/${pending.chapterId}/stages/${pending.stageId}/${pending.activity.id}`;
+  const href = `/criancas/${pending.childId}/chapters/${pending.chapterId}/trilhas/${pending.stageId}/atividades/${pending.activity.id}`;
   return (
     <article className="rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -382,7 +304,7 @@ function NextStepCard({
       </div>
 
       <p className="mt-5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-        Próxima etapa: {pending.stageTitle}
+        Próxima trilha: {pending.stageTitle}
       </p>
       <h3 className="mt-2 font-serif text-3xl leading-tight tracking-tight">
         {pending.activity.title}
@@ -448,8 +370,8 @@ function ActivityCard({
     target.kind === "family"
       ? "Para a família toda"
       : target.kind === "child"
-      ? `Para ${target.child.name}, ${ageLabel(target.child.birthDate)}`
-      : "Para sua família";
+        ? `Para ${target.child.name}, ${ageLabel(target.child.birthDate)}`
+        : "Para sua família";
 
   return (
     <article className="rounded-3xl border border-border bg-card p-6 sm:p-8">
@@ -526,14 +448,14 @@ function ActivityCard({
 function startOfWeek(): Date {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
-  const day = d.getDay(); // 0=Dom, 1=Seg, ..., 6=Sáb
+  const day = d.getDay();
   const diff = day === 0 ? 6 : day - 1;
   d.setDate(d.getDate() - diff);
   return d;
 }
 
 function weekdayIndexFromTs(ts: number, weekStart: Date): number | null {
-  if (!ts) return null; // timestamp 0 = data desconhecida
+  if (!ts) return null;
   const d = new Date(ts);
   d.setHours(0, 0, 0, 0);
   const diff = Math.floor((d.getTime() - weekStart.getTime()) / 86400000);
@@ -544,8 +466,6 @@ function weekdayIndexFromTs(ts: number, weekStart: Date): number | null {
 function WeekGrid({ children }: { children: Child[] }) {
   const today = todayWeekdayIndex();
 
-  // Conta atividades concluídas por dia da semana (Seg=0..Dom=6) cruzando
-  // todas as crianças, chapters, stages e atividades.
   const countsByDay = useMemo(() => {
     const counts = Array(7).fill(0) as number[];
     const weekStart = startOfWeek();
@@ -579,8 +499,8 @@ function WeekGrid({ children }: { children: Child[] }) {
             {totalThisWeek === 0
               ? "Rotina em construção"
               : totalThisWeek === 1
-              ? "1 atividade feita"
-              : `${totalThisWeek} atividades feitas`}
+                ? "1 atividade feita"
+                : `${totalThisWeek} atividades feitas`}
           </p>
         </div>
         <span className="text-xs text-muted-foreground">Hoje</span>
@@ -599,8 +519,8 @@ function WeekGrid({ children }: { children: Child[] }) {
                 hasActivity
                   ? "border-primary/40 bg-primary/[0.06]"
                   : isToday
-                  ? "border-solid border-primary/40 bg-primary/5"
-                  : "border-dashed border-border/60 bg-muted/20",
+                    ? "border-solid border-primary/40 bg-primary/5"
+                    : "border-dashed border-border/60 bg-muted/20",
               )}
             >
               <span
@@ -609,8 +529,8 @@ function WeekGrid({ children }: { children: Child[] }) {
                   hasActivity
                     ? "text-primary"
                     : isToday
-                    ? "text-primary"
-                    : "text-muted-foreground",
+                      ? "text-primary"
+                      : "text-muted-foreground",
                 )}
               >
                 {label}
@@ -644,188 +564,57 @@ function WeekGrid({ children }: { children: Child[] }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Painel por filho                                                            */
+/* Card de criança (lista resumida)                                           */
 /* -------------------------------------------------------------------------- */
 
-function ChildPanel({
-  child,
-  onRegenerate,
-  regenerating,
-}: {
-  child: Child;
-  onRegenerate: () => void;
-  regenerating: boolean;
-}) {
-  const band = bandForAge(child.birthDate);
-  const interests = child.interests
-    .map(interestLabel)
-    .filter((x): x is string => Boolean(x));
+function ChildCard({ child }: { child: Child }) {
+  const stats = useMemo(() => {
+    const curriculum = loadCurriculum(child.id);
+    if (!curriculum) return { done: 0, total: 0 };
+    let done = 0;
+    let total = 0;
+    for (const chapter of curriculum.chapters) {
+      total += chapter.stages.length;
+      done += getCompletedStageIds(chapter.id).size;
+    }
+    return { done, total };
+  }, [child.id]);
 
-  return (
-    <article className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-      <header className="flex items-start gap-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-lg text-primary">
-          {initials(child.name)}
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-serif text-2xl leading-tight tracking-tight">
-            {child.name || "—"}
-          </h3>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {ageLabel(child.birthDate) || "idade não informada"}
-            {" · "}
-            <span className="text-foreground/70">{band.label.toLowerCase()}</span>
-          </p>
-        </div>
-        <div className="flex shrink-0 flex-col items-end gap-1.5">
-          <Link
-            href={`/historico/${child.id}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-foreground/80 transition hover:border-primary/40 hover:text-primary"
-          >
-            Histórico
-          </Link>
-          <button
-            type="button"
-            onClick={onRegenerate}
-            disabled={regenerating}
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[11px] text-muted-foreground transition hover:text-foreground disabled:opacity-50"
-          >
-            <RefreshCw
-              className={cn("size-3", regenerating && "animate-spin")}
-            />
-            {regenerating ? "Refazendo..." : "Refazer trilhas"}
-          </button>
-        </div>
-      </header>
-
-      <section className="mt-6 grid gap-5 sm:grid-cols-2">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
-            Nível informado
-          </p>
-          <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">
-            {levelLabel(child.level)}
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
-            Gosta de
-          </p>
-          {interests.length > 0 ? (
-            <ul className="mt-1.5 flex flex-wrap gap-1.5">
-              {interests.map((i) => (
-                <li
-                  key={i}
-                  className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-foreground/90"
-                >
-                  {i}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-1.5 text-sm text-muted-foreground">
-              ainda não mapeado
-            </p>
-          )}
-        </div>
-      </section>
-
-      <ChaptersPreview child={child} />
-
-      <section className="mt-7 rounded-2xl bg-muted/40 p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
-            O que esperar nessa idade
-          </p>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground/70">
-            {band.range}
-          </span>
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-          {band.description}
-        </p>
-
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          {band.milestones.map((m) => (
-            <div key={m.area}>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary/80">
-                {m.area}
-              </p>
-              <ul className="mt-2 space-y-1.5 text-sm text-foreground/80">
-                {m.items.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span className="mt-[7px] size-1 shrink-0 rounded-full bg-primary/60" />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-5 text-xs italic text-muted-foreground">
-          Expectativas gerais, não régua — cada criança tem seu próprio ritmo.
-        </p>
-      </section>
-    </article>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Trilhas (chapters) — preview no painel do filho                            */
-/* -------------------------------------------------------------------------- */
-
-function ChaptersPreview({ child }: { child: Child }) {
-  const chapters = retriever.getChaptersForChild(child);
-
-  return (
-    <section className="mt-7">
-      <div className="mb-3 flex items-baseline justify-between">
-        <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
-          Trilhas
-        </p>
-        <span className="text-[10px] uppercase tracking-wider text-muted-foreground/70">
-          4 temas
-        </span>
-      </div>
-      <div className="grid grid-cols-2 gap-2.5">
-        {chapters.map((ch) => (
-          <ChapterCard key={ch.id} chapter={ch} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ChapterCard({ chapter }: { chapter: Chapter }) {
-  const meta = THEME_META[chapter.theme];
-  const completed = getCompletedStageIds(chapter.id);
-  const total = chapter.stages.length;
-  const done = completed.size;
-  const pct = total > 0 ? (done / total) * 100 : 0;
+  const pct = stats.total > 0 ? (stats.done / stats.total) * 100 : 0;
 
   return (
     <Link
-      href={`/chapters/${chapter.id}`}
-      className="group flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 transition hover:border-primary/40 hover:bg-primary/[0.02]"
+      href={`/criancas/${child.id}`}
+      className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition hover:border-primary/40 hover:bg-primary/[0.02]"
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/80">
-          {meta.short}
-        </span>
-        <span className="text-[10px] text-muted-foreground">
-          {done}/{total}
-        </span>
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-lg text-primary">
+        {initials(child.name)}
       </div>
-      <p className="font-serif text-sm leading-tight text-foreground/90 group-hover:text-foreground">
-        {chapter.title}
-      </p>
-      <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-muted/60">
-        <div
-          className="h-full rounded-full bg-primary/70 transition-all"
-          style={{ width: `${pct}%` }}
-        />
+      <div className="flex-1 min-w-0">
+        <h3 className="font-serif text-xl leading-tight tracking-tight">
+          {child.name || "—"}
+        </h3>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          {ageLabel(child.birthDate) || "idade não informada"}
+          {stats.total > 0 && (
+            <>
+              {" · "}
+              <span>
+                {stats.done} de {stats.total} trilhas
+              </span>
+            </>
+          )}
+        </p>
+        {stats.total > 0 && (
+          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-muted/60">
+            <div
+              className="h-full rounded-full bg-primary/70 transition-all"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        )}
       </div>
+      <ChevronRight className="size-5 shrink-0 text-muted-foreground/50 transition group-hover:text-primary" />
     </Link>
   );
 }

@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "contagem-1-10"
+  ],
+  "notes": "Atividade que reforça a compreensão da adição com contagem.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 35,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:25:59+00:00"
+  },
+  "activity": {
+    "id": "some-6-e-1",
+    "type": "fill_blank",
+    "title": "Some 6 e 1",
+    "instructions": "Complete a soma: 6 + 1 = ___?",
+    "parentIntro": "Vamos praticar a adição! Olhe para a soma que estamos fazendo e tente descobrir o resultado. Você consegue?",
+    "objective": "Desenvolver a habilidade de somar números pequenos.",
+    "items": [
+      {
+        "sentence": "6 + 1 = ___",
+        "answer": "7"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

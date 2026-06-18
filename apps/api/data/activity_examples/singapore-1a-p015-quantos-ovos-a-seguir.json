@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "sequência",
+    "contagem"
+  ],
+  "notes": "Exercício visual para entender padrões.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 15,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:46+00:00"
+  },
+  "activity": {
+    "id": "quantos-ovos-a-seguir",
+    "type": "fill_blank",
+    "title": "Quantos ovos a seguir?",
+    "instructions": "Conte os ovos e diga quantos vêm a seguir.",
+    "parentIntro": "Observe a imagem e tente descobrir quantos ovos aparecerão a seguir.",
+    "objective": "Aprimorar a habilidade de identificação de padrões visuais e numéricos.",
+    "items": [
+      {
+        "sentence": "Quantos ovos a seguir? (observe as caixas) é __?",
+        "answer": "10"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "medium",
+    "estimatedMinutes": 5
+  }
+}

@@ -10,7 +10,7 @@ from html import escape
 
 from weasyprint import HTML
 
-from app.schemas import GeneratedActivity
+from app.schemas import GeneratedActivity, Prova
 
 
 _BASE_HTML = """<!DOCTYPE html>
@@ -361,6 +361,203 @@ def render_activity_pdf(
         objective_block=objective_block,
         section_title=section_title,
         body=body,
+        date_line=date.today().strftime("%d/%m/%Y"),
+    )
+    return HTML(string=html_str).write_pdf()
+
+
+# ── Prova ─────────────────────────────────────────────────────────────────────
+
+_THEME_LABELS = {
+    "portugues": "Português",
+    "matematica": "Matemática",
+    "mundo": "O mundo",
+    "arte": "Arte",
+}
+
+_DIFF_PT = {"facil": "Fácil", "medio": "Médio", "dificil": "Difícil"}
+
+_PROVA_HTML = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {{ size: A4; margin: 1.7cm; }}
+  body {{
+    font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    color: #3b2f2f; line-height: 1.5; background: #fffdf7; margin: 0;
+  }}
+  /* Moldura arredondada: fixa (repete em toda página) e desenhada DENTRO da
+     margem (offsets negativos), então nunca se sobrepõe ao texto. */
+  .page-frame {{
+    position: fixed;
+    top: -0.7cm; left: -0.7cm; right: -0.7cm; bottom: -0.7cm;
+    border: 2px solid #8b7355; border-radius: 20px;
+  }}
+  .page-frame::after {{
+    content: ""; position: absolute;
+    top: 4px; left: 4px; right: 4px; bottom: 4px;
+    border: 1px solid #c4a96a; border-radius: 16px;
+  }}
+  .header {{ text-align: center; padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid #c4a96a; }}
+  .header .ornament {{ font-size: 18px; color: #c4a96a; letter-spacing: 8px; margin-bottom: 6px; }}
+  .header h1 {{ font-size: 23px; color: #5c3d2e; margin: 4px 0; font-weight: normal; font-style: italic; }}
+  .header .subtitle {{ font-size: 12px; color: #8b7355; font-variant: small-caps; letter-spacing: 2px; }}
+  .header .context-tag {{
+    display: inline-block; margin-top: 8px; padding: 2px 12px; font-size: 11px;
+    color: #8b5e3c; background: #f7f0e3; border: 1px solid #e0d5c1; border-radius: 10px;
+    font-variant: small-caps; letter-spacing: 1px;
+  }}
+  .name-row {{
+    display: flex; justify-content: space-between; gap: 20px;
+    font-size: 12px; color: #7a6652; margin: 0 0 14px;
+  }}
+  .name-row .blank {{ display: inline-block; border-bottom: 1px solid #8b7355; }}
+  .name-row .blank-name {{ min-width: 260px; }}
+  .name-row .blank-date {{ min-width: 90px; }}
+  .instructions {{
+    background: #f7f0e3; border-left: 3px solid #c4a96a; border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 8px; font-size: 13px; color: #6b5744; font-style: italic;
+  }}
+  .theme-section {{
+    font-size: 15px; color: #5c3d2e; font-variant: small-caps; letter-spacing: 1.5px;
+    border-bottom: 1px dotted #c4a96a; padding-bottom: 4px; margin: 20px 0 12px;
+    break-after: avoid; page-break-after: avoid;
+  }}
+  .question {{
+    margin-bottom: 14px; padding: 12px 16px; border: 1px solid #e0d5c1; border-radius: 14px;
+    background: #fefcf6;
+    /* mantém a questão inteira numa página só — não parte enunciado/alternativas */
+    break-inside: avoid; page-break-inside: avoid;
+  }}
+  .q-head {{ font-weight: bold; color: #8b5e3c; font-size: 12px; font-variant: small-caps; }}
+  .q-theme {{ color: #b5a48c; font-weight: normal; font-variant: normal; }}
+  .q-statement {{ font-size: 14px; margin: 6px 0; }}
+  .q-image {{ text-align: center; margin: 8px 0; }}
+  .q-image img {{ max-width: 240px; max-height: 240px; border: 1px solid #e0d5c1; border-radius: 12px; }}
+  ol.options {{ margin: 6px 0 0 22px; padding: 0; break-inside: avoid; page-break-inside: avoid; }}
+  ol.options li {{ margin: 4px 0; font-size: 13px; break-inside: avoid; }}
+  .answer-lines {{ margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }}
+  .answer-line {{ border-bottom: 1px solid #c4a96a; height: 30px; margin: 0 0 10px; }}
+  /* Gabarito — sempre numa página separada no fim */
+  .answer-key {{ break-before: page; page-break-before: always; }}
+  .ak-item {{ margin-bottom: 9px; font-size: 12px; break-inside: avoid; }}
+  .ak-num {{ font-weight: bold; color: #8b5e3c; }}
+  .ak-answer {{ color: #2e7d32; }}
+  .ak-exp {{ font-size: 11px; color: #7a6652; font-style: italic; margin-top: 2px; }}
+  .footer {{
+    text-align: center; font-size: 10px; color: #b5a48c; margin-top: 22px;
+    border-top: 1px solid #e0d5c1; padding-top: 8px; font-style: italic;
+  }}
+</style>
+</head>
+<body>
+  <div class="page-frame"></div>
+  <div class="header">
+    <div class="ornament">❧ ✦ ❧</div>
+    <h1>{title}</h1>
+    <div class="subtitle">{subtitle}</div>
+    {context_tag}
+  </div>
+  <div class="name-row">
+    <span>Nome: <span class="blank blank-name">&nbsp;</span></span>
+    <span>Data: <span class="blank blank-date">&nbsp;</span></span>
+  </div>
+  <div class="instructions">{instructions}</div>
+  {body}
+  {answer_key}
+  <div class="footer">After School · {date_line}</div>
+</body>
+</html>"""
+
+
+def _render_prova_question(q) -> str:
+    """Um bloco de questão (limpo, sem gabarito) para a folha da prova."""
+    parts = [
+        f"<div class='q-head'>Questão {q.number} "
+        f"<span class='q-theme'>· {_DIFF_PT.get(q.difficulty, q.difficulty)}</span></div>"
+    ]
+    if q.imageUrl:
+        parts.append(f"<div class='q-image'><img src='{escape(q.imageUrl, quote=True)}'></div>")
+    parts.append(f"<div class='q-statement'>{escape(q.statement)}</div>")
+    if q.kind == "multiple_choice" and q.options:
+        items = "".join(f"<li>{escape(str(opt))}</li>" for opt in q.options)
+        parts.append(f"<ol class='options' type='A'>{items}</ol>")
+    else:
+        parts.append(
+            "<div class='answer-lines'>"
+            + "".join("<div class='answer-line'></div>" for _ in range(4))
+            + "</div>"
+        )
+    return f"<div class='question'>{''.join(parts)}</div>"
+
+
+def _render_answer_key(prova: Prova) -> str:
+    """Página de gabarito consolidada (resposta certa + explicação por questão)."""
+    items: list[str] = []
+    for q in prova.questions:
+        if (
+            q.kind == "multiple_choice"
+            and q.options
+            and q.correctIndex is not None
+            and 0 <= q.correctIndex < len(q.options)
+        ):
+            letter = chr(ord("A") + q.correctIndex)
+            answer = f"{letter}) {escape(str(q.options[q.correctIndex]))}"
+        elif q.kind == "open" and q.expectedAnswer:
+            answer = escape(q.expectedAnswer)
+        else:
+            answer = "—"
+        exp = f"<div class='ak-exp'>{escape(q.explanation)}</div>" if q.explanation else ""
+        items.append(
+            f"<div class='ak-item'><span class='ak-num'>{q.number}.</span> "
+            f"<span class='ak-answer'>{answer}</span>{exp}</div>"
+        )
+    return (
+        "<div class='answer-key'>"
+        "<div class='theme-section'>Gabarito</div>"
+        + "".join(items)
+        + "</div>"
+    )
+
+
+def render_prova_pdf(prova: Prova, with_answers: bool = False) -> bytes:
+    """Renderiza uma Prova como PDF imprimível. Retorna bytes.
+
+    Layout: cabeçalho com idade/temas/contexto, questões AGRUPADAS por tema (cada
+    questão inteira numa página), e — se `with_answers` — um GABARITO consolidado
+    numa página separada no fim.
+    """
+    from datetime import date
+
+    # Agrupa por tema, preservando a ordem dos temas da prova.
+    theme_order = list(dict.fromkeys([*prova.themes, *(q.theme for q in prova.questions)]))
+    body_parts: list[str] = []
+    for t in theme_order:
+        qs = [q for q in prova.questions if q.theme == t]
+        if not qs:
+            continue
+        body_parts.append(f"<div class='theme-section'>{escape(_THEME_LABELS.get(t, t))}</div>")
+        body_parts.extend(_render_prova_question(q) for q in qs)
+
+    answer_key = _render_answer_key(prova) if with_answers else ""
+
+    subtitle = f"{prova.ageYears} anos · " + ", ".join(
+        _THEME_LABELS.get(t, t) for t in prova.themes
+    )
+    context_tag = (
+        f"<div class='context-tag'>Tema: {escape(prova.context)}</div>"
+        if prova.context
+        else ""
+    )
+
+    html_str = _PROVA_HTML.format(
+        title=escape(prova.title),
+        subtitle=escape(subtitle),
+        context_tag=context_tag,
+        instructions=escape(prova.instructions),
+        body="".join(body_parts),
+        answer_key=answer_key,
         date_line=date.today().strftime("%d/%m/%Y"),
     )
     return HTML(string=html_str).write_pdf()

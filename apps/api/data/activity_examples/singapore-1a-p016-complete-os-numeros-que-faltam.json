@@ -1,0 +1,48 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números",
+    "sequências",
+    "missing-numbers"
+  ],
+  "notes": "Essa atividade ajuda a criança a focar na lógica de sequências numéricas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 16,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:53+00:00"
+  },
+  "activity": {
+    "id": "complete-os-numeros-que-faltam",
+    "type": "fill_blank",
+    "title": "Complete os números que faltam",
+    "instructions": "Preencha os números que estão faltando nas sequências abaixo:",
+    "parentIntro": "Vamos olhar para algumas sequências de números! Algumas informações estão faltando e você vai ser o responsável por completá-las. Vamos lá?",
+    "objective": "Identificar e preencher números que faltam em sequências.",
+    "items": [
+      {
+        "sentence": "4, 5, 6, ___, ___, 9",
+        "answer": "7, 8"
+      },
+      {
+        "sentence": "9, 8, 7, ___, 5, ___",
+        "answer": "6, 4"
+      },
+      {
+        "sentence": "___, 8, 9, 2, 1, ___",
+        "answer": "3, 5"
+      },
+      {
+        "sentence": "3, ___, 1, 5, ___, 3",
+        "answer": "2, 4"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "medium",
+    "estimatedMinutes": 10
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "formas",
+    "associação"
+  ],
+  "notes": "Ajuda as crianças a reconhecerem formas geométricas e suas combinações.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 77,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:00+00:00"
+  },
+  "activity": {
+    "id": "formando-quadrado-e-triangulo",
+    "type": "matching",
+    "title": "Formando Quadrado e Triângulo",
+    "instructions": "Emparelhe as peças para formar um quadrado e um triângulo.",
+    "parentIntro": "Vamos explorar as formas! Tente juntar as peças de modo a formar um quadrado e um triângulo. Olhe bem antes de juntar!",
+    "objective": "Desenvolver habilidades de reconhecimento e combinação de formas geométricas.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "Peça A",
+            "right": "Quadrado"
+          },
+          {
+            "left": "Peça B",
+            "right": "Triângulo"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

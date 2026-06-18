@@ -1,0 +1,52 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "números",
+    "sequência",
+    "falta"
+  ],
+  "notes": "Atividade de identificação de números em sequência, ajudando a criança a entender a ordem dos números.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 60,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:22+00:00"
+  },
+  "activity": {
+    "id": "preencha-os-numeros-que-estao-faltando",
+    "type": "fill_blank",
+    "title": "Preencha os números que estão faltando.",
+    "instructions": "Complete os números que estão faltando nas bandeirinhas em cada desenho:",
+    "parentIntro": "Vamos brincar de completar os números! Olhe para as bandeirinhas e veja quais números estão faltando. Tente adivinhar e anotar os números corretos em cada bandeirinha!",
+    "objective": "Desenvolver o reconhecimento e a sequência dos números.",
+    "items": [
+      {
+        "sentence": "__ 17 18 19",
+        "answer": "16"
+      },
+      {
+        "sentence": "9 __ 12 13",
+        "answer": "11"
+      },
+      {
+        "sentence": "16 __ 13",
+        "answer": "14"
+      },
+      {
+        "sentence": "2 4 __ 6 10 12",
+        "answer": "8"
+      },
+      {
+        "sentence": "__ 15 13 5",
+        "answer": "14"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

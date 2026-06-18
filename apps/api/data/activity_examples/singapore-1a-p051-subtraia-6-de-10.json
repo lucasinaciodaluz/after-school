@@ -1,0 +1,40 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "números até 10"
+  ],
+  "notes": "Essencial para desenvolver habilidades de contagem e compreensão da subtração.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 51,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:29+00:00"
+  },
+  "activity": {
+    "id": "subtraia-6-de-10",
+    "type": "quiz",
+    "title": "Subtraia 6 de 10",
+    "instructions": "Complete a operação: 10 - 6 = ?",
+    "parentIntro": "Vamos fazer uma subtração! O que acontece quando subtraímos 6 de 10?",
+    "objective": "Praticar a subtração com números maiores.",
+    "items": [
+      {
+        "question": "10 - 6 = ?",
+        "options": [
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

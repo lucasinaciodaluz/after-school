@@ -1,0 +1,49 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "altura",
+    "bloquinhos"
+  ],
+  "notes": "Esta atividade ajuda a entender a comparação de alturas de objetos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 81,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:30:22+00:00"
+  },
+  "activity": {
+    "id": "qual-e-o-bloco-mais-alto-e-o-mais-baixo",
+    "type": "quiz",
+    "title": "Qual é o bloco mais alto e o mais baixo?",
+    "instructions": "Observe os blocos. Qual deles é o mais alto? E qual é o mais baixo?",
+    "parentIntro": "Agora vamos comparar a altura dos blocos! Olhe com atenção e veja qual bloco é o mais alto e qual é o mais baixo. Você consegue identificar?",
+    "objective": "Desenvolver a habilidade de comparação de alturas.",
+    "items": [
+      {
+        "question": "Qual é o bloco mais alto?",
+        "options": [
+          "Bloco azul",
+          "Bloco verde",
+          "Bloco vermelho"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual é o bloco mais baixo?",
+        "options": [
+          "Bloco azul",
+          "Bloco verde",
+          "Bloco vermelho"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem-1-10"
+  ],
+  "notes": "Ajuda a desenvolver a percepção numérica e a contagem.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 90,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:31:13+00:00"
+  },
+  "activity": {
+    "id": "ligue-os-numeros-as-suas-quantidades",
+    "type": "matching",
+    "title": "Ligue os números às suas quantidades",
+    "instructions": "Ligue cada número à quantidade correta de objetos.",
+    "parentIntro": "Vamos divertir-se ligando os números às quantidades! Essa é uma ótima maneira de contar juntos.",
+    "objective": "Aperfeiçoar a habilidade de contagem através de correspondência visual.",
+    "items": [
+      {
+        "pairs": [
+          {
+            "left": "3",
+            "right": "🐶🐶🐶"
+          },
+          {
+            "left": "5",
+            "right": "🍎🍎🍎🍎🍎"
+          },
+          {
+            "left": "2",
+            "right": "🐱🐱"
+          }
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

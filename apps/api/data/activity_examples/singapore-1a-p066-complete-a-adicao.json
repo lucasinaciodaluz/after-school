@@ -1,0 +1,55 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "contagem-1-10"
+  ],
+  "notes": "Exercício que ajuda na compreensão da adição através de exemplos numéricos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 66,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:58+00:00"
+  },
+  "activity": {
+    "id": "complete-a-adicao",
+    "type": "fill_blank",
+    "title": "Complete a adição",
+    "instructions": "Complete as sentenças de adição. Escreva o número correto onde está o espaço.",
+    "parentIntro": "Vamos explorar a adição! Você ajudará a completar algumas sentenças de adição.",
+    "objective": "Esta atividade ajuda a praticar a adição de números simples.",
+    "items": [
+      {
+        "sentence": "5 + 4 = ___",
+        "answer": "9"
+      },
+      {
+        "sentence": "15 + 4 = ___",
+        "answer": "19"
+      },
+      {
+        "sentence": "5 + 14 = ___",
+        "answer": "19"
+      },
+      {
+        "sentence": "2 + 8 = ___",
+        "answer": "10"
+      },
+      {
+        "sentence": "12 + 8 = ___",
+        "answer": "20"
+      },
+      {
+        "sentence": "2 + 18 = ___",
+        "answer": "20"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

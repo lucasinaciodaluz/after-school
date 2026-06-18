@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "decomposição-números",
+    "adição"
+  ],
+  "notes": "Ajuda a compreender a adição a partir da decomposição dos números.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 56,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:59+00:00"
+  },
+  "activity": {
+    "id": "decompondo-o-numero-13",
+    "type": "fill_blank",
+    "title": "Decompondo o número 13",
+    "instructions": "Complete: 13 é ___ e ___.",
+    "parentIntro": "Vamos aprender mais sobre o número 13! Ele pode ser formado por dois números menores. Vamos descobrir quais são?",
+    "objective": "Compreender a decomposição do número 13 em 10 e 3.",
+    "items": [
+      {
+        "sentence": "13 é ___ e ___.",
+        "answer": "10, 3"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

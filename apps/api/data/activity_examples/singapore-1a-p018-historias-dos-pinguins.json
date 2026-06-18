@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "contagem-1-5"
+  ],
+  "notes": "Atividade que estimula a criatividade e a compreensão de partes e totalidades.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 18,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:23:00+00:00"
+  },
+  "activity": {
+    "id": "historias-dos-pinguins",
+    "type": "drawing",
+    "title": "Histórias dos Pinguins",
+    "instructions": "Inventar uma nova história usando os números 5, 2 e 3. Desenhe os pinguins em sua história!",
+    "parentIntro": "Nesta atividade, vamos usar a nossa imaginação! Você vai inventar histórias com pinguins e usar números.",
+    "objective": "Trabalhar a adição e a contagem de uma forma criativa.",
+    "items": [],
+    "prompt": "Desenhe sua própria história de 5 pinguins.",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

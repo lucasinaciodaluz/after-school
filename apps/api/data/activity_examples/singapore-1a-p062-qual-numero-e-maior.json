@@ -1,0 +1,47 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "comparação",
+    "números"
+  ],
+  "notes": "Atividade importante para desenvolver habilidades de comparação numérica e raciocínio lógico.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 62,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:35+00:00"
+  },
+  "activity": {
+    "id": "qual-numero-e-maior",
+    "type": "quiz",
+    "title": "Qual número é maior?",
+    "instructions": "Escolha o número maior entre as opções.",
+    "parentIntro": "Vamos praticar a comparação de números! Veja os números e escolha qual deles é maior.",
+    "objective": "Identificar qual número é maior entre as opções apresentadas.",
+    "items": [
+      {
+        "question": "Qual é maior, 14 ou 17?",
+        "options": [
+          "14",
+          "17"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual é menor, 19 ou 12?",
+        "options": [
+          "19",
+          "12"
+        ],
+        "correct": 1
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

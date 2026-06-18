@@ -162,7 +162,7 @@ export default function HistoricoPage({
         <div className="mt-6 grid grid-cols-3 gap-3">
           <Stat label="Atividades feitas" value={totalActivitiesDone} />
           <Stat
-            label="Etapas concluídas"
+            label="Trilhas concluídas"
             value={totalStagesDone}
           />
           <Stat label="Fotos no registro" value={photos.length} />
@@ -197,7 +197,7 @@ export default function HistoricoPage({
               return (
                 <Link
                   key={ch.id}
-                  href={`/chapters/${ch.id}`}
+                  href={`/criancas/${childId}/chapters/${ch.id}`}
                   className="group rounded-2xl border border-border bg-card p-4 transition hover:border-primary/40"
                 >
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-primary/80">
@@ -213,7 +213,7 @@ export default function HistoricoPage({
                     />
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    {doneStages}/{ch.stages.length} etapas · {doneAct}/{totalAct}{" "}
+                    {doneStages}/{ch.stages.length} trilhas · {doneAct}/{totalAct}{" "}
                     atividades
                   </p>
                 </Link>
@@ -260,7 +260,7 @@ export default function HistoricoPage({
             {allCompleted.map((it) => (
               <Link
                 key={`${it.chapterId}-${it.stageId}-${it.activityId}`}
-                href={`/chapters/${it.chapterId}/stages/${it.stageId}/${it.activityId}`}
+                href={`/criancas/${childId}/chapters/${it.chapterId}/trilhas/${it.stageId}/atividades/${it.activityId}`}
                 className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 transition hover:border-primary/40"
               >
                 <div className="flex min-w-0 items-center gap-3">

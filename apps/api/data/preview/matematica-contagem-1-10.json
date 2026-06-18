@@ -1,0 +1,23 @@
+{
+  "id": "contagem-ate-10-atividade-extra-1",
+  "type": "quiz",
+  "title": "Qual número mostra a quantidade certa?",
+  "instructions": "Leia cada situação e escolha o número que combina com a quantidade.",
+  "parentIntro": "Hoje você e a Lia vão brincar de contar coisas do dia a dia. Leia com calma e, se quiser, peça para a criança apontar nos dedos enquanto conta. O objetivo é perceber que cada quantidade pode ser representada por um número. Depois, converse sobre como ela encontrou a resposta.",
+  "objective": "Relacionar quantidades de 1 a 10 ao símbolo numérico correto.",
+  "items": [
+    {
+      "question": "Há 4 maçãs na mesa. Qual número mostra essa quantidade?",
+      "options": [
+        "4",
+        "6",
+        "8"
+      ],
+      "correct": 0
+    }
+  ],
+  "prompt": null,
+  "content": null,
+  "difficulty": "easy",
+  "estimatedMinutes": 5
+}

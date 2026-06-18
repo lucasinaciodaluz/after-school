@@ -57,6 +57,7 @@ export const GeneratedStage = z.object({
   order: z.number().int().min(0),
   title: z.string(),
   description: z.string(),
+  expectedOutcomes: z.array(z.string()).default([]),
   durationMinutes: z.number().int().min(10).max(30),
   activities: z.array(GeneratedActivity).min(2).max(3),
 });
@@ -67,6 +68,7 @@ export const GeneratedChapter = z.object({
   theme: Theme,
   title: z.string(),
   description: z.string(),
+  expectedOutcomes: z.array(z.string()).default([]),
   stages: z.array(GeneratedStage).min(5).max(7),
 });
 export type GeneratedChapter = z.infer<typeof GeneratedChapter>;
@@ -92,6 +94,60 @@ export const GenerateExtraActivityInput = z.object({
   existingTitles: z.array(z.string()).default([]),
 });
 export type GenerateExtraActivityInput = z.infer<typeof GenerateExtraActivityInput>;
+
+// ── Prova (gerador de provas avulso) ────────────────────────────────────────
+
+export const ProvaQuestionKind = z.enum(["multiple_choice", "open"]);
+export type ProvaQuestionKind = z.infer<typeof ProvaQuestionKind>;
+
+export const QuestionMode = z.enum(["multiple_choice", "open", "mixed"]);
+export type QuestionMode = z.infer<typeof QuestionMode>;
+
+export const ProvaDifficulty = z.enum(["facil", "medio", "dificil"]);
+export type ProvaDifficulty = z.infer<typeof ProvaDifficulty>;
+
+export const DifficultyMix = z.object({
+  facil: z.number().int().min(0).max(30).default(0),
+  medio: z.number().int().min(0).max(30).default(8),
+  dificil: z.number().int().min(0).max(30).default(0),
+});
+export type DifficultyMix = z.infer<typeof DifficultyMix>;
+
+export const ProvaQuestion = z.object({
+  number: z.number().int(),
+  theme: Theme,
+  kind: ProvaQuestionKind.default("multiple_choice"),
+  difficulty: ProvaDifficulty.default("medio"),
+  statement: z.string(),
+  options: z.array(z.string()).max(5).default([]),
+  correctIndex: z.number().int().min(0).nullable().default(null),
+  expectedAnswer: z.string().optional().default(""),
+  explanation: z.string(),
+  imagePrompt: z.string().optional().default(""),
+  imageUrl: z.string().nullable().optional().default(null),
+});
+export type ProvaQuestion = z.infer<typeof ProvaQuestion>;
+
+export const Prova = z.object({
+  title: z.string(),
+  ageYears: z.number().int(),
+  themes: z.array(Theme),
+  context: z.string().optional().default(""),
+  instructions: z.string(),
+  questions: z.array(ProvaQuestion).min(1),
+});
+export type Prova = z.infer<typeof Prova>;
+
+export const GenerateProvaInput = z.object({
+  ageYears: z.number().int().min(2).max(12),
+  themes: z.array(Theme).min(1),
+  questionMode: QuestionMode.default("multiple_choice"),
+  difficultyMix: DifficultyMix,
+  withImages: z.boolean().default(false),
+  context: z.string().max(120).optional().default(""),
+  notes: z.string().optional().default(""),
+});
+export type GenerateProvaInput = z.infer<typeof GenerateProvaInput>;
 
 export const Activity = z.object({
   title: z

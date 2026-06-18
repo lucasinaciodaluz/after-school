@@ -1,0 +1,31 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "formação do 10",
+    "cartões"
+  ],
+  "notes": "Promove a interação e aumenta o entendimento das combinações que resultam em 10 através de jogo coletivo.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 24,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:24:55+00:00"
+  },
+  "activity": {
+    "id": "crie-seus-proprios-cartoes",
+    "type": "drawing",
+    "title": "Crie seus próprios cartões",
+    "instructions": "Desenhe e crie dois conjuntos de cartões numerados de 0 a 10 que serão usados para formar o número 10.",
+    "parentIntro": "Vamos criar nossos próprios cartões para brincar! Desenhe e numere os cartões de 0 a 10.",
+    "objective": "Praticar a numeração e entender as combinações que somam 10 de forma lúdica.",
+    "items": [],
+    "prompt": "Desenhe 11 cartões e escreva um número em cada cartão, de 0 a 10.",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 15
+  }
+}

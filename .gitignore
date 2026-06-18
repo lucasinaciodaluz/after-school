@@ -80,3 +80,6 @@ qdrant-scripts/output/
 
 # livro de referência (grande, fonte externa)
 reference_docs/
+
+# PDFs de origem das atividades (grandes, fonte externa — não versionar binários)
+apps/api/data/source_pdfs/

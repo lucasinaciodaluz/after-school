@@ -1,0 +1,59 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem-1-20",
+    "números"
+  ],
+  "notes": "Atividade que permite a criança praticar a contagem a partir de um número base.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 56,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:59+00:00"
+  },
+  "activity": {
+    "id": "contar-a-partir-de-10",
+    "type": "ordering",
+    "title": "Contar a partir de 10",
+    "instructions": "Comece a contar a partir de 10: 11, 12, 13, 14, 15, 16, 17, 18, 19 e 20. Escreva a sequência correta.",
+    "parentIntro": "Vamos contar juntos! A contagem é uma habilidade importante e divertida! Vamos começar a contar a partir do número 10 até 20?",
+    "objective": "Praticar a contagem de números de 11 a 20.",
+    "items": [
+      {
+        "items": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ],
+        "correct_order": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

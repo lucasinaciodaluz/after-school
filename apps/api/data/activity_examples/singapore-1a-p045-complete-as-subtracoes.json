@@ -1,0 +1,59 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "números-1-10"
+  ],
+  "notes": "Atividade divertida que ajuda a criança a visualizar a subtração de forma concreta com objetos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 45,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:55+00:00"
+  },
+  "activity": {
+    "id": "complete-as-subtracoes",
+    "type": "fill_blank",
+    "title": "Complete as subtrações",
+    "instructions": "Complete as subtrações escrevendo o número correto nas caixas.",
+    "parentIntro": "Vamos aprender a subtrair! Olhe para as chaves e complete as subtrações. Pense quantas chaves sobraram depois que algumas foram tiradas.",
+    "objective": "Desenvolver a habilidade de subtrair números menores que 6.",
+    "items": [
+      {
+        "sentence": "6 - 2 = ___",
+        "answer": "4"
+      },
+      {
+        "sentence": "6 - 4 = ___",
+        "answer": "2"
+      },
+      {
+        "sentence": "6 - 1 = ___",
+        "answer": "5"
+      },
+      {
+        "sentence": "6 - 5 = ___",
+        "answer": "1"
+      },
+      {
+        "sentence": "6 - 3 = ___",
+        "answer": "3"
+      },
+      {
+        "sentence": "6 - 6 = ___",
+        "answer": "0"
+      },
+      {
+        "sentence": "6 - 0 = ___",
+        "answer": "6"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 10
+  }
+}

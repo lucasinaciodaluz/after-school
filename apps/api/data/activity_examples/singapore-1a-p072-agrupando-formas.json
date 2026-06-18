@@ -1,0 +1,30 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "agrupamento",
+    "formas"
+  ],
+  "notes": "Esta atividade estimula a observação e a categorização de formas. É uma forma divertida de aprender sobre classificação.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 72,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:29:30+00:00"
+  },
+  "activity": {
+    "id": "agrupando-formas",
+    "type": "drawing",
+    "title": "Agrupando Formas",
+    "instructions": "Desenhe as formas que você vê e agrupe-as de diferentes maneiras. Você pode agrupá-las por cor, forma ou tamanho.",
+    "parentIntro": "Vamos brincar com formas! Olhe as formas que temos aqui. Você pode desenhá-las e agrupá-las. Tente diferentes maneiras de juntar as formas!",
+    "objective": "Aprender a agrupar formas de diferentes maneiras.",
+    "items": [],
+    "prompt": "Agrupe e desenhe as formas listadas: quadrado, círculo, triângulo, retângulo, losango.",
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "contagem",
+    "adição"
+  ],
+  "notes": "Atividade que estimula a contagem e a adição de forma visual.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 58,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:10+00:00"
+  },
+  "activity": {
+    "id": "contando-as-contas",
+    "type": "fill_blank",
+    "title": "Contando as contas",
+    "instructions": "Quantas contas estão na corda? Complete a frase. 10 e 5 fazem ___ .",
+    "parentIntro": "Vamos contar as contas na corda! Olhe bem e conte todas as cores. Depois, vamos preencher a frase juntos.",
+    "objective": "Trabalhar contagem e adição simples.",
+    "items": [
+      {
+        "sentence": "10 e 5 fazem ___ .",
+        "answer": "15"
+      },
+      {
+        "sentence": "10 + 5 = ___",
+        "answer": "15"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

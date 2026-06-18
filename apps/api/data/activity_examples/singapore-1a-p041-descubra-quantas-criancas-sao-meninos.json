@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "contagem-1-10"
+  ],
+  "notes": "Essa atividade ajuda a entender a relação entre partes e total, facilitando a compreensão de subtrações simples.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 41,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:29+00:00"
+  },
+  "activity": {
+    "id": "descubra-quantas-criancas-sao-meninos",
+    "type": "fill_blank",
+    "title": "Descubra quantas crianças são meninos",
+    "instructions": "Complete a frase com a resposta correta.",
+    "parentIntro": "Vamos falar sobre quantas crianças estão na foto! Você consegue me ajudar a completar a frase?",
+    "objective": "Reconhecer a quantidade de meninos e meninas.",
+    "items": [
+      {
+        "sentence": "Existem 7 crianças no total. 2 são meninas. Portanto, existem ___ meninos.",
+        "answer": "5"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "maior-menor",
+    "contagem"
+  ],
+  "notes": "Ajuda a criança a entender as noções de maior e menor em mais de dois conjuntos.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 61,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:28:30+00:00"
+  },
+  "activity": {
+    "id": "qual-conjunto-tem-o-maior-e-o-menor-nume",
+    "type": "quiz",
+    "title": "Qual conjunto tem o maior e o menor número?",
+    "instructions": "Observe todos os conjuntos e escolha qual deles é o maior e qual é o menor.",
+    "parentIntro": "Vamos nos divertir contando vários conjuntos! Primeiro, observe quantos abacaxis tem em cada conjunto. Tente descobrir qual tem mais e qual tem menos. Isso ajuda a entender melhor os números!",
+    "objective": "Comparar mais de dois conjuntos e identificar o maior e o menor.",
+    "items": [
+      {
+        "question": "Qual conjunto tem o maior número?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Qual conjunto tem o menor número?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct": 0
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "medium",
+    "estimatedMinutes": 5
+  }
+}

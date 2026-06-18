@@ -1,0 +1,35 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "sequência",
+    "números"
+  ],
+  "notes": "Essa atividade ajuda a entender sequências numéricas.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 15,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:22:46+00:00"
+  },
+  "activity": {
+    "id": "o-que-vem-a-seguir",
+    "type": "fill_blank",
+    "title": "O que vem a seguir?",
+    "instructions": "Complete a sequência: 6, 7, 8, 9, __?",
+    "parentIntro": "Vamos brincar de completar a sequência numérica! O que vem depois do 9?",
+    "objective": "Desenvolver a habilidade de identificar padrões e sequências numéricas.",
+    "items": [
+      {
+        "sentence": "6, 7, 8, 9, ___",
+        "answer": "10"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

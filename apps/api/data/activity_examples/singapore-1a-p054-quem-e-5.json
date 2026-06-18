@@ -1,0 +1,64 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "posições",
+    "ordenação"
+  ],
+  "notes": "Essa atividade ajuda a entender a ordem de objetos ou pessoas baseando-se em suas posições.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 54,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:46+00:00"
+  },
+  "activity": {
+    "id": "quem-e-5",
+    "type": "quiz",
+    "title": "Quem é 5º?",
+    "instructions": "Quem é a 5ª pessoa na fila?",
+    "parentIntro": "Vamos brincar de descobrir as posições das crianças na fila. Olhe bem para as figuras e responda às perguntas!",
+    "objective": "Identificar a posição de crianças em uma fila.",
+    "items": [
+      {
+        "question": "Quem é 5º?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Quem é 9º?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "correct": 4
+      },
+      {
+        "question": "Em qual posição está o menino E?",
+        "options": [
+          "1ª",
+          "2ª",
+          "3ª",
+          "4ª",
+          "5ª"
+        ],
+        "correct": 4
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

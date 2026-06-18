@@ -1,0 +1,39 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "subtração",
+    "números"
+  ],
+  "notes": "Atividade divertida para ajudar as crianças a praticar subtrações de forma interativa.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 47,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:05+00:00"
+  },
+  "activity": {
+    "id": "complete-as-frases-numericas",
+    "type": "fill_blank",
+    "title": "Complete as frases numéricas",
+    "instructions": "Complete a frase preenchendo os espaços em branco com o número correto.",
+    "parentIntro": "Vamos aprender a subtrair! Você vai ajudar a completar algumas frases numéricas. Olhe bem para as imagens e veja o que falta.",
+    "objective": "A criança irá praticar subtração em frases numéricas.",
+    "items": [
+      {
+        "sentence": "8 - 2 = ___",
+        "answer": "6"
+      },
+      {
+        "sentence": "7 - 4 = ___",
+        "answer": "3"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

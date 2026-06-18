@@ -1,0 +1,71 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "números até 10"
+  ],
+  "notes": "Ajuda a criança a entender a adição por meio do conceito de completar a soma até 10.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 37,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:26:09+00:00"
+  },
+  "activity": {
+    "id": "complete-as-sentencas-de-adicao",
+    "type": "fill_blank",
+    "title": "Complete as sentenças de adição",
+    "instructions": "Complete as sentenças com o número que falta para que a soma seja igual a 10.",
+    "parentIntro": "Vamos brincar de completar as somas! Olhe para os números e descubra qual número falta para que a soma dê 10.",
+    "objective": "Aperfeiçoar a habilidade de completar problemas de adição simples.",
+    "items": [
+      {
+        "sentence": "1 + ___ = 10",
+        "answer": "9"
+      },
+      {
+        "sentence": "2 + ___ = 10",
+        "answer": "8"
+      },
+      {
+        "sentence": "3 + ___ = 10",
+        "answer": "7"
+      },
+      {
+        "sentence": "4 + ___ = 10",
+        "answer": "6"
+      },
+      {
+        "sentence": "5 + ___ = 10",
+        "answer": "5"
+      },
+      {
+        "sentence": "6 + ___ = 10",
+        "answer": "4"
+      },
+      {
+        "sentence": "7 + ___ = 10",
+        "answer": "3"
+      },
+      {
+        "sentence": "8 + ___ = 10",
+        "answer": "2"
+      },
+      {
+        "sentence": "9 + ___ = 10",
+        "answer": "1"
+      },
+      {
+        "sentence": "10 + ___ = 10",
+        "answer": "0"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}

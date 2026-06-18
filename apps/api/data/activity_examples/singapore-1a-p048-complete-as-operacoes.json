@@ -1,0 +1,63 @@
+{
+  "theme": "matematica",
+  "ageRange": "6-7",
+  "tags": [
+    "adição",
+    "subtração"
+  ],
+  "notes": "Esse exercício ajuda na compreensão das operações de adição e subtração de maneira visual e concreta.",
+  "source": {
+    "kind": "pdf",
+    "book": "Singapore Math 1A",
+    "file": "data/source_pdfs/Singapore Math - Primary Mathematics 1A Textbook (MOE Singapore [Singapore, MOE]) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "page": 48,
+    "extractedBy": "gpt-4o-mini@2026-05",
+    "extractedAt": "2026-05-21T12:27:10+00:00"
+  },
+  "activity": {
+    "id": "complete-as-operacoes",
+    "type": "fill_blank",
+    "title": "Complete as operações",
+    "instructions": "Complete as frases com os números corretos para as operações de adição e subtração.",
+    "parentIntro": "Nesta atividade, vamos completar algumas operações de adição e subtração. Olhe para as maçãs e os chapéus para te ajudar a descobrir os números que faltam!",
+    "objective": "Desenvolver a habilidade de resolver operações simples de adição e subtração.",
+    "items": [
+      {
+        "sentence": "3 + 2 = ___",
+        "answer": "5"
+      },
+      {
+        "sentence": "2 + 3 = ___",
+        "answer": "5"
+      },
+      {
+        "sentence": "5 - 2 = ___",
+        "answer": "3"
+      },
+      {
+        "sentence": "5 - 3 = ___",
+        "answer": "2"
+      },
+      {
+        "sentence": "7 + 2 = ___",
+        "answer": "9"
+      },
+      {
+        "sentence": "2 + 7 = ___",
+        "answer": "9"
+      },
+      {
+        "sentence": "9 - 2 = ___",
+        "answer": "7"
+      },
+      {
+        "sentence": "9 - 7 = ___",
+        "answer": "2"
+      }
+    ],
+    "prompt": null,
+    "content": null,
+    "difficulty": "easy",
+    "estimatedMinutes": 5
+  }
+}
