@@ -69,7 +69,7 @@ export default function ChildDashboardPage() {
   const [refreshTick, setRefreshTick] = useState(0);
   const [regenerating, setRegenerating] = useState<
     | { kind: "idle" }
-    | { kind: "loading" }
+    | { kind: "loading"; done: number; total: number }
     | { kind: "error"; message: string }
   >({ kind: "idle" });
 
@@ -143,18 +143,19 @@ export default function ChildDashboardPage() {
         `Refazer todos os capítulos e progresso de ${child.name}? As fotos do registro são preservadas.`,
       );
     if (!ok) return;
-    setRegenerating({ kind: "loading" });
+    setRegenerating({ kind: "loading", done: 0, total: 4 });
     try {
       clearCurriculumAndProgress(child.id);
-      const curriculum = await api.generateCurriculum({
-        child: {
+      const curriculum = await api.generateCurriculumByChapter(
+        {
           id: child.id,
           name: child.name,
           birthDate: child.birthDate,
           interests: child.interests,
           level: child.level,
         },
-      });
+        (done, total) => setRegenerating({ kind: "loading", done, total }),
+      );
       saveCurriculum(curriculum);
       setRegenerating({ kind: "idle" });
       setRefreshTick((t) => t + 1);
@@ -366,8 +367,17 @@ export default function ChildDashboardPage() {
               <span className="italic">de {child.name}.</span>
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
-              Costuma levar até 1 minuto. As fotos do registro são preservadas.
+              {regenerating.done} de {regenerating.total} capítulos prontos. As
+              fotos do registro são preservadas.
             </p>
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
+              <div
+                className="h-full rounded-full bg-primary transition-all"
+                style={{
+                  width: `${(regenerating.done / regenerating.total) * 100}%`,
+                }}
+              />
+            </div>
           </div>
         </div>
       )}

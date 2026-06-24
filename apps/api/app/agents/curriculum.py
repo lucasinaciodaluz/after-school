@@ -3,10 +3,10 @@
 Pipeline (1 chamada de LLM por chapter):
   child profile → 4 chamadas em paralelo (uma por tema):
      ├─ RAG no livro pelo tema + idade + nível + interesses
-     └─ GPT-5.4-mini com tool-use estruturado retornando o chapter
+     └─ Claude com tool-use estruturado retornando o chapter
         completo (stages + atividades + items).
 
-Modelo: OpenAI gpt-5.4-mini (mesmo do qdrant-scripts).
+Modelo: Claude (claude-sonnet-4-6) — mesmo padrão tool-use da prova/suggest.
 """
 
 from __future__ import annotations
@@ -17,7 +17,8 @@ import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
-from openai import OpenAI
+import anthropic
+from pydantic import ValidationError
 
 from app.rag import (
     format_examples_for_prompt,
@@ -29,19 +30,28 @@ from app.schemas import (
     GeneratedActivity,
     GeneratedChapter,
     GeneratedStage,
+    GenerateChapterInput,
     GenerateCurriculumInput,
     GenerateExtraActivityInput,
     Theme,
 )
 from app.utils.age import age_in_months
 
-GEN_MODEL = "gpt-5.4-mini"
+GEN_MODEL = "claude-sonnet-4-6"
 
-_openai: OpenAI | None = (
-    OpenAI(api_key=os.environ["OPENAI_API_KEY"])
-    if os.environ.get("OPENAI_API_KEY")
-    else None
-)
+_anthropic = anthropic.Anthropic()
+
+
+def _to_claude_tool(openai_tool: dict) -> dict:
+    """Converte um tool do formato OpenAI (function/parameters) para o formato
+    Anthropic (name/description/input_schema). Permite reaproveitar os schemas
+    grandes já definidos sem reescrevê-los."""
+    fn = openai_tool["function"]
+    return {
+        "name": fn["name"],
+        "description": fn["description"],
+        "input_schema": fn["parameters"],
+    }
 
 THEMES: list[Theme] = ["portugues", "matematica", "mundo", "arte"]
 
@@ -317,6 +327,21 @@ def _normalize_activity(a: dict) -> None:
         elif type_ == "ordering" and "correct_order" in a:
             a["items"] = [{"items": a.get("items_list", []), "correct_order": a.pop("correct_order")}]
 
+    # Campos obrigatórios que o modelo às vezes omite/quebra — preenche defaults
+    # sãos pra não estourar a validação do Pydantic (e 500 no endpoint).
+    em = a.get("estimatedMinutes")
+    a["estimatedMinutes"] = max(3, min(20, em)) if isinstance(em, int) else 5
+    if a.get("difficulty") not in ("easy", "medium", "hard"):
+        a["difficulty"] = "easy"
+    if a.get("type") not in (
+        "quiz", "matching", "ordering", "fill_blank", "tracing", "drawing", "letters"
+    ):
+        a["type"] = "quiz"
+    if not isinstance(a.get("title"), str) or not a["title"].strip():
+        a["title"] = "Atividade"
+    if not isinstance(a.get("instructions"), str) or not a["instructions"].strip():
+        a["instructions"] = a["title"]
+
 
 def _build_rag_query(theme: Theme, months: int, level: str, interests: list[str]) -> str:
     meta = THEME_META[theme]
@@ -332,8 +357,8 @@ def _build_rag_query(theme: Theme, months: int, level: str, interests: list[str]
 
 
 def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedChapter:
-    if _openai is None:
-        raise RuntimeError("OPENAI_API_KEY ausente — curriculum precisa do gpt-5.4-mini.")
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise RuntimeError("ANTHROPIC_API_KEY ausente — curriculum precisa do Claude.")
 
     child = inp.child
     months = age_in_months(child.birthDate)
@@ -357,38 +382,68 @@ def _generate_chapter(theme: Theme, inp: GenerateCurriculumInput) -> GeneratedCh
         examples=examples_block or "(sem exemplos curados disponíveis)",
     )
 
-    resp = _openai.chat.completions.create(
-        model=GEN_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_msg},
-        ],
-        tools=[_chapter_tool_schema()],
-        tool_choice={"type": "function", "function": {"name": "return_chapter"}},
-        max_completion_tokens=8000,
-    )
-    call = resp.choices[0].message.tool_calls[0]
-    payload = json.loads(call.function.arguments)
+    # Rede de segurança: se o modelo eventualmente devolver algo fora do schema
+    # (poucos/muitos stages, campo faltando), regenera o capítulo inteiro até
+    # passar na validação, desistindo só após N tentativas.
+    last_err: Exception | str | None = None
+    for _attempt in range(2):
+        msg = _anthropic.messages.create(
+            model=GEN_MODEL,
+            # Um chapter completo (7 stages × 2-3 atividades) é grande; 8k truncava
+            # o tool_use no meio (stages vinha vazio) em temas mais densos. 16k cobre.
+            max_tokens=16000,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": user_msg}],
+            tools=[_to_claude_tool(_chapter_tool_schema())],
+            tool_choice={"type": "tool", "name": "return_chapter"},
+        )
+        payload = next(
+            (
+                b.input
+                for b in msg.content
+                if b.type == "tool_use" and b.name == "return_chapter"
+            ),
+            None,
+        )
+        if payload is None or msg.stop_reason == "max_tokens":
+            last_err = f"tool_use ausente/truncado (stop_reason={msg.stop_reason})"
+            continue
 
-    stages_raw = payload.get("stages", [])
-    stages: list[GeneratedStage] = []
-    for i, s in enumerate(stages_raw):
-        s["order"] = i
-        # Ensure stage id is unique within chapter even if model returned dups.
-        s["id"] = s.get("id") or _slug(s.get("title", f"stage-{i}"))
-        for j, a in enumerate(s.get("activities", [])):
-            a["id"] = a.get("id") or _slug(a.get("title", f"activity-{i}-{j}"))
-            _normalize_activity(a)
-        stages.append(GeneratedStage.model_validate(s))
+        # Schema: máx 7 stages por chapter; o modelo às vezes devolve mais → apara.
+        stages_raw = (payload.get("stages") or [])[:7]
+        try:
+            stages: list[GeneratedStage] = []
+            for i, s in enumerate(stages_raw):
+                s["order"] = i
+                # id único dentro do chapter mesmo se o modelo repetir.
+                s["id"] = s.get("id") or _slug(s.get("title", f"stage-{i}"))
+                # Schema: 2–3 atividades por stage; apara excesso.
+                s["activities"] = (s.get("activities") or [])[:3]
+                for j, a in enumerate(s["activities"]):
+                    a["id"] = a.get("id") or _slug(a.get("title", f"activity-{i}-{j}"))
+                    _normalize_activity(a)
+                stages.append(GeneratedStage.model_validate(s))
+            return GeneratedChapter(
+                id=f"{child.id}__{theme}",
+                theme=theme,
+                title=payload["title"],
+                description=payload["description"],
+                expectedOutcomes=payload.get("expectedOutcomes", []),
+                stages=stages,
+            )
+        except (ValidationError, KeyError) as e:
+            # Fora do schema (poucos stages, atividade incompleta, campo faltando) — regenera.
+            last_err = e
+            continue
 
-    return GeneratedChapter(
-        id=f"{child.id}__{theme}",
-        theme=theme,
-        title=payload["title"],
-        description=payload["description"],
-        expectedOutcomes=payload.get("expectedOutcomes", []),
-        stages=stages,
+    raise RuntimeError(
+        f"Claude não produziu um capítulo válido para '{theme}' após 2 tentativas: {last_err}"
     )
+
+
+def generate_chapter(inp: GenerateChapterInput) -> GeneratedChapter:
+    """Gera UM capítulo (tema). Usado pelo fluxo incremental do front."""
+    return _generate_chapter(inp.theme, GenerateCurriculumInput(child=inp.child))
 
 
 def generate_curriculum(inp: GenerateCurriculumInput) -> Curriculum:
@@ -514,8 +569,8 @@ _ITEM_RULES = """REGRA CRÍTICA sobre `items` (siga EXATAMENTE o shape):
 
 
 def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivity:
-    if _openai is None:
-        raise RuntimeError("OPENAI_API_KEY ausente — extra-activity precisa do gpt-5.4-mini.")
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise RuntimeError("ANTHROPIC_API_KEY ausente — extra-activity precisa do Claude.")
 
     child = inp.child
     months = age_in_months(child.birthDate)
@@ -542,18 +597,25 @@ def generate_extra_activity(inp: GenerateExtraActivityInput) -> GeneratedActivit
         examples=examples_block or "(sem exemplos curados disponíveis)",
     )
 
-    resp = _openai.chat.completions.create(
+    msg = _anthropic.messages.create(
         model=GEN_MODEL,
-        messages=[
-            {"role": "system", "content": _EXTRA_SYSTEM + "\n\n" + _ITEM_RULES},
-            {"role": "user", "content": user_msg},
-        ],
-        tools=[_extra_activity_tool_schema()],
-        tool_choice={"type": "function", "function": {"name": "return_activity"}},
-        max_completion_tokens=2000,
+        max_tokens=2000,
+        system=_EXTRA_SYSTEM + "\n\n" + _ITEM_RULES,
+        messages=[{"role": "user", "content": user_msg}],
+        tools=[_to_claude_tool(_extra_activity_tool_schema())],
+        tool_choice={"type": "tool", "name": "return_activity"},
     )
-    call = resp.choices[0].message.tool_calls[0]
-    a = json.loads(call.function.arguments)
+    raw = next(
+        (
+            b.input
+            for b in msg.content
+            if b.type == "tool_use" and b.name == "return_activity"
+        ),
+        None,
+    )
+    if raw is None:
+        raise ValueError("Claude não retornou tool_use para a atividade extra.")
+    a = dict(raw)
     a["id"] = a.get("id") or _slug(a.get("title", "activity"))
     _normalize_activity(a)
     return GeneratedActivity.model_validate(a)

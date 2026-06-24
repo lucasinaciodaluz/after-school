@@ -199,6 +199,18 @@ class GenerateCurriculumInput(BaseModel):
     child: Child
 
 
+class GenerateChapterInput(BaseModel):
+    """Entrada do endpoint /api/curriculum/chapter — gera UM capítulo (tema).
+
+    O front chama isso uma vez por tema, mostrando progresso e montando o
+    Curriculum no cliente. Cada request gera só um capítulo, evitando uma única
+    requisição longa (compatível com o limite de duração da Vercel).
+    """
+
+    child: Child
+    theme: Theme
+
+
 class ActivitySource(BaseModel):
     """Metadados sobre a origem do exemplo (livro/página/modelo extrator),
     pra rastreabilidade no Qdrant e curadoria humana.

@@ -2,13 +2,29 @@ import {
   Activity,
   Curriculum,
   GeneratedActivity,
+  GeneratedChapter,
   Prova,
+  type ChildInput,
   type GenerateCurriculumInput,
   type GenerateExtraActivityInput,
   type GenerateProvaInput,
   type Prova as ProvaType,
   type SuggestActivityInput,
+  type Theme,
 } from "@after-school/types";
+
+const CURRICULUM_THEMES: Theme[] = [
+  "portugues",
+  "matematica",
+  "mundo",
+  "arte",
+];
+const THEME_ORDER: Record<Theme, number> = {
+  portugues: 0,
+  matematica: 1,
+  mundo: 2,
+  arte: 3,
+};
 
 type ActivityPdfInput = {
   activity: GeneratedActivity;
@@ -54,6 +70,30 @@ export const api = {
   async generateCurriculum(input: GenerateCurriculumInput) {
     const raw = await postJson("/api/curriculum/generate", input);
     return Curriculum.parse(raw);
+  },
+  /**
+   * Gera o curriculum UM CAPÍTULO POR REQUEST (4 chamadas, uma por tema), em
+   * paralelo, reportando progresso. Evita uma única requisição longa demais e
+   * dá feedback incremental. Monta o Curriculum no cliente.
+   */
+  async generateCurriculumByChapter(
+    child: ChildInput,
+    onProgress?: (done: number, total: number) => void,
+  ): Promise<Curriculum> {
+    const total = CURRICULUM_THEMES.length;
+    let done = 0;
+    onProgress?.(0, total);
+    const chapters = await Promise.all(
+      CURRICULUM_THEMES.map(async (theme) => {
+        const raw = await postJson("/api/curriculum/chapter", { child, theme });
+        const ch = GeneratedChapter.parse(raw);
+        done += 1;
+        onProgress?.(done, total);
+        return ch;
+      }),
+    );
+    chapters.sort((a, b) => THEME_ORDER[a.theme] - THEME_ORDER[b.theme]);
+    return Curriculum.parse({ childId: child.id, chapters });
   },
   async generateExtraActivity(input: GenerateExtraActivityInput) {
     const raw = await postJson("/api/curriculum/extra-activity", input);

@@ -1,12 +1,18 @@
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 
-from app.agents.curriculum import generate_curriculum, generate_extra_activity
+from app.agents.curriculum import (
+    generate_chapter,
+    generate_curriculum,
+    generate_extra_activity,
+)
 from app.pdf import render_activity_pdf
 from app.schemas import (
     ActivityPdfInput,
     Curriculum,
     GeneratedActivity,
+    GeneratedChapter,
+    GenerateChapterInput,
     GenerateCurriculumInput,
     GenerateExtraActivityInput,
 )
@@ -18,6 +24,14 @@ router = APIRouter(prefix="/api/curriculum", tags=["curriculum"])
 def curriculum(inp: GenerateCurriculumInput) -> Curriculum:
     try:
         return generate_curriculum(inp)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/chapter", response_model=GeneratedChapter)
+def chapter(inp: GenerateChapterInput) -> GeneratedChapter:
+    try:
+        return generate_chapter(inp)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

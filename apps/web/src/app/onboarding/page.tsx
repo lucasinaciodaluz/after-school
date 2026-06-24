@@ -665,7 +665,8 @@ export default function OnboardingPage() {
                         doneCount: i,
                         total,
                       });
-                      const curriculum = await api.generateCurriculum({ child });
+                      const curriculum =
+                        await api.generateCurriculumByChapter(child);
                       saveCurriculum(curriculum);
                     }
                     router.push("/home");
